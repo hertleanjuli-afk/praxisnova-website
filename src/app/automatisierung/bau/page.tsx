@@ -42,7 +42,7 @@ export default function BauPage() {
           </p>
           <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: CORAL }}>10–15 Std.</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: CORAL }}>10 bis 15 Std.</div>
               <div style={{ fontSize: 13, color: '#666' }}>gespart pro Woche</div>
             </div>
             <div style={{ textAlign: 'center' }}>
@@ -127,7 +127,7 @@ export default function BauPage() {
               <div style={{ background: '#0F1629', border: `1px solid ${CORAL}33`, borderRadius: 12, padding: 22 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 8 }}>Ihr ROI</div>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: '0 0 8px' }}>
-                  Ein mittelgroßes Bauunternehmen verschwendet 10–15 Stunden pro Woche mit manueller Koordination. Bei 60€/Std. sind das bis zu <span style={{ color: '#fff' }}>48.000€ pro Jahr</span> an verlorenem Overhead.
+                  Ein mittelgroßes Bauunternehmen verschwendet 10 bis 15 Stunden pro Woche mit manueller Koordination. Bei 60€/Std. sind das bis zu <span style={{ color: '#fff' }}>48.000€ pro Jahr</span> an verlorenem Overhead.
                 </p>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: 0 }}>
                   Ab <span style={{ color: CORAL }}>800€/Monat</span> ist das in wenigen Wochen amortisiert. Dazu kommen verbesserte Bauherren-Beziehungen und mehr Folgeaufträge.
@@ -144,9 +144,9 @@ export default function BauPage() {
           Wir analysieren Ihre aktuellen Prozesse in 30 Minuten und zeigen Ihnen genau, wo Automatisierung sofort wirkt.
         </p>
         <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-          onClick={() => trackClick('bau_cta', 'KI-Quickcheck buchen — €490')}
+          onClick={() => trackClick('bau_cta', 'KI-Quickcheck buchen: €490')}
           style={{ display: 'inline-block', background: CORAL, color: '#fff', padding: '13px 32px', borderRadius: 8, fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
-          KI-Quickcheck buchen — €490
+          KI-Quickcheck buchen: €490
         </a>
         <div style={{ fontSize: 12, color: '#2D3A5C', marginTop: 14 }}>
           Kein IT-Aufwand · Keine Vorinstallation · Sofort umsetzbar

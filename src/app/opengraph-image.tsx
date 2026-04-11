@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = 'PraxisNova AI – KI-Automatisierung für Bau, Handwerk & Immobilien';
+export const alt = 'PraxisNova AI: KI-Automatisierung für Bau, Handwerk und Immobilien';
 
 export default function OGImage() {
   return new ImageResponse(

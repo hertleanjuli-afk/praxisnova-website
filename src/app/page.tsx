@@ -295,7 +295,7 @@ function LaunchBanner() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <span style={{ fontSize: 20 }}>🔥</span>
             <span style={{ fontSize: 18, fontWeight: 700, color: '#fff' }}>
-              Launch-Preis endet in {label} — Jetzt sichern!
+              Launch-Preis endet in {label}. Jetzt sichern!
             </span>
           </div>
 

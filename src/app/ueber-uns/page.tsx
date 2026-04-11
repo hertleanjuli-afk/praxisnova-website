@@ -3,8 +3,8 @@ import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 
 export const metadata = {
-  title: 'Über uns | PraxisNova AI – Gründerinnen & Team',
-  description: 'Lernen Sie die Gründerinnen von PraxisNova AI kennen: Anjuli Hertle und Samantha Meyer – KI-Strategie und Prozessautomatisierung für Bau, Handwerk & Immobilien.',
+  title: 'Über uns | PraxisNova AI: Gründerinnen und Team',
+  description: 'Lernen Sie die Gründerinnen von PraxisNova AI kennen: Anjuli Hertle und Samantha Meyer. KI-Strategie und Prozessautomatisierung für Bau, Handwerk und Immobilien.',
   alternates: { canonical: '/ueber-uns' },
 };
 
