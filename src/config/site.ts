@@ -1,10 +1,11 @@
 export const SITE_CONFIG = {
-  // Produkte & Preise (Value Ladder v2.0 – März 2026)
+  // Produkte & Preise (Value Ladder v2.0, März 2026)
   produkte: {
     potenzialrechner: { name: 'KI-Potenzialrechner', preis: 'Kostenlos', beschreibung: 'Online ROI-Rechner' },
     quickcheck: { name: 'KI-Quickcheck', preis: '€490', beschreibung: '2-Stunden Prozess-Audit + Report' },
     autopilot: { name: 'KI-Autopilot', preis: '€1.500/Monat', beschreibung: 'Laufende Automatisierung' },
     workshop: { name: 'KI-Workshop Pro', preis: '€4.900', beschreibung: 'Team-Enablement, 4 Std., bis 12 Personen' },
+    workshopDeepdown: { name: 'KI-Workshop Deep-down', preis: '€3.000', beschreibung: 'Vertiefung, 4 Std., max. 8 Personen' },
   },
   // Team
   team: [
@@ -24,6 +25,6 @@ export const SITE_CONFIG = {
 
   // Kontakt
   email: 'info@praxisnovaai.com',
-  calendly: 'https://calendly.com/meyer-samantha-praxisnovaai/erstgesprach',
+  calendly: 'https://calendar.app.google/B6L2rJDf2hjRjMpZ8',
   linkedinFirma: 'https://www.linkedin.com/company/112236759/',
 };

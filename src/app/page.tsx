@@ -342,7 +342,7 @@ export default function Page() {
             <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>Starten Sie klein, skalieren Sie wenn es passt. Kein Risiko, kein Lock-in.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, maxWidth: 1200, margin: '0 auto' }} className="pricing-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, maxWidth: 1400, margin: '0 auto' }} className="pricing-grid">
             {[
               {
                 label: 'Kostenlos', title: 'KI-Potenzialrechner', price: '€0', priceNote: 'Online, in 2 Minuten',
@@ -368,9 +368,16 @@ export default function Page() {
               {
                 label: 'Team-Enablement', title: 'KI-Workshop Pro', price: '€4.900', priceNote: 'pro Unternehmen, Flatrate',
                 description: '4-stündiger Workshop für bis zu 12 Personen. Ihr Team lernt, KI eigenständig im Alltag einzusetzen.',
-                features: ['4 Stunden intensiv, online oder vor Ort', 'Bis 12 Teilnehmer', 'Maßgeschneiderte Übungen mit Ihren echten Prozessen', 'Branchenspezifische Prompt-Bibliothek', '30-Tage Follow-up Check-in', 'Ideal nach 2–3 Monaten KI-Autopilot'],
+                features: ['4 Stunden intensiv, online oder vor Ort', 'Bis 12 Teilnehmer', 'Maßgeschneiderte Übungen mit Ihren echten Prozessen', 'Branchenspezifische Prompt-Bibliothek', '30-Tage Follow-up Check-in', 'Ideal nach 2-3 Monaten KI-Autopilot'],
                 ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
                 highlight: false, badge: null, trackingId: 'value_03_workshop',
+              },
+              {
+                label: 'Vertiefung', title: 'KI-Workshop Deep-down', price: '€3.000', priceNote: 'pro Unternehmen, einmalig',
+                description: 'Der Vertiefungs-Workshop für Teams, die den Basis-Workshop abgeschlossen haben und tiefer in KI-Automatisierung einsteigen wollen.',
+                features: ['4 Stunden Vertiefung, Halbtagesformat', 'Maximal 8 Personen', 'Branchenspezifische Use Cases', 'Eigene Workflows entwickeln', 'Individuelle Prompt-Bibliothek', '30 Tage E-Mail-Support'],
+                ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
+                highlight: false, badge: 'NEU', trackingId: 'value_04_deepdown',
               },
             ].map((pkg, i) => (
               <motion.div key={i}
