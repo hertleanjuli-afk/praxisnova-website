@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 
 export const metadata = {
   title: 'Impressum | PraxisNova AI',
-  description: 'Impressum der PraxisNova AI – Angaben gemäß § 5 TMG, Kontaktinformationen und Haftungsausschluss.',
+  description: 'Impressum der PraxisNova AI. Angaben gemäß § 5 TMG, Kontaktinformationen und Haftungsausschluss.',
   alternates: { canonical: '/impressum' },
 };
 

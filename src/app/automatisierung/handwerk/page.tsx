@@ -135,7 +135,7 @@ export default function HandwerkPage() {
               <div style={{ background: '#0F1629', border: `1px solid ${CORAL}33`, borderRadius: 12, padding: 22 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 8 }}>Ihr ROI</div>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: '0 0 8px' }}>
-                  Ein 3-Personen-Betrieb verbringt 6–8 Stunden pro Woche mit Admin. Bei 60 €/Std. Opportunitätskosten sind das bis zu <span style={{ color: '#fff' }}>20.000 € verschwendet pro Jahr</span>.
+                  Ein 3-Personen-Betrieb verbringt 6-8 Stunden pro Woche mit Admin. Bei 60 €/Std. Opportunitätskosten sind das bis zu <span style={{ color: '#fff' }}>20.000 € verschwendet pro Jahr</span>.
                 </p>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: 0 }}>
                   Ab <span style={{ color: CORAL }}>500 €/Monat</span> ist das schon nach wenigen Wochen amortisiert.
@@ -152,9 +152,9 @@ export default function HandwerkPage() {
           Wir analysieren Ihre aktuellen Prozesse in 30 Minuten und zeigen Ihnen genau, wo Automatisierung sofort wirkt.
         </p>
         <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-          onClick={() => trackClick('handwerk_cta', 'KI-Quickcheck buchen – €490')}
+          onClick={() => trackClick('handwerk_cta', 'KI-Quickcheck buchen, €490')}
           style={{ display: 'inline-block', background: CORAL, color: '#fff', padding: '13px 32px', borderRadius: 8, fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
-          KI-Quickcheck buchen – €490
+          KI-Quickcheck buchen, €490
         </a>
         <div style={{ fontSize: 12, color: '#2D3A5C', marginTop: 14 }}>
           Kein IT-Aufwand · Keine Vorinstallation · Sofort umsetzbar

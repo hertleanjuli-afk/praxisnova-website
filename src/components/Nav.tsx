@@ -50,8 +50,8 @@ export default function Nav() {
 
         <div style={{ display: 'flex', gap: 28, alignItems: 'center' }} className="hidden-mobile">
           <Link href="/potenzialrechner" className="nav-link">Potenzialrechner</Link>
-          <Link href="/#angebote" className="nav-link">Leistungen</Link>
-          <Link href="/automatisierung" className="nav-link">KI-Automatisierung</Link>
+          <Link href="/leistungen" className="nav-link">Leistungen</Link>
+          <Link href="/ki-automatisierung" className="nav-link">KI-Automatisierung</Link>
           <Link href="/ueber-uns" className="nav-link">Über uns</Link>
           <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
             className="nav-cta"
@@ -78,11 +78,11 @@ export default function Nav() {
             style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
             Potenzialrechner
           </Link>
-          <Link href="/#angebote" onClick={() => setOpen(false)}
+          <Link href="/leistungen" onClick={() => setOpen(false)}
             style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
             Leistungen
           </Link>
-          <Link href="/automatisierung" onClick={() => setOpen(false)}
+          <Link href="/ki-automatisierung" onClick={() => setOpen(false)}
             style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
             KI-Automatisierung
           </Link>

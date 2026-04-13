@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify(payload),
     });
   } catch {
-    // Silently fail – tracking should not block the user
+    // Silently fail - tracking should not block the user
   }
 
   return NextResponse.json({ ok: true }, { headers });

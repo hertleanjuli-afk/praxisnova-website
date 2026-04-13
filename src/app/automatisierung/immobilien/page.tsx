@@ -11,7 +11,7 @@ const CORAL = '#E8472A';
 
 const STEPS = [
   { num: '1', title: 'Lead kommt an', detail: 'Anfrage aus ImmoScout24, Immowelt oder Ihrer Website landet automatisch in n8n' },
-  { num: '2', title: 'KI bewertet den Lead', detail: 'Score 1–10 anhand von Kaufbereitschaft, Budget-Hinweisen und Anfragentext' },
+  { num: '2', title: 'KI bewertet den Lead', detail: 'Score 1-10 anhand von Kaufbereitschaft, Budget-Hinweisen und Anfragentext' },
   { num: '3', title: 'CRM wird aktualisiert', detail: 'Heißer Lead wird automatisch als Kontakt in Ihrem CRM angelegt (onOffice u.a.)' },
   { num: '4', title: 'Antwort in 2 Minuten', detail: 'Personalisierte Bestätigung mit Objektnamen wird sofort versendet' },
   { num: '5', title: 'Besichtigung gebucht', detail: 'Interessent bucht Termin online. Erinnerungen 24h und 1h vorher automatisch.' },
@@ -125,7 +125,7 @@ export default function ImmobilienPage() {
               <div style={{ background: '#0F1629', border: `1px solid ${CORAL}33`, borderRadius: 12, padding: 22 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 8 }}>Ihr ROI</div>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: '0 0 8px' }}>
-                  Ein typischer Makler verbringt 5–10 Stunden pro Monat mit manuellem Lead-Management.
+                  Ein typischer Makler verbringt 5-10 Stunden pro Monat mit manuellem Lead-Management.
                   Bei einem Stundensatz von 80 € sind das bis zu <span style={{ color: '#fff' }}>800 € verschwendet pro Monat</span>.
                 </p>
                 <p style={{ fontSize: 14, color: '#777', lineHeight: 1.75, margin: 0 }}>
@@ -143,9 +143,9 @@ export default function ImmobilienPage() {
           Wir analysieren Ihren aktuellen Lead-Prozess in 30 Minuten und zeigen Ihnen genau, wo Automatisierung sofort wirkt.
         </p>
         <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-          onClick={() => trackClick('immo_cta', 'KI-Quickcheck buchen – €490')}
+          onClick={() => trackClick('immo_cta', 'KI-Quickcheck buchen, €490')}
           style={{ display: 'inline-block', background: CORAL, color: '#fff', padding: '13px 32px', borderRadius: 8, fontSize: 15, fontWeight: 700, textDecoration: 'none' }}>
-          KI-Quickcheck buchen – €490
+          KI-Quickcheck buchen, €490
         </a>
         <div style={{ fontSize: 12, color: '#2D3A5C', marginTop: 14 }}>
           Kein IT-Aufwand · Keine Vorinstallation · Sofort umsetzbar

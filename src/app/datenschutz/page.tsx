@@ -3,7 +3,7 @@ import Footer from '@/components/Footer';
 
 export const metadata = {
   title: 'Datenschutzerklärung | PraxisNova AI',
-  description: 'Datenschutzerklärung der PraxisNova AI – Informationen zur Datenverarbeitung, Ihren Rechten und den eingesetzten Diensten.',
+  description: 'Datenschutzerklärung der PraxisNova AI. Informationen zur Datenverarbeitung, Ihren Rechten und den eingesetzten Diensten.',
   alternates: { canonical: '/datenschutz' },
 };
 

@@ -32,9 +32,9 @@ const questions: Question[] = [
     title: 'Wie viele Mitarbeiter hat Ihr Unternehmen?',
     subtitle: 'Inkl. Büro und Baustelle/Außendienst.',
     options: [
-      { label: '1–5', value: 5, detail: 'Kleinstbetrieb' },
-      { label: '6–20', value: 15, detail: 'Kleiner Betrieb' },
-      { label: '21–50', value: 35, detail: 'Mittelständisch' },
+      { label: '1-5', value: 5, detail: 'Kleinstbetrieb' },
+      { label: '6-20', value: 15, detail: 'Kleiner Betrieb' },
+      { label: '21-50', value: 35, detail: 'Mittelständisch' },
       { label: '50+', value: 75, detail: 'Größeres Unternehmen' },
     ],
   },
@@ -44,8 +44,8 @@ const questions: Question[] = [
     subtitle: 'Angebote, Rechnungen, E-Mails, Dokumentation, Nachfassen.',
     options: [
       { label: 'Unter 5 Std.', value: 3 },
-      { label: '5–10 Std.', value: 8 },
-      { label: '10–20 Std.', value: 15 },
+      { label: '5-10 Std.', value: 8 },
+      { label: '10-20 Std.', value: 15 },
       { label: 'Über 20 Std.', value: 25 },
     ],
   },
@@ -67,9 +67,9 @@ const questions: Question[] = [
     subtitle: 'E-Mail, Buchhaltung, Projektmanagement, CRM, etc.',
     options: [
       { label: 'Keine', value: 0, detail: 'Alles manuell / nur Papier' },
-      { label: '1–2 Tools', value: 1 },
-      { label: '3–5 Tools', value: 4 },
-      { label: '6–10 Tools', value: 8 },
+      { label: '1-2 Tools', value: 1 },
+      { label: '3-5 Tools', value: 4 },
+      { label: '6-10 Tools', value: 8 },
       { label: 'Mehr als 10', value: 12 },
     ],
   },
@@ -390,7 +390,7 @@ export default function PotenzialrechnerPage() {
                   fontSize: 16,
                 }}
               >
-                Jetzt KI-Quickcheck buchen – €490
+                Jetzt KI-Quickcheck buchen, €490
               </a>
               <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 12 }}>
                 Auf Rechnung · Ergebnis in 48 Stunden

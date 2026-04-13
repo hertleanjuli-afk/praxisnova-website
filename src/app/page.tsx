@@ -164,8 +164,8 @@ export default function Page() {
               fontSize: 'clamp(38px, 5.5vw, 64px)', fontWeight: 700, lineHeight: 1.06,
               letterSpacing: '-0.03em', margin: '0 0 28px',
             }}>
-            <span style={{ color: TEXT_PRIMARY }}>KI-Automatisierung für</span><br />
-            <span style={{ color: CORAL }}>Bau, Handwerk & Immobilien.</span>
+            <span style={{ color: TEXT_PRIMARY }}>Wie viel Zeit verliert Ihr Team</span><br />
+            <span style={{ color: CORAL }}>an Aufgaben, die eine KI erledigt?</span>
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
@@ -173,22 +173,22 @@ export default function Page() {
               fontSize: 'clamp(17px, 2vw, 20px)', color: TEXT_SECONDARY,
               margin: '0 auto 44px', lineHeight: 1.7, maxWidth: 620,
             }}>
-            Wir zeigen Ihnen in 2 Stunden, wo KI Ihren Betrieb am meisten entlastet – mit konkretem Report und Umsetzungsplan. Starten Sie mit dem kostenlosen Potenzialrechner oder buchen Sie direkt den KI-Quickcheck.
+            Wir automatisieren wiederkehrende Prozesse in Bau, Handwerk und Immobilien. Ihr Team gewinnt Zeit für das, was wirklich zählt.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55 }}
             style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-              onClick={() => trackClick('hero_cta_primary', 'KI-Quickcheck buchen')}
+              onClick={() => trackClick('hero_cta_primary', 'Kostenlosen Quickcheck buchen')}
               data-track-id="hero_cta_primary"
-              data-track-text="KI-Quickcheck buchen"
+              data-track-text="Kostenlosen Quickcheck buchen"
               className="cta-primary"
               style={{
                 background: CORAL, color: '#fff', padding: '16px 32px', borderRadius: 10,
                 fontSize: 16, fontWeight: 700, textDecoration: 'none', letterSpacing: '-0.01em',
                 transition: 'transform 0.2s, box-shadow 0.2s',
               }}>
-              KI-Quickcheck buchen – €490
+              Kostenlosen Quickcheck buchen
             </a>
             <Link href="/potenzialrechner"
               onClick={() => trackClick('hero_cta_secondary', 'Kostenloser Potenzialrechner')}
@@ -219,9 +219,9 @@ export default function Page() {
             boxShadow: '0 4px 32px rgba(0,0,0,0.3)',
           }} className="stats-grid">
             {[
-              { value: 8.3, suffix: ' Std.', label: 'pro Woche verschwendet', source: 'Capmo, Baubranche DE' },
+              { label: '8+', isText: true, sub: 'Stunden pro Woche verschwendet', source: 'Capmo, Baubranche DE' },
               { value: 50, suffix: '%', label: 'der Betriebe nicht KI-bereit', source: 'PwC Deutschland 2025' },
-              { label: '45 zu 8 Min.', isText: true, sub: 'Angebotserstellung mit KI', source: 'PraxisNova' },
+              { label: 'unter 10 Min.', isText: true, sub: 'Angebotserstellung mit KI', source: 'PraxisNova' },
               { value: 490, suffix: ' €', label: 'für Ihren KI-Quickcheck', source: 'Einmaliger Festpreis' },
             ].map((stat, i) => (
               <div key={i} style={{ background: BG_ELEVATED, padding: '36px 28px', textAlign: 'center' }}>
@@ -269,7 +269,81 @@ export default function Page() {
         </section>
       </FadeUp>
 
-      {/* ── FORDERUNGSMANAGEMENT / KOSTENLOSES PILOTPROJEKT ── */}
+      {/* ── PAIN POINTS: Das kennen Sie bestimmt ── */}
+      <FadeUp>
+        <section style={{ padding: '40px 32px 100px', background: BG_ELEVATED }}>
+          <div style={{ textAlign: 'center', marginBottom: 56 }}>
+            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>Aus dem Alltag Ihrer Branche</div>
+            <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: TEXT_PRIMARY }}>Das kennen Sie bestimmt</h2>
+            <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7, maxWidth: 640, margin: '0 auto' }}>
+              Ist der Mieteingang-Abgleich bei Ihnen noch manuell? Wie viele Schritte braucht eine Schadensmeldung, bis der Handwerker beauftragt ist?
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, maxWidth: 1000, margin: '0 auto' }} className="two-col">
+            {[
+              {
+                icon: '📊',
+                pain: 'Mieteingang-Kontrolle: Jeder Monat manueller Excel-Abgleich mit Kontoauszügen, plus manuelle Mahnungen erstellen und verschicken.',
+                fix: 'Automatischer Abgleich und Mahnversand per KI.',
+              },
+              {
+                icon: '🔧',
+                pain: 'Schadensmeldung-Workflow: 4 manuelle Schritte pro Vorgang. Erlaubnis einholen, Handwerker briefen, Kostenvoranschlag anfordern, Terminkoordination.',
+                fix: 'Ein Klick. Die KI koordiniert den Rest.',
+              },
+              {
+                icon: '📱',
+                pain: 'After-Hours-Anfragen: E-Mails abends und am Wochenende, kein Filter für echte Notfälle. Alles landet im gleichen Postfach.',
+                fix: 'KI sortiert und priorisiert automatisch.',
+              },
+              {
+                icon: '🔄',
+                pain: 'Handwerker-Koordination: Jede Rückfrage zwischen Handwerker und Eigentümer geht über Sie als Flaschenhals.',
+                fix: 'Direkte Kommunikation, automatisch protokolliert.',
+              },
+              {
+                icon: '🏠',
+                pain: 'Exposé-Erstellung: Aktuell extern ausgelagert, teuer und zeitaufwändig. Mit KI inhouse möglich in einem Bruchteil der Zeit.',
+                fix: 'KI-generierte Exposés in Minuten statt Tagen.',
+              },
+              {
+                icon: '📋',
+                pain: 'Angebotserstellung: Jedes Angebot wird manuell geschrieben. Gleiche Textbausteine, immer wieder von vorne.',
+                fix: 'KI erstellt Angebote aus Vorlagen in unter 10 Minuten.',
+              },
+            ].map((item, i) => (
+              <PremiumCard key={i} style={{ padding: 28 }}>
+                <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                  <div style={{ fontSize: 28, flexShrink: 0, marginTop: 2 }}>{item.icon}</div>
+                  <div>
+                    <p style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.7, margin: '0 0 12px' }}>{item.pain}</p>
+                    <p style={{ fontSize: 13, color: CORAL, fontWeight: 600, margin: 0 }}>{item.fix}</p>
+                  </div>
+                </div>
+              </PremiumCard>
+            ))}
+          </div>
+        </section>
+      </FadeUp>
+
+      {/* ── Abgeschlossenes Pilotprojekt (Forderungsmanagement) ── */}
+      <FadeUp>
+        <section style={{ padding: '0 32px 20px' }}>
+          <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)',
+              color: '#22C55E', fontSize: 12, fontWeight: 600, padding: '6px 16px', borderRadius: 20,
+              letterSpacing: '0.02em',
+            }}>
+              ✓ Pilotprojekt Forderungsmanagement: abgeschlossen. 3 Unternehmen erfolgreich automatisiert.
+            </div>
+          </div>
+        </section>
+      </FadeUp>
+
+      {/* ── NEUES PILOTPROJEKT: KI-E-Mail-Assistent ── */}
       <FadeUp>
         <section style={{ padding: '40px 32px 100px' }}>
           <div style={{ maxWidth: 900, margin: '0 auto' }}>
@@ -280,43 +354,54 @@ export default function Page() {
                 color: CORAL, fontSize: 12, fontWeight: 700, padding: '6px 16px', borderRadius: 20,
                 textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 28,
               }}>
-                Neu: Kostenloses Pilotprojekt
+                Kostenloses Pilotprojekt
               </div>
 
               <div style={{ textAlign: 'center', marginBottom: 40 }}>
                 <h2 style={{ fontSize: 'clamp(26px, 3.5vw, 38px)', fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 12px', letterSpacing: '-0.02em' }}>
-                  Automatisches Forderungsmanagement
+                  KI-E-Mail-Assistent
                 </h2>
-                <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>
-                  Nie wieder offenen Rechnungen hinterherlaufen.
+                <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7, maxWidth: 600, margin: '0 auto' }}>
+                  Für die ersten 3 Unternehmen richten wir Ihren automatisierten E-Mail-Assistenten kostenlos ein.
                 </p>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 40 }} className="three-col">
+              {/* Flow-Visualisierung */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0, marginBottom: 40, flexWrap: 'wrap' }} className="flow-steps">
                 {[
-                  { day: 'Tag 3', step: 'Stufe 1', desc: 'Freundliche Zahlungserinnerung per E-Mail', color: '#22C55E' },
-                  { day: 'Tag 10', step: 'Stufe 2', desc: 'Bestimmte Mahnung mit Fristsetzung', color: '#EAB308' },
-                  { day: 'Tag 21', step: 'Stufe 3', desc: 'Förmliche Mahnung mit Frist und Konsequenzhinweis', color: CORAL },
-                ].map((item, i) => (
-                  <div key={i} style={{
-                    textAlign: 'center', padding: 24, background: BG_ELEVATED,
-                    borderRadius: 12, border: `1px solid ${BORDER}`,
-                  }}>
-                    <div style={{ fontSize: 28, fontWeight: 700, color: item.color, marginBottom: 6, letterSpacing: '-0.02em' }}>{item.day}</div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: TEXT_PRIMARY, marginBottom: 8 }}>{item.step}</div>
-                    <p style={{ fontSize: 13, color: TEXT_SECONDARY, lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
+                  { icon: '📨', label: 'E-Mail eingeht', desc: 'Neue Nachricht im Postfach' },
+                  { icon: '🤖', label: 'KI prüft', desc: 'Inhalt, Dringlichkeit, Absender' },
+                  { icon: '📋', label: 'Klassifiziert', desc: 'Dringend, Routine oder Spam' },
+                  { icon: '✉️', label: 'Antwortet', desc: 'Passende Antwort oder Weiterleitung' },
+                  { icon: '🔗', label: 'Eingetragen', desc: 'CRM, Kalender oder Aufgaben' },
+                ].map((step, i) => (
+                  <div key={i} style={{ display: 'flex', alignItems: 'center' }}>
+                    <div style={{
+                      textAlign: 'center', padding: '20px 16px', minWidth: 130,
+                      background: BG_ELEVATED, borderRadius: 12, border: `1px solid ${BORDER}`,
+                    }}>
+                      <div style={{ fontSize: 28, marginBottom: 8 }}>{step.icon}</div>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: TEXT_PRIMARY, marginBottom: 4 }}>{step.label}</div>
+                      <div style={{ fontSize: 11, color: TEXT_MUTED, lineHeight: 1.5 }}>{step.desc}</div>
+                    </div>
+                    {i < 4 && (
+                      <div style={{ color: CORAL, fontSize: 18, padding: '0 6px', flexShrink: 0 }}>→</div>
+                    )}
                   </div>
                 ))}
               </div>
 
               <div style={{ textAlign: 'center' }}>
-                <p style={{ fontSize: 17, fontWeight: 600, color: TEXT_PRIMARY, marginBottom: 24 }}>
-                  Für 3 Unternehmen richten wir das komplett kostenlos ein.
+                <p style={{ fontSize: 15, color: TEXT_SECONDARY, marginBottom: 8, lineHeight: 1.7 }}>
+                  Ihr Postfach wird intelligent sortiert. Dringende Anfragen werden sofort beantwortet. Routine-Aufgaben laufen automatisch.
+                </p>
+                <p style={{ fontSize: 14, color: CORAL, fontWeight: 600, marginBottom: 28 }}>
+                  Noch 3 Plätze verfügbar
                 </p>
                 <a href={SITE_CONFIG.calendly} target="_blank" rel="noopener noreferrer"
-                  onClick={() => trackClick('forderung_cta', 'Kostenlos testen')}
-                  data-track-id="forderung_cta"
-                  data-track-text="Kostenlos testen"
+                  onClick={() => trackClick('pilot_email_cta', 'Jetzt Platz sichern')}
+                  data-track-id="pilot_email_cta"
+                  data-track-text="Jetzt Platz sichern"
                   className="cta-primary"
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -324,7 +409,7 @@ export default function Page() {
                     padding: '14px 32px', borderRadius: 10, fontSize: 16, textDecoration: 'none',
                     transition: 'transform 0.2s, box-shadow 0.2s',
                   }}>
-                  Kostenlos testen <ArrowRight />
+                  Jetzt Platz sichern <ArrowRight />
                 </a>
                 <p style={{ fontSize: 13, color: TEXT_MUTED, marginTop: 16 }}>Im Gegenzug teilen Sie uns kurz Ihre Erfahrung mit.</p>
               </div>
@@ -333,7 +418,7 @@ export default function Page() {
         </section>
       </FadeUp>
 
-      {/* ── VALUE LADDER / ANGEBOTE – Side-by-side Pricing Cards ── */}
+      {/* ── VALUE LADDER / ANGEBOTE - Side-by-side Pricing Cards ── */}
       <FadeUp>
         <section id="angebote" style={{ padding: '60px 32px 100px', background: BG_ELEVATED }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
@@ -354,12 +439,12 @@ export default function Page() {
               {
                 label: 'Einstieg', title: 'KI-QuickCheck', price: '€490', priceNote: 'einmalig, auf Rechnung',
                 description: 'In 2 Stunden analysieren wir Ihre Prozesse und liefern einen konkreten Report mit ROI-Berechnung und Handlungsempfehlungen.',
-                features: ['45-Minuten Remote-Interview', 'Personalisierter Audit-Report (8–12 Seiten)', 'Konkrete ROI-Berechnung: Stunden und Euro', 'Priorisierter Automatisierungs-Fahrplan', '15-Minuten Follow-up Call', 'Unter €500 – keine Gremiumsfreigabe nötig'],
+                features: ['45-Minuten Remote-Interview', 'Personalisierter Audit-Report (8-12 Seiten)', 'Konkrete ROI-Berechnung: Stunden und Euro', 'Priorisierter Automatisierungs-Fahrplan', '15-Minuten Follow-up Call', 'Unter €500, keine Gremiumsfreigabe nötig'],
                 ctaText: 'Quickcheck buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
                 highlight: true, badge: 'EMPFOHLEN', trackingId: 'value_01_quickcheck',
               },
               {
-                label: 'Laufende Automatisierung', title: 'KI-Autopilot', price: '€1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
+                label: 'Laufende Automatisierung', title: 'KI-Autopilot', price: 'ab €1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
                 description: 'Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.',
                 features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)', 'DSGVO-konform, EU-Server'],
                 ctaText: 'Erstgespräch buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
@@ -534,7 +619,7 @@ export default function Page() {
                     border: `2px solid ${BORDER}`,
                     boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
                   }}>
-                    <Image src={imgSrc} alt={`${person.name} – ${person.role}`} width={100} height={100} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
+                    <Image src={imgSrc} alt={`${person.name}, ${person.role}`} width={100} height={100} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
                   </div>
                   <div style={{ fontSize: 20, fontWeight: 600, color: TEXT_PRIMARY, marginBottom: 4, letterSpacing: '-0.01em' }}>{person.name}</div>
                   <div style={{ fontSize: 14, color: CORAL, fontWeight: 500, marginBottom: 16 }}>{person.role}</div>
@@ -607,6 +692,8 @@ export default function Page() {
           .two-col { grid-template-columns: 1fr !important; }
           .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .pricing-grid { grid-template-columns: 1fr !important; }
+          .flow-steps { flex-direction: column !important; align-items: center !important; }
+          .flow-steps > div > div:last-child { display: none !important; }
         }
       `}</style>
     </main>

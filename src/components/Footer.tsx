@@ -44,8 +44,8 @@ export default function Footer() {
         </div>
         <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
           <Link href="/potenzialrechner" className="footer-link">Potenzialrechner</Link>
-          <Link href="/#angebote" className="footer-link">Leistungen</Link>
-          <Link href="/automatisierung" className="footer-link">KI-Automatisierung</Link>
+          <Link href="/leistungen" className="footer-link">Leistungen</Link>
+          <Link href="/ki-automatisierung" className="footer-link">KI-Automatisierung</Link>
           <Link href="/ueber-uns" className="footer-link">Über uns</Link>
           <Link href="/impressum" className="footer-link">Impressum</Link>
           <Link href="/datenschutz" className="footer-link">Datenschutz</Link>

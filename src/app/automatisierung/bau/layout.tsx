@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/automatisierung/bau' },
   openGraph: {
     title: 'KI-Automatisierung für Bauunternehmen | PraxisNova AI',
-    description: 'Automatischer Wochenbericht, Mängelmanagement und Subunternehmer-Koordination – vollautomatisiert mit KI.',
+    description: 'Automatischer Wochenbericht, Mängelmanagement und Subunternehmer-Koordination, vollautomatisiert mit KI.',
     url: 'https://www.praxisnovaai.com/automatisierung/bau',
   },
 }

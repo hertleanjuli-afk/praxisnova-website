@@ -4,8 +4,8 @@ import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 
 export const metadata = {
-  title: 'Über uns | PraxisNova AI – Gründerinnen & Team',
-  description: 'Lernen Sie die Gründerinnen von PraxisNova AI kennen: Anjuli Hertle und Samantha Meyer – KI-Strategie und Prozessautomatisierung für Bau, Handwerk & Immobilien.',
+  title: 'Über uns | PraxisNova AI, Gründerinnen & Team',
+  description: 'Lernen Sie die Gründerinnen von PraxisNova AI kennen: Anjuli Hertle und Samantha Meyer, KI-Strategie und Prozessautomatisierung für Bau, Handwerk & Immobilien.',
   alternates: { canonical: '/ueber-uns' },
 };
 
@@ -44,7 +44,7 @@ export default function UeberUnsPage() {
             return (
             <div key={i} style={{ background: '#0F1629', border: '1px solid #1E2947', borderRadius: 16, padding: 32 }}>
               <div style={{ width: 64, height: 64, borderRadius: 32, overflow: 'hidden', marginBottom: 20 }}>
-                <Image src={imgSrc} alt={`${person.name} – ${person.role}`} width={64} height={64} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
+                <Image src={imgSrc} alt={`${person.name}, ${person.role}`} width={64} height={64} style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
               </div>
               <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 6, color: '#fff' }}>{person.name}</h2>
               <p style={{ fontSize: 14, color: '#E8472A', marginBottom: 18 }}>{person.role}</p>

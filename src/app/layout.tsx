@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-    description: '8,3 Stunden pro Woche verschwendet – wir ändern das. KI-Workshops und Prozessautomatisierung.',
+    description: '8+ Stunden pro Woche verschwendet. Wir ändern das. KI-Workshops und Prozessautomatisierung.',
     url: 'https://www.praxisnovaai.com',
     siteName: 'PraxisNova AI',
     locale: 'de_DE',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-    description: '8,3 Stunden pro Woche verschwendet – wir ändern das mit KI.',
+    description: '8+ Stunden pro Woche verschwendet. Wir ändern das mit KI.',
   },
   robots: {
     index: true,
