@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
+import { trackButtonClick } from '@/components/WebsiteTracker';
 
 const CORAL = '#FF6B6B';
 const NAVY = '#0F1629';
@@ -108,6 +109,9 @@ export default function PotenzialrechnerPage() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [multiAnswers, setMultiAnswers] = useState<Record<string, number[]>>({});
   const [showResults, setShowResults] = useState(false);
+  const [captureEmail, setCaptureEmail] = useState('');
+  const [captureName, setCaptureName] = useState('');
+  const [captureSubmitted, setCaptureSubmitted] = useState(false);
 
   const currentQ = questions[step];
   const isMulti = currentQ?.multi;
@@ -362,6 +366,79 @@ export default function PotenzialrechnerPage() {
               </p>
             </div>
 
+            {/* Email capture: collect lead data before showing CTA */}
+            {!captureSubmitted ? (
+              <div style={{
+                background: 'rgba(255,255,255,0.05)',
+                borderRadius: 16,
+                padding: 32,
+                marginBottom: 16,
+                border: '1px solid rgba(255,255,255,0.1)',
+                textAlign: 'center',
+              }}>
+                <h3 style={{ color: '#fff', fontSize: 18, fontWeight: 700, marginBottom: 8 }}>
+                  Ergebnisse per E-Mail erhalten
+                </h3>
+                <p style={{ color: '#888', fontSize: 14, marginBottom: 20, lineHeight: 1.6 }}>
+                  Wir senden Ihnen eine Zusammenfassung mit konkreten Handlungsempfehlungen.
+                </p>
+                <form onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!captureEmail.includes('@')) return;
+                  const visitorId = typeof window !== 'undefined' ? localStorage.getItem('pn_vid') || '' : '';
+                  try {
+                    await fetch('/api/lead', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        email: captureEmail,
+                        name: captureName,
+                        visitorId,
+                        source: 'potenzialrechner',
+                      }),
+                    });
+                  } catch { /* silently ignore */ }
+                  trackButtonClick('potenzialrechner_email_capture', 'Ergebnisse senden');
+                  setCaptureSubmitted(true);
+                }} style={{ maxWidth: 360, margin: '0 auto' }}>
+                  <input
+                    value={captureName}
+                    onChange={(e) => setCaptureName(e.target.value)}
+                    placeholder="Ihr Name"
+                    style={{
+                      width: '100%', background: '#141E3A', border: '1px solid #1E2947',
+                      borderRadius: 8, padding: '10px 12px', color: '#fff', fontSize: 14,
+                      marginBottom: 8, boxSizing: 'border-box',
+                    }}
+                  />
+                  <input
+                    value={captureEmail}
+                    onChange={(e) => setCaptureEmail(e.target.value)}
+                    type="email"
+                    placeholder="Ihre E-Mail"
+                    required
+                    style={{
+                      width: '100%', background: '#141E3A', border: '1px solid #1E2947',
+                      borderRadius: 8, padding: '10px 12px', color: '#fff', fontSize: 14,
+                      marginBottom: 12, boxSizing: 'border-box',
+                    }}
+                  />
+                  <button type="submit" style={{
+                    width: '100%', background: CORAL, color: '#fff', border: 'none',
+                    borderRadius: 8, padding: '12px', fontSize: 14, fontWeight: 700, cursor: 'pointer',
+                  }}>
+                    Ergebnisse senden
+                  </button>
+                  <button type="button" onClick={() => setCaptureSubmitted(true)} style={{
+                    background: 'transparent', border: 'none', color: '#666',
+                    fontSize: 12, cursor: 'pointer', marginTop: 8, padding: 4,
+                  }}>
+                    Nein danke, weiter ohne E-Mail
+                  </button>
+                </form>
+              </div>
+            ) : null}
+
             <div style={{
               background: `linear-gradient(135deg, ${CORAL}, #e55a5a)`,
               borderRadius: 16,
@@ -379,6 +456,7 @@ export default function PotenzialrechnerPage() {
                 href={SITE_CONFIG.calendly}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackButtonClick('potenzialrechner_quickcheck_cta', 'Jetzt KI-Quickcheck buchen')}
                 style={{
                   display: 'inline-block',
                   background: '#fff',
@@ -390,10 +468,10 @@ export default function PotenzialrechnerPage() {
                   fontSize: 16,
                 }}
               >
-                Jetzt KI-Quickcheck buchen, €490
+                Jetzt KI-Quickcheck buchen - 490 EUR
               </a>
               <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 12 }}>
-                Auf Rechnung · Ergebnis in 48 Stunden
+                Auf Rechnung - Ergebnis in 48 Stunden
               </p>
             </div>
 

@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
   const email = typeof body.email === 'string' ? body.email.trim().substring(0, MAX_FIELD_LENGTH) : '';
   const name = typeof body.name === 'string' ? body.name.trim().substring(0, MAX_FIELD_LENGTH) : '';
   const visitorId = typeof body.visitorId === 'string' ? body.visitorId.substring(0, 100) : '';
+  const source = typeof body.source === 'string' ? body.source.substring(0, 50) : 'website_popup';
 
   if (!email || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: 'Bitte gib eine gültige E-Mail-Adresse ein.' }, { status: 400, headers });
@@ -99,8 +100,7 @@ export async function POST(req: NextRequest) {
         name,
         email,
         visitorId,
-        source: 'website_popup',
-        type: 'inbound',
+        source,
         secret: process.env.INBOUND_WEBHOOK_SECRET,
       }),
     }),
