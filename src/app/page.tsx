@@ -449,6 +449,7 @@ export default function Page() {
                 features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)', 'DSGVO-konform, EU-Server'],
                 ctaText: 'Erstgespräch buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
                 highlight: false, badge: null, trackingId: 'value_02_autopilot',
+                secondaryLink: '/ki-automatisierung', secondaryText: 'Mehr Infos',
               },
               {
                 label: 'Team-Enablement', title: 'KI-Workshop Pro', price: '€4.900', priceNote: 'pro Unternehmen, Flatrate',
@@ -456,6 +457,7 @@ export default function Page() {
                 features: ['4 Stunden intensiv, online oder vor Ort', 'Bis 12 Teilnehmer', 'Maßgeschneiderte Übungen mit Ihren echten Prozessen', 'Branchenspezifische Prompt-Bibliothek', '30-Tage Follow-up Check-in', 'Ideal nach 2-3 Monaten KI-Autopilot'],
                 ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
                 highlight: false, badge: null, trackingId: 'value_03_workshop',
+                secondaryLink: '/workshops', secondaryText: 'Alle Workshops',
               },
               {
                 label: 'Vertiefung', title: 'KI-Workshop Deep-down', price: '€3.000', priceNote: 'pro Unternehmen, einmalig',
@@ -463,6 +465,7 @@ export default function Page() {
                 features: ['4 Stunden Vertiefung, Halbtagesformat', 'Maximal 8 Personen', 'Branchenspezifische Use Cases', 'Eigene Workflows entwickeln', 'Individuelle Prompt-Bibliothek', '30 Tage E-Mail-Support'],
                 ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
                 highlight: false, badge: 'NEU', trackingId: 'value_04_deepdown',
+                secondaryLink: '/workshops', secondaryText: 'Alle Workshops',
               },
             ].map((pkg, i) => (
               <motion.div key={i}
@@ -530,6 +533,16 @@ export default function Page() {
                       marginTop: 'auto',
                     }}>
                     {pkg.ctaText} <ArrowRight />
+                  </Link>
+                )}
+                {'secondaryLink' in pkg && pkg.secondaryLink && (
+                  <Link href={pkg.secondaryLink}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+                      color: TEXT_MUTED, fontSize: 12, fontWeight: 500, textDecoration: 'none',
+                      marginTop: 8, transition: 'color 0.2s',
+                    }}>
+                    {'secondaryText' in pkg ? String(pkg.secondaryText) : 'Mehr Infos'} →
                   </Link>
                 )}
               </motion.div>

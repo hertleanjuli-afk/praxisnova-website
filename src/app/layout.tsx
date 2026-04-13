@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import Popup from '@/components/Popup'
 import CookieConsentBanner from '@/components/CookieConsentBanner'
 import WebsiteTracker from '@/components/WebsiteTracker'
+import ClientProviders from '@/components/ClientProviders'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -148,7 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body>{children}<Popup /><CookieConsentBanner /><WebsiteTracker /></body>
+      <body><ClientProviders>{children}<Popup /><CookieConsentBanner /><WebsiteTracker /></ClientProviders></body>
     </html>
   )
 }

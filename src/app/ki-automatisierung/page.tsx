@@ -134,6 +134,72 @@ export default function KIAutomatisierungPage() {
         </section>
       ))}
 
+      {/* KI-Autopilot Pricing */}
+      <section style={{ padding: '80px 32px', background: BG }}>
+        <div style={{ maxWidth: 700, margin: '0 auto' }}>
+          <div style={{
+            background: BG_CARD, border: `1px solid rgba(232,71,42,0.25)`, borderRadius: 16,
+            padding: 'clamp(32px, 5vw, 48px)', position: 'relative',
+            boxShadow: '0 0 40px rgba(232,71,42,0.06)',
+          }}>
+            <div style={{
+              position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)',
+              background: CORAL, color: '#fff', fontSize: 10, fontWeight: 700,
+              padding: '5px 16px', borderRadius: '0 0 8px 8px', letterSpacing: '0.06em',
+            }}>
+              LAUFENDE AUTOMATISIERUNG
+            </div>
+
+            <div style={{ textAlign: 'center', marginBottom: 32, marginTop: 8 }}>
+              <h2 style={{ fontSize: 28, fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 8px' }}>KI-Autopilot</h2>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 32, fontWeight: 700, color: TEXT_PRIMARY }}>ab 1.500 EUR/Mo</span>
+                <span style={{ fontSize: 13, color: TEXT_MUTED }}>keine Einrichtungsgebühr, 3 Mon. Minimum</span>
+              </div>
+              <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, marginTop: 16 }}>
+                Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.
+              </p>
+            </div>
+
+            <div style={{ marginBottom: 32 }}>
+              {[
+                'Bis zu 3 neue Automatisierungen pro Monat',
+                'Monitoring und Wartung aller aktiven Automationen',
+                'Monatlicher ROI-Report',
+                'Priority Support (E-Mail + optional Slack)',
+                'Quartalsweise Strategie-Review (30 Min.)',
+                'DSGVO-konform, EU-Server',
+              ].map((f, i) => (
+                <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 12 }}>
+                  <span style={{ flexShrink: 0, marginTop: 2 }}><CheckIcon /></span>
+                  <span style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.6 }}>{f}</span>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
+                onClick={() => trackClick('ki_auto_autopilot_cta', 'Erstgespräch buchen')}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  background: CORAL, color: '#fff', padding: '13px 24px', borderRadius: 10,
+                  fontSize: 15, fontWeight: 700, textDecoration: 'none',
+                }}>
+                Erstgespräch buchen <ArrowRight />
+              </a>
+              <a href="mailto:hertle.anjuli@praxisnovaai.com?subject=Frage%20zum%20KI-Autopilot"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  background: 'transparent', color: TEXT_SECONDARY, padding: '13px 24px', borderRadius: 10,
+                  fontSize: 15, fontWeight: 600, textDecoration: 'none', border: `1px solid ${BORDER}`,
+                }}>
+                Fragen stellen
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section style={{ padding: '80px 32px', textAlign: 'center' }}>
         <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 16px' }}>

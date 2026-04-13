@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site';
+import LanguageToggle from '@/components/LanguageToggle';
 
 const CORAL = '#E8472A';
 
@@ -52,7 +53,9 @@ export default function Nav() {
           <Link href="/potenzialrechner" className="nav-link">Potenzialrechner</Link>
           <Link href="/leistungen" className="nav-link">Leistungen</Link>
           <Link href="/ki-automatisierung" className="nav-link">KI-Automatisierung</Link>
+          <Link href="/workshops" className="nav-link">Workshops</Link>
           <Link href="/ueber-uns" className="nav-link">Über uns</Link>
+          <LanguageToggle />
           <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
             className="nav-cta"
             style={{ background: CORAL, color: '#fff', padding: '9px 18px', borderRadius: 7, fontSize: 14, fontWeight: 600, textDecoration: 'none' }}>
@@ -85,6 +88,10 @@ export default function Nav() {
           <Link href="/ki-automatisierung" onClick={() => setOpen(false)}
             style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
             KI-Automatisierung
+          </Link>
+          <Link href="/workshops" onClick={() => setOpen(false)}
+            style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
+            Workshops
           </Link>
           <Link href="/ueber-uns" onClick={() => setOpen(false)}
             style={{ display: 'block', fontSize: 16, color: '#888', textDecoration: 'none', padding: '10px 0', borderBottom: '1px solid #1E2947' }}>
