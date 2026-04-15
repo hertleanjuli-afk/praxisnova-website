@@ -164,7 +164,7 @@ export default function Page() {
               fontSize: 'clamp(38px, 5.5vw, 64px)', fontWeight: 700, lineHeight: 1.06,
               letterSpacing: '-0.03em', margin: '0 0 28px',
             }}>
-            <span style={{ color: TEXT_PRIMARY }}>Wie viel Zeit verliert Ihr Team</span><br />
+            <span style={{ color: TEXT_PRIMARY }}>Wie viel Zeit verliert Ihr Betrieb</span><br />
             <span style={{ color: CORAL }}>an Aufgaben, die eine KI erledigt?</span>
           </motion.h1>
 
@@ -173,7 +173,7 @@ export default function Page() {
               fontSize: 'clamp(17px, 2vw, 20px)', color: TEXT_SECONDARY,
               margin: '0 auto 44px', lineHeight: 1.7, maxWidth: 620,
             }}>
-            Wir automatisieren wiederkehrende Prozesse in Bau, Handwerk und Immobilien. Ihr Team gewinnt Zeit für das, was wirklich zählt.
+            Spezialisiert auf die Bau- und Immobilienwirtschaft im DACH-Raum. Wir automatisieren wiederkehrende Prozesse. Ihr Betrieb gewinnt Zeit für das, was wirklich zählt.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55 }}
@@ -427,11 +427,11 @@ export default function Page() {
             <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>Starten Sie klein, skalieren Sie wenn es passt. Kein Risiko, kein Lock-in.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 16, maxWidth: 1400, margin: '0 auto' }} className="pricing-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, maxWidth: 1200, margin: '0 auto' }} className="pricing-grid">
             {[
               {
                 label: 'Kostenlos', title: 'KI-Potenzialrechner', price: '€0', priceNote: 'Online, in 2 Minuten',
-                description: 'Finden Sie in 2 Minuten heraus, wie viel Zeit und Geld KI-Automatisierung in Ihrem Unternehmen sparen kann.',
+                description: 'Finden Sie in 2 Minuten heraus, wie viel Zeit und Geld KI-Automatisierung in Ihrem Betrieb sparen kann.',
                 features: ['5 gezielte Fragen zu Ihren Prozessen', 'Sofortige Potenzialanalyse', 'Personalisierte Einsparungsschätzung', 'Kein Account nötig'],
                 ctaText: 'Jetzt berechnen', ctaHref: '/potenzialrechner', ctaExternal: false,
                 highlight: false, badge: null, trackingId: 'value_00_rechner',
@@ -439,33 +439,26 @@ export default function Page() {
               {
                 label: 'Einstieg', title: 'KI-QuickCheck', price: '€490', priceNote: 'einmalig, auf Rechnung',
                 description: 'In 2 Stunden analysieren wir Ihre Prozesse und liefern einen konkreten Report mit ROI-Berechnung und Handlungsempfehlungen.',
-                features: ['45-Minuten Remote-Interview', 'Personalisierter Audit-Report (8-12 Seiten)', 'Konkrete ROI-Berechnung: Stunden und Euro', 'Priorisierter Automatisierungs-Fahrplan', '15-Minuten Follow-up Call', 'Unter €500, keine Gremiumsfreigabe nötig'],
-                ctaText: 'Quickcheck buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
+                features: ['60 Min. Deep-Dive-Interview', 'Personalisierte KI-Roadmap (8-12 Seiten)', 'Konkrete ROI-Berechnung', '3 priorisierte Automatisierungs-Empfehlungen', '45 Min. Ergebnis-Workshop', 'Branchen-Benchmarks inklusive'],
+                ctaText: 'QuickCheck ansehen', ctaHref: '/ki-quickcheck', ctaExternal: false,
                 highlight: true, badge: 'EMPFOHLEN', trackingId: 'value_01_quickcheck',
+                secondaryLink: SITE_CONFIG.calendly, secondaryText: 'Direkt buchen', secondaryExternal: true,
               },
               {
-                label: 'Laufende Automatisierung', title: 'KI-Autopilot', price: 'ab €1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
+                label: 'Laufende Automatisierung', title: 'KI-Automatisierung', price: 'ab €1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
                 description: 'Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.',
                 features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)', 'DSGVO-konform, EU-Server'],
-                ctaText: 'Erstgespräch buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
-                highlight: false, badge: null, trackingId: 'value_02_autopilot',
-                secondaryLink: '/ki-automatisierung', secondaryText: 'Mehr Infos',
+                ctaText: 'Branchen-Use-Cases', ctaHref: '/ki-automatisierung', ctaExternal: false,
+                highlight: false, badge: null, trackingId: 'value_02_automation',
+                secondaryLink: SITE_CONFIG.calendly, secondaryText: 'Erstgespräch buchen', secondaryExternal: true,
               },
               {
-                label: 'Team-Enablement', title: 'KI-Workshop Pro', price: '€4.900', priceNote: 'pro Unternehmen, Flatrate',
-                description: '4-stündiger Workshop für bis zu 12 Personen. Ihr Team lernt, KI eigenständig im Alltag einzusetzen.',
-                features: ['4 Stunden intensiv, online oder vor Ort', 'Bis 12 Teilnehmer', 'Maßgeschneiderte Übungen mit Ihren echten Prozessen', 'Branchenspezifische Prompt-Bibliothek', '30-Tage Follow-up Check-in', 'Ideal nach 2-3 Monaten KI-Autopilot'],
-                ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
-                highlight: false, badge: null, trackingId: 'value_03_workshop',
-                secondaryLink: '/workshops', secondaryText: 'Alle Workshops',
-              },
-              {
-                label: 'Vertiefung', title: 'KI-Workshop Deep-down', price: '€3.000', priceNote: 'pro Unternehmen, einmalig',
-                description: 'Der Vertiefungs-Workshop für Teams, die den Basis-Workshop abgeschlossen haben und tiefer in KI-Automatisierung einsteigen wollen.',
-                features: ['4 Stunden Vertiefung, Halbtagesformat', 'Maximal 8 Personen', 'Branchenspezifische Use Cases', 'Eigene Workflows entwickeln', 'Individuelle Prompt-Bibliothek', '30 Tage E-Mail-Support'],
-                ctaText: 'Workshop anfragen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true,
-                highlight: false, badge: 'NEU', trackingId: 'value_04_deepdown',
-                secondaryLink: '/workshops', secondaryText: 'Alle Workshops',
+                label: 'Team-Enablement', title: 'KI-Workshops', price: 'ab €3.000', priceNote: 'einmalig oder Paket',
+                description: 'Ihr Team lernt, KI eigenständig im Alltag einzusetzen. Basis-Workshop, Deep-down oder das Kombi-Paket.',
+                features: ['Basis: 4 Stunden für bis zu 12 Personen', 'Deep-down: Vertiefung für bis zu 8 Personen', 'Branchenspezifische Prompt-Bibliothek', 'Maßgeschneiderte Übungen mit echten Prozessen', 'Bundle-Rabatt von €400', '30-Tage Follow-up Check-in'],
+                ctaText: 'Alle Workshops ansehen', ctaHref: '/workshops', ctaExternal: false,
+                highlight: false, badge: null, trackingId: 'value_03_workshops',
+                secondaryLink: SITE_CONFIG.calendly, secondaryText: 'Workshop anfragen', secondaryExternal: true,
               },
             ].map((pkg, i) => (
               <motion.div key={i}
@@ -536,14 +529,25 @@ export default function Page() {
                   </Link>
                 )}
                 {'secondaryLink' in pkg && pkg.secondaryLink && (
-                  <Link href={pkg.secondaryLink}
-                    style={{
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                      color: TEXT_MUTED, fontSize: 12, fontWeight: 500, textDecoration: 'none',
-                      marginTop: 8, transition: 'color 0.2s',
-                    }}>
-                    {'secondaryText' in pkg ? String(pkg.secondaryText) : 'Mehr Infos'} →
-                  </Link>
+                  ('secondaryExternal' in pkg && pkg.secondaryExternal) ? (
+                    <a href={pkg.secondaryLink as string} target="_blank" rel="noreferrer"
+                      style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+                        color: TEXT_MUTED, fontSize: 12, fontWeight: 500, textDecoration: 'none',
+                        marginTop: 8, transition: 'color 0.2s',
+                      }}>
+                      {'secondaryText' in pkg ? String(pkg.secondaryText) : 'Mehr Infos'} →
+                    </a>
+                  ) : (
+                    <Link href={pkg.secondaryLink as string}
+                      style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+                        color: TEXT_MUTED, fontSize: 12, fontWeight: 500, textDecoration: 'none',
+                        marginTop: 8, transition: 'color 0.2s',
+                      }}>
+                      {'secondaryText' in pkg ? String(pkg.secondaryText) : 'Mehr Infos'} →
+                    </Link>
+                  )
                 )}
               </motion.div>
             ))}
