@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 import { trackClick, trackPageView, initTracking } from '@/lib/tracking';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CORAL = '#E8472A';
 const TEXT_PRIMARY = '#F0F0F5';
@@ -15,226 +16,429 @@ const BG = '#080C1A';
 const BG_ELEVATED = '#0D1225';
 const BG_CARD = '#0F1629';
 const BORDER = '#1A2340';
+const BORDER_HOVER = '#2A3660';
 
-function CheckIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke={CORAL} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="3,8 7,12 13,4" />
-    </svg>
-  );
+type Cluster = 'all' | 'bau' | 'immo';
+
+interface Industry {
+  cluster: 'bau' | 'immo';
+  tag: string;
+  title: string;
+  slug: string;
+  useCases: Array<{ headline: string; detail: string }>;
+  highlight?: string;
 }
 
-function ArrowRight() {
+const INDUSTRIES: Industry[] = [
+  // ── Cluster 1: Bau und Handwerk ──
+  {
+    cluster: 'bau', tag: 'Generalunternehmer', slug: 'bau-gu',
+    title: 'Bauunternehmen und GU',
+    highlight: '3 laufende Piloten 2026',
+    useCases: [
+      { headline: 'Angebotserstellung automatisiert', detail: 'Materialkosten und Subunternehmer-Anfragen in unter 10 Minuten.' },
+      { headline: 'Subunternehmer-Kommunikation', detail: 'Auftragsbestaetigung, Mahnungen, Statusupdates automatisch.' },
+      { headline: 'Baudokumentation', detail: 'Tagesberichte, Fotos und Maengellisten KI-gestuetzt erfassen.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Subunternehmer', slug: 'subunternehmer',
+    title: 'Subunternehmer',
+    useCases: [
+      { headline: 'Angebote auf Ausschreibungen', detail: 'In Minuten statt Stunden kalkuliert und versendet.' },
+      { headline: 'Rechnungsstellung und Nachverfolgung', detail: 'Automatisiert nach Leistungsabschluss, inkl. Mahnwesen.' },
+      { headline: 'Kommunikation mit GU', detail: 'Strukturiert, dokumentiert, jederzeit nachvollziehbar.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Handwerk', slug: 'elektro',
+    title: 'Elektro',
+    useCases: [
+      { headline: 'Wartungsauftraege automatisch planen', detail: 'Planen und bestaetigen, inklusive Terminvorschlag an den Kunden.' },
+      { headline: 'Materialbestellungen', detail: 'Bei Unterschreitung des Mindestbestands automatisch beim Haendler.' },
+      { headline: 'Kundenanfragen qualifizieren', detail: 'Erste Qualifizierung und Termin direkt aus dem Gespraech.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Handwerk', slug: 'shk',
+    title: 'Sanitaer, Heizung, Klima (SHK)',
+    useCases: [
+      { headline: 'Notdienst-Anfragen priorisieren', detail: 'Und Techniker nach Qualifikation und Naehe zuweisen.' },
+      { headline: 'Wartungsvertraege verwalten', detail: 'Erinnerungen an Kunden 4 Wochen vor Faelligkeit mit Terminvorschlag.' },
+      { headline: 'Angebote fuer Heizungsmodernisierung', detail: 'Automatisiert erstellt, inklusive Foerderdetails.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Handwerk', slug: 'maler',
+    title: 'Maler und Beschichtung',
+    useCases: [
+      { headline: 'Besichtigungstermine', detail: 'Automatisch koordiniert, inklusive Anfahrts- und Parkhinweisen.' },
+      { headline: 'Angebote mit Flaechenberechnung', detail: 'Flaeche, Materialkosten und Stundenaufwand direkt kalkuliert.' },
+      { headline: 'Nachfass-Kommunikation', detail: 'Bei offenen Angeboten automatisch nach 3 und 7 Tagen.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Handwerk', slug: 'schreiner',
+    title: 'Schreiner und Tischler',
+    useCases: [
+      { headline: 'Kundenauftraege erfassen', detail: 'Produktionsplanung automatisch aktualisieren und Kapazitaeten sperren.' },
+      { headline: 'Lieferanten-Anfragen und Bestellungen', detail: 'Automatisiert, inkl. Preisvergleich und Lieferzeit-Check.' },
+      { headline: 'Projektstatus-Updates', detail: 'An Kunden ohne manuelle E-Mails.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Bauelemente', slug: 'fenster',
+    title: 'Fenster, Tueren, Fassaden',
+    useCases: [
+      { headline: 'Aufmass-Termine planen', detail: 'Und Kundendaten strukturiert erfassen fuer den Vor-Ort-Termin.' },
+      { headline: 'Angebote mit Produktkonfigurator', detail: 'Automatisiert aus Aufmass zu Angebot mit Preis und Lieferzeit.' },
+      { headline: 'Montage-Koordination', detail: 'Und Nachbetreuung mit Checkliste und Feedback-Erinnerung.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Planung', slug: 'architekten',
+    title: 'Architekten und Planungsbueros',
+    useCases: [
+      { headline: 'Projektphasen dokumentieren', detail: 'Deadlines tracken und Warnungen bei Fristgefahr.' },
+      { headline: 'Behoerdenanfragen', detail: 'Genehmigungs-Follow-ups automatisiert, keine Fristen mehr uebersehen.' },
+      { headline: 'Kundenreporting', detail: 'Projektstatus automatisiert an Bauherren, weniger Rueckfragen.' },
+    ],
+  },
+  {
+    cluster: 'bau', tag: 'Energie', slug: 'energie',
+    title: 'Energieberater und Solar',
+    useCases: [
+      { headline: 'Erstberatung, Foerderantrag, Angebot', detail: 'In unter 10 Minuten automatisiert, vom Erstkontakt bis zum PDF.' },
+      { headline: 'BAFA und KfW-Antragsprozess', detail: 'Strukturiert und begleitet, keine verpassten Foerderfristen.' },
+      { headline: 'Kundennachverfolgung', detail: 'Nach Erstberatung automatisiert, inkl. Follow-up-Sequenz.' },
+    ],
+  },
+  // ── Cluster 2: Immobilien und Verwaltung ──
+  {
+    cluster: 'immo', tag: 'Immobilien', slug: 'makler',
+    title: 'Immobilienmakler',
+    highlight: 'Meistgebucht 2026',
+    useCases: [
+      { headline: 'Expose-Erstellung', detail: 'Aus Eckdaten in unter 5 Minuten, auf Niveau einer Premium-Agentur.' },
+      { headline: 'Lead-Qualifizierung', detail: 'Automatische Erstantwort auf Anfragen, Priorisierung nach Kaufkraft.' },
+      { headline: 'Besichtigungs-Koordination', detail: 'Nachfass-Sequenzen automatisiert, keine Kontakte gehen verloren.' },
+    ],
+  },
+  {
+    cluster: 'immo', tag: 'Verwaltung', slug: 'hausverwaltung',
+    title: 'Hausverwaltung',
+    useCases: [
+      { headline: 'Mieteranfragen kategorisieren', detail: 'Und den zustaendigen Mitarbeiter direkt zuweisen.' },
+      { headline: 'Handwerker-Beauftragung', detail: 'Bei Schadensmeldungen automatisiert mit passendem Gewerk.' },
+      { headline: 'Nebenkostenabrechnungen', detail: 'Vorbereiten und versenden aus Buchhaltung und Zaehlerstaenden.' },
+    ],
+  },
+  {
+    cluster: 'immo', tag: 'Projekte', slug: 'bautraeger',
+    title: 'Bautraeger und Projektentwickler',
+    useCases: [
+      { headline: 'Interessenten-Verwaltung', detail: 'Und Reservierungsprozess mit automatischer Statusverfolgung.' },
+      { headline: 'Baustatus-Updates', detail: 'Automatisch an Kaeufer kommunizieren, weniger Anrufe.' },
+      { headline: 'Dokumenten-Management', detail: 'Fuer Notartermine, alle Unterlagen zeitgerecht bereit.' },
+    ],
+  },
+  {
+    cluster: 'immo', tag: 'FM', slug: 'facility',
+    title: 'Facility Management',
+    useCases: [
+      { headline: 'Wartungsanfragen automatisch priorisieren', detail: 'Zuweisen und bestaetigen mit SLA-Matching, Notfall zuerst.' },
+      { headline: 'Reinigungsplaene', detail: 'Dienstleister-Koordination mit Schichtplan und Vertretungslogik.' },
+      { headline: 'Vertragsmanagement', detail: 'Verlaengerungs-Erinnerungen rechtzeitig vor Kuendigungsfristen.' },
+    ],
+  },
+  {
+    cluster: 'immo', tag: 'Services', slug: 'reinigung',
+    title: 'Reinigung und Hausmeisterservice',
+    useCases: [
+      { headline: 'Auftragsplanung und Routenoptimierung', detail: 'Effizienteste Route pro Tag, bis zu 2 Stunden Ersparnis pro Team.' },
+      { headline: 'Kundenkommunikation', detail: 'Auftragsbestaetigung und automatische Info bei Verspaetung.' },
+      { headline: 'Rechnungsstellung', detail: 'Automatisch nach Auftragsabschluss, inkl. Zahlungserinnerungen.' },
+    ],
+  },
+];
+
+function ArrowRight({ size = 14 }: { size?: number }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <line x1="2" y1="7" x2="12" y2="7" /><polyline points="8,3 12,7 8,11" />
     </svg>
   );
 }
 
-const USE_CASES = [
-  {
-    branche: 'Immobilienwirtschaft',
-    icon: '🏠',
-    examples: [
-      { task: 'Lead-Erfassung', before: 'Manuell aus ImmoScout24 kopieren', after: 'Automatischer Import ins CRM' },
-      { task: 'Exposé-Erstellung', before: 'Extern ausgelagert, 2-3 Tage', after: 'KI-generiert in unter 10 Minuten' },
-      { task: 'Mieteingang-Kontrolle', before: 'Excel-Abgleich jeden Monat', after: 'Automatischer Abgleich und Mahnversand' },
-      { task: 'Besichtigungstermine', before: 'Manuelle Koordination per Telefon', after: 'Selbstbuchung mit Kalenderintegration' },
-    ],
-  },
-  {
-    branche: 'Handwerksbetriebe',
-    icon: '🔧',
-    examples: [
-      { task: 'Anfragebestätigung', before: 'Kunden warten Stunden auf Antwort', after: 'Sofortige KI-Bestätigung in Sekunden' },
-      { task: 'Angebotserstellung', before: '45 Minuten pro Angebot', after: 'Unter 10 Minuten mit KI-Vorlagen' },
-      { task: 'Rechnungsstellung', before: 'Manuell, oft verspätet', after: 'Automatisch nach Auftragsabschluss (ZUGFeRD)' },
-      { task: 'Bewertungsanfragen', before: 'Wird meistens vergessen', after: 'Automatische Google-Bewertungsanfrage' },
-    ],
-  },
-  {
-    branche: 'Bauunternehmen',
-    icon: '🏗️',
-    examples: [
-      { task: 'Wochenbericht', before: '2-3 Stunden Zusammenfassung', after: 'Automatisch aus Projektdaten generiert' },
-      { task: 'Mängelmanagement', before: 'E-Mail-Chaos ohne Eskalation', after: 'Strukturiert mit automatischer Eskalation' },
-      { task: 'Subunternehmer-Koordination', before: 'Jede Rückfrage über den Bauleiter', after: 'Direkte KI-gestützte Kommunikation' },
-      { task: 'Übergabedokumentation', before: 'Tagelange manuelle Zusammenstellung', after: 'Automatisch generiert bei Projektabschluss' },
-    ],
-  },
-];
+function PlusIcon({ rotated }: { rotated: boolean }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+      style={{ transform: rotated ? 'rotate(45deg)' : 'none', transition: 'transform 0.3s ease' }}>
+      <path d="M7 3v8M3 7h8" stroke={CORAL} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function KIAutomatisierungPage() {
-  useEffect(() => { initTracking(); trackPageView(); }, []);
+  const { t } = useLanguage();
+  const [filter, setFilter] = useState<Cluster>('all');
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    initTracking();
+    trackPageView();
+    // Auto-expand first card of each cluster on load
+    const firstBau = INDUSTRIES.find(i => i.cluster === 'bau')?.slug;
+    const firstImmo = INDUSTRIES.find(i => i.cluster === 'immo')?.slug;
+    setExpanded(new Set([firstBau!, firstImmo!]));
+    // Honor hash (#bau or #immo) to preset filter
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'bau' || hash === 'immo') setFilter(hash as Cluster);
+    }
+  }, []);
+
+  const toggleExpand = (slug: string) => {
+    setExpanded(prev => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
+      return next;
+    });
+  };
+
+  const visibleIndustries = INDUSTRIES.filter(i => filter === 'all' || i.cluster === filter);
+  const bauCount = INDUSTRIES.filter(i => i.cluster === 'bau').length;
+  const immoCount = INDUSTRIES.filter(i => i.cluster === 'immo').length;
 
   return (
     <main style={{ background: BG, color: TEXT_PRIMARY, minHeight: '100vh' }}>
       <Nav />
 
       {/* Hero */}
-      <section style={{ padding: '80px 32px 60px', textAlign: 'center' }}>
-        <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>KI-Automatisierung</div>
-        <h1 style={{ fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 16px', color: TEXT_PRIMARY }}>
-          Was bedeutet KI-Automatisierung für Ihren Betrieb?
+      <section style={{ padding: '80px 32px 40px', textAlign: 'center', maxWidth: 1000, margin: '0 auto' }}>
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8,
+          background: 'rgba(232,71,42,0.08)', border: `1px solid rgba(232,71,42,0.2)`,
+          color: CORAL, fontSize: 12, fontWeight: 600, padding: '6px 14px', borderRadius: 20,
+          textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 24,
+        }}>
+          <span style={{ width: 5, height: 5, background: CORAL, borderRadius: '50%' }} />
+          {t('auto.badge')}
+        </div>
+        <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20, color: TEXT_PRIMARY }}>
+          <span>{t('auto.hero.part1')}</span>
+          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('auto.hero.italic')}</span>
         </h1>
-        <p style={{ fontSize: 18, color: TEXT_SECONDARY, lineHeight: 1.7, maxWidth: 640, margin: '0 auto' }}>
-          KI-Automatisierung ersetzt manuelle, wiederkehrende Aufgaben durch intelligente Systeme. Sie sparen Zeit, reduzieren Fehler und können sich auf wertschöpfende Arbeit konzentrieren.
+        <p style={{ fontSize: 'clamp(16px, 1.6vw, 19px)', color: TEXT_SECONDARY, maxWidth: 700, margin: '0 auto', lineHeight: 1.7 }}>
+          {t('auto.hero.subtext')}
         </p>
       </section>
 
-      {/* Wie es funktioniert */}
-      <section style={{ padding: '0 32px 80px' }}>
-        <div style={{ maxWidth: 900, margin: '0 auto' }}>
-          <h2 style={{ fontSize: 28, fontWeight: 700, color: TEXT_PRIMARY, marginBottom: 32, textAlign: 'center', letterSpacing: '-0.02em' }}>So funktioniert es</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }} className="three-col-auto">
-            {[
-              { step: '1', title: 'Analyse', desc: 'Wir analysieren Ihre Prozesse und identifizieren die größten Zeitfresser.' },
-              { step: '2', title: 'Automatisierung', desc: 'Wir bauen maßgeschneiderte KI-Lösungen für Ihre konkreten Abläufe.' },
-              { step: '3', title: 'Optimierung', desc: 'Wir überwachen, messen und verbessern die Automatisierungen laufend.' },
-            ].map((item, i) => (
-              <div key={i} style={{ background: BG_CARD, border: `1px solid ${BORDER}`, borderRadius: 14, padding: 28, textAlign: 'center' }}>
-                <div style={{ fontSize: 32, fontWeight: 700, color: CORAL, marginBottom: 12 }}>{item.step}</div>
-                <div style={{ fontSize: 18, fontWeight: 600, color: TEXT_PRIMARY, marginBottom: 8 }}>{item.title}</div>
-                <p style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.7, margin: 0 }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* Cluster Tabs */}
+      <section style={{ padding: '24px 32px', display: 'flex', justifyContent: 'center' }}>
+        <div style={{
+          display: 'inline-flex', gap: 6, padding: 6,
+          background: BG_ELEVATED, border: `1px solid ${BORDER}`, borderRadius: 14,
+          flexWrap: 'wrap',
+        }}>
+          {[
+            { id: 'all' as Cluster, label: t('auto.tab.all'), count: INDUSTRIES.length },
+            { id: 'bau' as Cluster, label: t('auto.tab.bau'), count: bauCount },
+            { id: 'immo' as Cluster, label: t('auto.tab.immo'), count: immoCount },
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setFilter(tab.id);
+                if (typeof window !== 'undefined') {
+                  if (tab.id === 'all') history.replaceState(null, '', '/ki-automatisierung');
+                  else history.replaceState(null, '', `/ki-automatisierung#${tab.id}`);
+                }
+              }}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                background: filter === tab.id ? CORAL : 'transparent',
+                color: filter === tab.id ? '#fff' : TEXT_SECONDARY,
+                border: 'none', padding: '10px 18px', borderRadius: 10,
+                fontSize: 14, fontWeight: 500, cursor: 'pointer',
+                transition: 'all 0.25s ease', letterSpacing: '-0.01em',
+                fontFamily: 'inherit',
+              }}
+            >
+              {tab.label}
+              <span style={{
+                fontSize: 11, padding: '2px 7px', borderRadius: 10,
+                background: filter === tab.id ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)',
+                fontFamily: 'monospace',
+              }}>{tab.count}</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* Use Cases nach Branche */}
-      {USE_CASES.map((branche, bi) => (
-        <section key={bi} style={{ padding: '60px 32px', background: bi % 2 === 0 ? BG_ELEVATED : BG }}>
-          <div style={{ maxWidth: 900, margin: '0 auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
-              <span style={{ fontSize: 32 }}>{branche.icon}</span>
-              <h2 style={{ fontSize: 28, fontWeight: 700, color: TEXT_PRIMARY, letterSpacing: '-0.02em', margin: 0 }}>{branche.branche}</h2>
+      {/* Industries */}
+      <section style={{ padding: '20px 32px 60px', maxWidth: 1280, margin: '0 auto' }}>
+        {(filter === 'all' || filter === 'bau') && (
+          <div id="bau" style={{ marginBottom: 48 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, padding: '0 4px' }}>
+              <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: TEXT_MUTED, fontFamily: 'monospace' }}>
+                {t('auto.cluster1.label')}
+              </span>
+              <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${BORDER}, transparent)` }} />
             </div>
-
-            <div style={{ display: 'grid', gap: 12 }}>
-              {/* Header */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16, padding: '0 16px' }} className="use-case-grid">
-                <div style={{ fontSize: 12, fontWeight: 600, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Aufgabe</div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Vorher</div>
-                <div style={{ fontSize: 12, fontWeight: 600, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Mit KI</div>
-              </div>
-              {branche.examples.map((ex, j) => (
-                <div key={j} style={{
-                  display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16,
-                  background: BG_CARD, border: `1px solid ${BORDER}`, borderRadius: 10, padding: 16,
-                }} className="use-case-grid">
-                  <div style={{ fontSize: 14, fontWeight: 600, color: TEXT_PRIMARY }}>{ex.task}</div>
-                  <div style={{ fontSize: 13, color: TEXT_MUTED, lineHeight: 1.6 }}>{ex.before}</div>
-                  <div style={{ fontSize: 13, color: CORAL, fontWeight: 500, lineHeight: 1.6 }}>{ex.after}</div>
-                </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 20, alignItems: 'start' }}>
+              {INDUSTRIES.filter(i => i.cluster === 'bau').map(industry => (
+                <IndustryCard
+                  key={industry.slug}
+                  industry={industry}
+                  expanded={expanded.has(industry.slug)}
+                  onToggle={() => toggleExpand(industry.slug)}
+                />
               ))}
             </div>
           </div>
-        </section>
-      ))}
+        )}
 
-      {/* KI-Autopilot Pricing */}
-      <section style={{ padding: '80px 32px', background: BG }}>
-        <div style={{ maxWidth: 700, margin: '0 auto' }}>
-          <div style={{
-            background: BG_CARD, border: `1px solid rgba(232,71,42,0.25)`, borderRadius: 16,
-            padding: 'clamp(32px, 5vw, 48px)', position: 'relative',
-            boxShadow: '0 0 40px rgba(232,71,42,0.06)',
-          }}>
-            <div style={{
-              position: 'absolute', top: -1, left: '50%', transform: 'translateX(-50%)',
-              background: CORAL, color: '#fff', fontSize: 10, fontWeight: 700,
-              padding: '5px 16px', borderRadius: '0 0 8px 8px', letterSpacing: '0.06em',
-            }}>
-              LAUFENDE AUTOMATISIERUNG
+        {(filter === 'all' || filter === 'immo') && (
+          <div id="immo" style={{ marginBottom: 48 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, padding: '0 4px' }}>
+              <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: TEXT_MUTED, fontFamily: 'monospace' }}>
+                {t('auto.cluster2.label')}
+              </span>
+              <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${BORDER}, transparent)` }} />
             </div>
-
-            <div style={{ textAlign: 'center', marginBottom: 32, marginTop: 8 }}>
-              <h2 style={{ fontSize: 28, fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 8px' }}>KI-Autopilot</h2>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 32, fontWeight: 700, color: TEXT_PRIMARY }}>ab 1.500 EUR/Mo</span>
-                <span style={{ fontSize: 13, color: TEXT_MUTED }}>keine Einrichtungsgebühr, 3 Mon. Minimum</span>
-              </div>
-              <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, marginTop: 16 }}>
-                Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.
-              </p>
-            </div>
-
-            <div style={{ marginBottom: 32 }}>
-              {[
-                'Bis zu 3 neue Automatisierungen pro Monat',
-                'Monitoring und Wartung aller aktiven Automationen',
-                'Monatlicher ROI-Report',
-                'Priority Support (E-Mail + optional Slack)',
-                'Quartalsweise Strategie-Review (30 Min.)',
-                'DSGVO-konform, EU-Server',
-              ].map((f, i) => (
-                <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 12 }}>
-                  <span style={{ flexShrink: 0, marginTop: 2 }}><CheckIcon /></span>
-                  <span style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.6 }}>{f}</span>
-                </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: 20, alignItems: 'start' }}>
+              {INDUSTRIES.filter(i => i.cluster === 'immo').map(industry => (
+                <IndustryCard
+                  key={industry.slug}
+                  industry={industry}
+                  expanded={expanded.has(industry.slug)}
+                  onToggle={() => toggleExpand(industry.slug)}
+                />
               ))}
             </div>
-
-            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-                onClick={() => trackClick('ki_auto_autopilot_cta', 'Erstgespräch buchen')}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  background: CORAL, color: '#fff', padding: '13px 24px', borderRadius: 10,
-                  fontSize: 15, fontWeight: 700, textDecoration: 'none',
-                }}>
-                Erstgespräch buchen <ArrowRight />
-              </a>
-              <a href="mailto:hertle.anjuli@praxisnovaai.com?subject=Frage%20zum%20KI-Autopilot"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  background: 'transparent', color: TEXT_SECONDARY, padding: '13px 24px', borderRadius: 10,
-                  fontSize: 15, fontWeight: 600, textDecoration: 'none', border: `1px solid ${BORDER}`,
-                }}>
-                Fragen stellen
-              </a>
-            </div>
           </div>
-        </div>
+        )}
       </section>
 
-      {/* CTA */}
-      <section style={{ padding: '80px 32px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 16px' }}>
-          Bereit für den ersten Schritt?
+      {/* Outro CTA */}
+      <section style={{ padding: '80px 32px', textAlign: 'center', maxWidth: 720, margin: '0 auto' }}>
+        <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.15, marginBottom: 20, color: TEXT_PRIMARY }}>
+          <span>{t('auto.outro.part1')}</span>
+          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('auto.outro.italic')}</span>
         </h2>
-        <p style={{ fontSize: 17, color: TEXT_SECONDARY, margin: '0 0 32px', lineHeight: 1.7 }}>
-          Starten Sie mit dem kostenlosen Potenzialrechner oder buchen Sie direkt Ihren KI-Quickcheck.
+        <p style={{ fontSize: 16, color: TEXT_SECONDARY, marginBottom: 28, lineHeight: 1.7 }}>
+          {t('auto.outro.text')}
         </p>
-        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
-            onClick={() => trackClick('ki_auto_cta', 'KI-Quickcheck buchen')}
-            style={{
-              background: CORAL, color: '#fff', padding: '14px 28px', borderRadius: 10,
-              fontSize: 15, fontWeight: 700, textDecoration: 'none',
-            }}>
-            KI-Quickcheck buchen <ArrowRight />
-          </a>
-          <Link href="/potenzialrechner"
-            style={{
-              background: 'transparent', color: TEXT_SECONDARY, padding: '14px 28px', borderRadius: 10,
-              fontSize: 15, fontWeight: 600, textDecoration: 'none', border: `1px solid ${BORDER}`,
-            }}>
-            Kostenloser Potenzialrechner →
-          </Link>
-        </div>
+        <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
+          onClick={() => trackClick('ki_auto_outro_cta', 'Erstgespraech buchen')}
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: CORAL, color: '#fff', padding: '14px 28px', borderRadius: 10,
+            fontSize: 15, fontWeight: 700, textDecoration: 'none',
+          }}>
+          {t('auto.outro.cta')} <ArrowRight />
+        </a>
       </section>
 
       <Footer />
-
-      <style>{`
-        @media (max-width: 768px) {
-          .three-col-auto { grid-template-columns: 1fr !important; }
-          .use-case-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </main>
+  );
+}
+
+function IndustryCard({ industry, expanded, onToggle }: { industry: Industry; expanded: boolean; onToggle: () => void }) {
+  const { t } = useLanguage();
+  return (
+    <article
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest('a')) return;
+        onToggle();
+      }}
+      style={{
+        background: BG_CARD,
+        border: `1px solid ${expanded ? 'rgba(232, 71, 42, 0.4)' : BORDER}`,
+        borderRadius: 18,
+        overflow: 'hidden',
+        transition: 'border-color 0.3s ease, transform 0.3s ease',
+        cursor: 'pointer',
+        position: 'relative',
+      }}
+      onMouseEnter={(e) => { if (!expanded) e.currentTarget.style.borderColor = BORDER_HOVER; }}
+      onMouseLeave={(e) => { if (!expanded) e.currentTarget.style.borderColor = BORDER; }}
+    >
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 2,
+        background: CORAL,
+        transform: expanded ? 'scaleX(1)' : 'scaleX(0)',
+        transformOrigin: 'left',
+        transition: 'transform 0.4s ease',
+      }} />
+
+      <div style={{ padding: '26px 26px 20px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 10, color: CORAL, letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 6, fontWeight: 500, fontFamily: 'monospace' }}>
+            {industry.tag}
+          </div>
+          <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.02em', color: TEXT_PRIMARY, marginBottom: 8 }}>
+            {industry.title}
+          </div>
+          <div style={{ fontSize: 11, color: TEXT_MUTED, fontFamily: 'monospace' }}>
+            {industry.useCases.length} {t('auto.use.cases')}
+          </div>
+        </div>
+        <div style={{
+          width: 28, height: 28, flexShrink: 0, borderRadius: 8,
+          background: 'rgba(232,71,42,0.08)', border: '1px solid rgba(232,71,42,0.2)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', color: CORAL,
+        }}>
+          <PlusIcon rotated={expanded} />
+        </div>
+      </div>
+
+      <div style={{
+        maxHeight: expanded ? 900 : 0,
+        overflow: 'hidden',
+        transition: 'max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1)',
+      }}>
+        <div style={{ padding: '6px 26px 26px' }}>
+          {industry.useCases.map((uc, i) => (
+            <div key={i} style={{
+              padding: '14px 0',
+              borderTop: `1px dashed ${BORDER}`,
+              borderBottom: i === industry.useCases.length - 1 ? `1px dashed ${BORDER}` : 'none',
+              display: 'flex', gap: 14, alignItems: 'flex-start',
+            }}>
+              <span style={{ flexShrink: 0, fontSize: 11, color: CORAL, paddingTop: 2, fontWeight: 500, letterSpacing: '0.05em', fontFamily: 'monospace' }}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div style={{ fontSize: 14, lineHeight: 1.65, color: TEXT_SECONDARY }}>
+                <strong style={{ color: TEXT_PRIMARY, fontWeight: 600 }}>{uc.headline}.</strong>{' '}
+                {uc.detail}
+              </div>
+            </div>
+          ))}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 20, flexWrap: 'wrap' }}>
+            <a
+              href={SITE_CONFIG.calendly}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => { e.stopPropagation(); trackClick(`ki_auto_${industry.slug}_cta`, 'Erstgespraech buchen'); }}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8,
+                background: CORAL, color: '#fff', padding: '10px 18px', borderRadius: 8,
+                fontSize: 13, fontWeight: 600, textDecoration: 'none', letterSpacing: '-0.01em',
+              }}>
+              {t('auto.industry.cta')} <ArrowRight size={12} />
+            </a>
+            {industry.highlight && (
+              <span style={{ fontSize: 12, color: TEXT_MUTED, fontFamily: 'monospace', letterSpacing: '0.03em' }}>
+                {industry.highlight}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
