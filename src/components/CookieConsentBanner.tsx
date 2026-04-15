@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CORAL = '#E8472A';
 const CONSENT_KEY = 'pn_cookie_consent';
@@ -13,6 +14,7 @@ type ConsentSettings = {
 };
 
 export default function CookieConsentBanner() {
+  const { t } = useLanguage();
   const [show, setShow] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [consent, setConsent] = useState<ConsentSettings>({
@@ -152,7 +154,7 @@ export default function CookieConsentBanner() {
                   margin: '0 0 12px 0',
                 }}
               >
-                Datenschutz & Cookies
+                {t('cookie.title')}
               </h3>
               <p
                 style={{
@@ -163,8 +165,7 @@ export default function CookieConsentBanner() {
                   margin: '0 0 20px 0',
                 }}
               >
-                Wir nutzen Cookies für essenzielle Funktionen und zur Verbesserung unserer Website. Sie
-                können Ihre Einstellungen jederzeit anpassen.{' '}
+                {t('cookie.text')}{' '}
                 <a
                   href="/datenschutz"
                   style={{
@@ -173,7 +174,7 @@ export default function CookieConsentBanner() {
                     fontWeight: 600,
                   }}
                 >
-                  Zur Datenschutzerklärung
+                  {t('cookie.link.privacy')}
                 </a>
               </p>
 
@@ -202,7 +203,7 @@ export default function CookieConsentBanner() {
                   onMouseEnter={(e) => (e.currentTarget.style.background = '#D63A1F')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = CORAL)}
                 >
-                  Alle akzeptieren
+                  {t('cookie.accept.all')}
                 </button>
 
                 <button
@@ -228,7 +229,7 @@ export default function CookieConsentBanner() {
                     e.currentTarget.style.borderColor = '#333333';
                   }}
                 >
-                  Nur notwendige
+                  {t('cookie.accept.necessary')}
                 </button>
 
                 <button
@@ -248,7 +249,7 @@ export default function CookieConsentBanner() {
                   onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.8')}
                   onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                 >
-                  Einstellungen
+                  {t('cookie.details.customize')}
                 </button>
               </div>
             </div>

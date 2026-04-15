@@ -6,6 +6,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 import { trackClick, trackPageView, initTracking } from '@/lib/tracking';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CORAL = '#E8472A';
 const TEXT_PRIMARY = '#F0F0F5';
@@ -179,6 +180,7 @@ function PlusIcon({ rotated }: { rotated: boolean }) {
 }
 
 export default function KIAutomatisierungPage() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<Cluster>('all');
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
@@ -222,16 +224,14 @@ export default function KIAutomatisierungPage() {
           textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 24,
         }}>
           <span style={{ width: 5, height: 5, background: CORAL, borderRadius: '50%' }} />
-          14 Branchen. 1 Plattform. DACH-fokussiert.
+          {t('auto.badge')}
         </div>
         <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', marginBottom: 20, color: TEXT_PRIMARY }}>
-          <span>Was automatisieren wir </span>
-          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>in Ihrer Branche?</span>
+          <span>{t('auto.hero.part1')}</span>
+          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('auto.hero.italic')}</span>
         </h1>
         <p style={{ fontSize: 'clamp(16px, 1.6vw, 19px)', color: TEXT_SECONDARY, maxWidth: 700, margin: '0 auto', lineHeight: 1.7 }}>
-          Kein generisches KI-Marketing. Wir zeigen Ihnen konkret, welche wiederkehrenden
-          Prozesse Ihres Betriebs KI heute abnehmen kann. Mit Beispielen aus der Praxis von
-          Handwerk, Bau und Immobilienverwaltung in DACH.
+          {t('auto.hero.subtext')}
         </p>
       </section>
 
@@ -243,9 +243,9 @@ export default function KIAutomatisierungPage() {
           flexWrap: 'wrap',
         }}>
           {[
-            { id: 'all' as Cluster, label: 'Alle Branchen', count: INDUSTRIES.length },
-            { id: 'bau' as Cluster, label: 'Bau und Handwerk', count: bauCount },
-            { id: 'immo' as Cluster, label: 'Immobilien und Verwaltung', count: immoCount },
+            { id: 'all' as Cluster, label: t('auto.tab.all'), count: INDUSTRIES.length },
+            { id: 'bau' as Cluster, label: t('auto.tab.bau'), count: bauCount },
+            { id: 'immo' as Cluster, label: t('auto.tab.immo'), count: immoCount },
           ].map(tab => (
             <button
               key={tab.id}
@@ -283,7 +283,7 @@ export default function KIAutomatisierungPage() {
           <div id="bau" style={{ marginBottom: 48 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, padding: '0 4px' }}>
               <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: TEXT_MUTED, fontFamily: 'monospace' }}>
-                Cluster 01 / Bau und Handwerk
+                {t('auto.cluster1.label')}
               </span>
               <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${BORDER}, transparent)` }} />
             </div>
@@ -304,7 +304,7 @@ export default function KIAutomatisierungPage() {
           <div id="immo" style={{ marginBottom: 48 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, padding: '0 4px' }}>
               <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: TEXT_MUTED, fontFamily: 'monospace' }}>
-                Cluster 02 / Immobilien und Verwaltung
+                {t('auto.cluster2.label')}
               </span>
               <span style={{ flex: 1, height: 1, background: `linear-gradient(to right, ${BORDER}, transparent)` }} />
             </div>
@@ -325,12 +325,11 @@ export default function KIAutomatisierungPage() {
       {/* Outro CTA */}
       <section style={{ padding: '80px 32px', textAlign: 'center', maxWidth: 720, margin: '0 auto' }}>
         <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.15, marginBottom: 20, color: TEXT_PRIMARY }}>
-          <span>Nicht sicher, </span>
-          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>wo Sie anfangen sollen?</span>
+          <span>{t('auto.outro.part1')}</span>
+          <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('auto.outro.italic')}</span>
         </h2>
         <p style={{ fontSize: 16, color: TEXT_SECONDARY, marginBottom: 28, lineHeight: 1.7 }}>
-          Buchen Sie 20 kostenlose Minuten mit uns. Wir schauen gemeinsam auf Ihre Prozesse und
-          zeigen Ihnen, welcher Use Case den schnellsten Return bringt. Ohne Verkaufsdruck.
+          {t('auto.outro.text')}
         </p>
         <a href={SITE_CONFIG.calendly} target="_blank" rel="noreferrer"
           onClick={() => trackClick('ki_auto_outro_cta', 'Erstgespraech buchen')}
@@ -339,7 +338,7 @@ export default function KIAutomatisierungPage() {
             background: CORAL, color: '#fff', padding: '14px 28px', borderRadius: 10,
             fontSize: 15, fontWeight: 700, textDecoration: 'none',
           }}>
-          Erstgespraech buchen <ArrowRight />
+          {t('auto.outro.cta')} <ArrowRight />
         </a>
         <div style={{ marginTop: 24 }}>
           <span style={{
@@ -349,7 +348,7 @@ export default function KIAutomatisierungPage() {
             letterSpacing: '0.1em', textTransform: 'uppercase',
           }}>
             <span style={{ width: 5, height: 5, background: CORAL, borderRadius: '50%' }} />
-            Verfuegbar in DE, AT, CH
+            {t('auto.dach.badge')}
           </span>
         </div>
       </section>
@@ -360,6 +359,7 @@ export default function KIAutomatisierungPage() {
 }
 
 function IndustryCard({ industry, expanded, onToggle }: { industry: Industry; expanded: boolean; onToggle: () => void }) {
+  const { t } = useLanguage();
   return (
     <article
       onClick={(e) => {
@@ -395,7 +395,7 @@ function IndustryCard({ industry, expanded, onToggle }: { industry: Industry; ex
             {industry.title}
           </div>
           <div style={{ fontSize: 11, color: TEXT_MUTED, fontFamily: 'monospace' }}>
-            {industry.useCases.length} Use Cases
+            {industry.useCases.length} {t('auto.use.cases')}
           </div>
         </div>
         <div style={{
@@ -440,7 +440,7 @@ function IndustryCard({ industry, expanded, onToggle }: { industry: Industry; ex
                 background: CORAL, color: '#fff', padding: '10px 18px', borderRadius: 8,
                 fontSize: 13, fontWeight: 600, textDecoration: 'none', letterSpacing: '-0.01em',
               }}>
-              Erstgespraech buchen <ArrowRight size={12} />
+              {t('auto.industry.cta')} <ArrowRight size={12} />
             </a>
             {industry.highlight && (
               <span style={{ fontSize: 12, color: TEXT_MUTED, fontFamily: 'monospace', letterSpacing: '0.03em' }}>

@@ -8,6 +8,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 import { trackClick, trackPageView, trackScrollDepth, initTracking } from '@/lib/tracking';
+import { useLanguage } from '@/context/LanguageContext';
 
 /* ── Design Tokens ── */
 const CORAL = '#E8472A';
@@ -130,6 +131,7 @@ function PremiumCard({ children, className = '', hover = true, glow = false, sty
 
 /* ── Page ── */
 export default function Page() {
+  const { t } = useLanguage();
   useEffect(() => {
     initTracking();
     trackPageView();
@@ -155,7 +157,7 @@ export default function Page() {
               letterSpacing: '0.02em',
             }}>
               <div style={{ width: 7, height: 7, borderRadius: '50%', background: CORAL, animation: 'pulse 2s infinite' }} />
-              KI-Automatisierung für Bau, Handwerk & Immobilien
+              {t('hero.badge')}
             </div>
           </motion.div>
 
@@ -164,10 +166,10 @@ export default function Page() {
               fontSize: 'clamp(38px, 5.5vw, 64px)', fontWeight: 700, lineHeight: 1.06,
               letterSpacing: '-0.03em', margin: '0 0 28px',
             }}>
-            <span style={{ color: TEXT_PRIMARY }}>Wie viel Zeit verliert </span>
-            <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>Ihr Betrieb</span><br />
-            <span style={{ color: TEXT_PRIMARY }}>an Aufgaben, </span>
-            <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>die eine KI erledigt?</span>
+            <span style={{ color: TEXT_PRIMARY }}>{t('hero.h1.part1')}</span>
+            <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('hero.h1.italic1')}</span><br />
+            <span style={{ color: TEXT_PRIMARY }}>{t('hero.h1.part2')}</span>
+            <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('hero.h1.italic2')}</span>
           </motion.h1>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
@@ -175,7 +177,7 @@ export default function Page() {
               fontSize: 'clamp(17px, 2vw, 20px)', color: TEXT_SECONDARY,
               margin: '0 auto 44px', lineHeight: 1.7, maxWidth: 620,
             }}>
-            Spezialisiert auf die Bau- und Immobilienwirtschaft im DACH-Raum. Wir automatisieren wiederkehrende Prozesse. Ihr Betrieb gewinnt Zeit für das, was wirklich zählt.
+            {t('hero.subtitle')}
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.55 }}
@@ -190,7 +192,7 @@ export default function Page() {
                 fontSize: 16, fontWeight: 700, textDecoration: 'none', letterSpacing: '-0.01em',
                 transition: 'transform 0.2s, box-shadow 0.2s',
               }}>
-              Kostenlosen Quickcheck buchen
+              {t('hero.cta.primary')}
             </a>
             <Link href="/potenzialrechner"
               onClick={() => trackClick('hero_cta_secondary', 'Kostenloser Potenzialrechner')}
@@ -202,7 +204,7 @@ export default function Page() {
                 fontSize: 16, fontWeight: 600, textDecoration: 'none', border: `1px solid ${BORDER}`,
                 transition: 'border-color 0.2s, color 0.2s',
               }}>
-              Kostenloser Potenzialrechner →
+              {t('hero.cta.secondary')} →
             </Link>
           </motion.div>
 
@@ -242,14 +244,14 @@ export default function Page() {
       <FadeUp>
         <section style={{ padding: '40px 32px 100px' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>Branchen-Cluster</div>
+            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>{t('cluster.tag')}</div>
             <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: TEXT_PRIMARY }}>
-              Welche Branche ist Ihre?
+              {t('cluster.title')}
             </h2>
             <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>
-              <span>Wir sind spezialisiert auf </span>
-              <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>14 Branchen</span>
-              <span> in DACH. Klicken Sie fuer konkrete Use Cases.</span>
+              <span>{t('cluster.subtitle.prefix')}</span>
+              <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>{t('cluster.subtitle.italic')}</span>
+              <span>{t('cluster.subtitle.suffix')}</span>
             </p>
           </div>
 
@@ -257,16 +259,16 @@ export default function Page() {
             {[
               {
                 Icon: WrenchIcon,
-                title: 'Bau und Handwerk',
-                sub: '9 Branchen',
+                title: t('cluster.bau.title'),
+                sub: t('cluster.bau.count'),
                 industries: ['Bauunternehmen und GU', 'Subunternehmer', 'Elektro', 'SHK', 'Maler', 'Schreiner', 'Fenster / Tueren / Fassaden', 'Architekten', 'Energieberater / Solar'],
                 href: '/ki-automatisierung#bau',
                 trackingId: 'cluster_bau',
               },
               {
                 Icon: KeyIcon,
-                title: 'Immobilien und Verwaltung',
-                sub: '5 Branchen',
+                title: t('cluster.immo.title'),
+                sub: t('cluster.immo.count'),
                 industries: ['Immobilienmakler', 'Hausverwaltung', 'Bautraeger und Projektentwickler', 'Facility Management', 'Reinigung und Hausmeister'],
                 href: '/ki-automatisierung#immo',
                 trackingId: 'cluster_immo',
@@ -297,7 +299,7 @@ export default function Page() {
                     ))}
                   </div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: '#fff', background: CORAL, padding: '10px 18px', borderRadius: 8, fontWeight: 600, letterSpacing: '-0.01em' }}>
-                    Alle Use Cases ansehen <ArrowRight />
+                    {t('cluster.cta')} <ArrowRight />
                   </div>
                 </PremiumCard>
               </Link>

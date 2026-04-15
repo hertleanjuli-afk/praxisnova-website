@@ -461,6 +461,278 @@ const translations: Translations = {
     de: 'Rechtliches',
     en: 'Legal',
   },
+  'footer.tagline': {
+    de: 'KI-Schulung und Prozessautomatisierung',
+    en: 'AI training and process automation',
+  },
+  'footer.dach': {
+    de: 'Wir betreuen Kunden in Deutschland, Österreich und der Schweiz.',
+    en: 'We serve clients in Germany, Austria and Switzerland.',
+  },
+  'footer.cookie.settings': {
+    de: 'Cookie-Einstellungen',
+    en: 'Cookie settings',
+  },
+  'footer.copyright': {
+    de: '© 2026 PraxisNova AI. Alle Rechte vorbehalten.',
+    en: '© 2026 PraxisNova AI. All rights reserved.',
+  },
+
+  // ── Hero italic accents (Session 2) ──
+  'hero.h1.part1': {
+    de: 'Wie viel Zeit verliert ',
+    en: 'How much time does ',
+  },
+  'hero.h1.italic1': {
+    de: 'Ihr Betrieb',
+    en: 'your business lose',
+  },
+  'hero.h1.part2': {
+    de: 'an Aufgaben, ',
+    en: 'on tasks ',
+  },
+  'hero.h1.italic2': {
+    de: 'die eine KI erledigt?',
+    en: 'that AI handles?',
+  },
+
+  // ── Cluster Section (Homepage) ──
+  'cluster.tag': {
+    de: 'Branchen-Cluster',
+    en: 'Industry Clusters',
+  },
+  'cluster.title': {
+    de: 'Welche Branche ist Ihre?',
+    en: 'Which industry is yours?',
+  },
+  'cluster.subtitle.prefix': {
+    de: 'Wir sind spezialisiert auf ',
+    en: 'We specialise in ',
+  },
+  'cluster.subtitle.italic': {
+    de: '14 Branchen',
+    en: '14 industries',
+  },
+  'cluster.subtitle.suffix': {
+    de: ' in DACH. Klicken Sie für konkrete Use Cases.',
+    en: ' across DACH. Click for concrete use cases.',
+  },
+  'cluster.bau.title': {
+    de: 'Bau und Handwerk',
+    en: 'Construction and Trades',
+  },
+  'cluster.bau.count': {
+    de: '9 Branchen',
+    en: '9 industries',
+  },
+  'cluster.immo.title': {
+    de: 'Immobilien und Verwaltung',
+    en: 'Real Estate and Property Management',
+  },
+  'cluster.immo.count': {
+    de: '5 Branchen',
+    en: '5 industries',
+  },
+  'cluster.cta': {
+    de: 'Alle Use Cases ansehen',
+    en: 'View all use cases',
+  },
+
+  // ── /ki-automatisierung Framework ──
+  'auto.badge': {
+    de: '14 Branchen. 1 Plattform. DACH-fokussiert.',
+    en: '14 industries. 1 platform. DACH-focused.',
+  },
+  'auto.hero.part1': {
+    de: 'Was automatisieren wir ',
+    en: 'What do we automate ',
+  },
+  'auto.hero.italic': {
+    de: 'in Ihrer Branche?',
+    en: 'in your industry?',
+  },
+  'auto.hero.subtext': {
+    de: 'Kein generisches KI-Marketing. Wir zeigen Ihnen konkret, welche wiederkehrenden Prozesse Ihres Betriebs KI heute abnehmen kann. Mit Beispielen aus der Praxis von Handwerk, Bau und Immobilienverwaltung in DACH.',
+    en: 'No generic AI marketing. We show you exactly which recurring processes AI can take over today. With examples from the daily work of trades, construction and real estate in DACH.',
+  },
+  'auto.tab.all': {
+    de: 'Alle Branchen',
+    en: 'All industries',
+  },
+  'auto.tab.bau': {
+    de: 'Bau und Handwerk',
+    en: 'Construction and Trades',
+  },
+  'auto.tab.immo': {
+    de: 'Immobilien und Verwaltung',
+    en: 'Real Estate and Property',
+  },
+  'auto.cluster1.label': {
+    de: 'Cluster 01 / Bau und Handwerk',
+    en: 'Cluster 01 / Construction and Trades',
+  },
+  'auto.cluster2.label': {
+    de: 'Cluster 02 / Immobilien und Verwaltung',
+    en: 'Cluster 02 / Real Estate and Property',
+  },
+  'auto.use.cases': {
+    de: 'Use Cases',
+    en: 'Use Cases',
+  },
+  'auto.industry.cta': {
+    de: 'Erstgespräch buchen',
+    en: 'Book intro call',
+  },
+  'auto.outro.part1': {
+    de: 'Nicht sicher, ',
+    en: 'Not sure ',
+  },
+  'auto.outro.italic': {
+    de: 'wo Sie anfangen sollen?',
+    en: 'where to start?',
+  },
+  'auto.outro.text': {
+    de: 'Buchen Sie 20 kostenlose Minuten mit uns. Wir schauen gemeinsam auf Ihre Prozesse und zeigen Ihnen, welcher Use Case den schnellsten Return bringt. Ohne Verkaufsdruck.',
+    en: 'Book 20 free minutes with us. We look at your processes together and show you which use case delivers the fastest return. No sales pressure.',
+  },
+  'auto.outro.cta': {
+    de: 'Erstgespräch buchen',
+    en: 'Book intro call',
+  },
+  'auto.dach.badge': {
+    de: 'Verfügbar in DE, AT, CH',
+    en: 'Available in DE, AT, CH',
+  },
+
+  // ── /ki-quickcheck ──
+  'qc.badge': {
+    de: 'Einstieg',
+    en: 'Entry level',
+  },
+  'qc.hero.title': {
+    de: 'KI-QuickCheck. Ihr persönlicher KI-Fahrplan in 2 Wochen.',
+    en: 'AI QuickCheck. Your personal AI roadmap in 2 weeks.',
+  },
+  'qc.hero.subtext': {
+    de: 'Kein Workshop-Theater. Kein 100-Seiten-Report. Ein 60-Minuten-Interview, eine klare Roadmap, 3 konkrete Automatisierungen die Ihr Betrieb sofort umsetzen kann.',
+    en: 'No workshop theatre. No 100-page report. A 60-minute interview, a clear roadmap, 3 concrete automations your business can put in place immediately.',
+  },
+  'qc.price': {
+    de: '€490',
+    en: '€490',
+  },
+  'qc.priceNote': {
+    de: 'einmalig, auf Rechnung',
+    en: 'one-time, invoice',
+  },
+  'qc.cta': {
+    de: 'QuickCheck buchen',
+    en: 'Book QuickCheck',
+  },
+  'qc.features.title': {
+    de: 'Das bekommen Sie',
+    en: 'What you get',
+  },
+  'qc.target.title': {
+    de: 'Für wen ist der QuickCheck?',
+    en: 'Who is the QuickCheck for?',
+  },
+  'qc.process.title': {
+    de: 'So läuft der QuickCheck ab',
+    en: 'How the QuickCheck works',
+  },
+  'qc.final.title': {
+    de: 'Bereit für Ihre KI-Roadmap?',
+    en: 'Ready for your AI roadmap?',
+  },
+  'qc.final.text': {
+    de: '490 EUR einmalig. 2 Wochen Lieferzeit. 6 Monate klare Richtung.',
+    en: 'EUR 490 one-time. 2 weeks lead time. 6 months of clear direction.',
+  },
+  'qc.final.fallback': {
+    de: 'Erst Potenzial berechnen',
+    en: 'Calculate potential first',
+  },
+
+  // ── /workshops ──
+  'ws.tag.popular': {
+    de: 'MEISTGEWÄHLT',
+    en: 'MOST POPULAR',
+  },
+  'ws.tag.pro': {
+    de: 'TEAM-ENABLEMENT',
+    en: 'TEAM ENABLEMENT',
+  },
+  'ws.tag.deep': {
+    de: 'VERTIEFUNG',
+    en: 'ADVANCED',
+  },
+  'ws.cta': {
+    de: 'Workshop anfragen',
+    en: 'Request workshop',
+  },
+  'ws.bundle.cta': {
+    de: 'Paket anfragen',
+    en: 'Request bundle',
+  },
+
+  // ── Cookie Consent (DSGVO) ──
+  'cookie.title': {
+    de: 'Wir nutzen Cookies',
+    en: 'We use cookies',
+  },
+  'cookie.text': {
+    de: 'Diese Website verwendet Cookies, um Ihnen die bestmögliche Erfahrung zu bieten. Mit der Nutzung stimmen Sie unserer Datenschutzerklärung zu.',
+    en: 'This website uses cookies to provide you with the best possible experience. By using it, you agree to our privacy policy.',
+  },
+  'cookie.accept.all': {
+    de: 'Alle akzeptieren',
+    en: 'Accept all',
+  },
+  'cookie.accept.necessary': {
+    de: 'Nur notwendige',
+    en: 'Necessary only',
+  },
+  'cookie.link.privacy': {
+    de: 'Datenschutz',
+    en: 'Privacy policy',
+  },
+  'cookie.details.title': {
+    de: 'Cookie-Einstellungen anpassen',
+    en: 'Customise cookie settings',
+  },
+  'cookie.details.necessary.title': {
+    de: 'Notwendig',
+    en: 'Necessary',
+  },
+  'cookie.details.necessary.desc': {
+    de: 'Technisch erforderlich für den Betrieb der Website. Immer aktiv.',
+    en: 'Technically required for the website to work. Always active.',
+  },
+  'cookie.details.analytics.title': {
+    de: 'Analyse',
+    en: 'Analytics',
+  },
+  'cookie.details.analytics.desc': {
+    de: 'Hilft uns zu verstehen, wie Sie unsere Website nutzen.',
+    en: 'Helps us understand how you use our website.',
+  },
+  'cookie.details.marketing.title': {
+    de: 'Marketing',
+    en: 'Marketing',
+  },
+  'cookie.details.marketing.desc': {
+    de: 'Wird für personalisierte Inhalte und Kampagnen eingesetzt.',
+    en: 'Used for personalised content and campaigns.',
+  },
+  'cookie.details.save': {
+    de: 'Auswahl speichern',
+    en: 'Save selection',
+  },
+  'cookie.details.customize': {
+    de: 'Einstellungen anpassen',
+    en: 'Customise settings',
+  },
 };
 
 interface LanguageContextType {

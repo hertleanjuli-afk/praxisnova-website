@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CORAL = '#E8472A';
 
@@ -16,6 +17,7 @@ function LinkedInIcon() {
 }
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer style={{ background: '#0F1629', borderTop: '1px solid #1E2947', padding: '36px 32px 24px' }}>
       <style>{`
@@ -35,8 +37,8 @@ export default function Footer() {
             <div style={{ width: 8, height: 8, borderRadius: 2, background: CORAL }} />
             <span style={{ fontSize: 14, fontWeight: 600, color: '#fff' }}>PraxisNova AI</span>
           </div>
-          <div style={{ fontSize: 13, color: '#555', lineHeight: 1.75 }}>KI-Schulung und Prozessautomatisierung</div>
-          <div style={{ fontSize: 12, color: '#777', lineHeight: 1.75, marginTop: 6 }}>Wir betreuen Kunden in Deutschland, Österreich und der Schweiz.</div>
+          <div style={{ fontSize: 13, color: '#555', lineHeight: 1.75 }}>{t('footer.tagline')}</div>
+          <div style={{ fontSize: 12, color: '#777', lineHeight: 1.75, marginTop: 6 }}>{t('footer.dach')}</div>
           <a href={SITE_CONFIG.linkedinFirma} target="_blank" rel="noreferrer"
             className="footer-social"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 10, textDecoration: 'none', fontSize: 13 }}>
@@ -44,18 +46,18 @@ export default function Footer() {
           </a>
         </div>
         <div style={{ display: 'flex', gap: 20, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Link href="/potenzialrechner" className="footer-link">Potenzialrechner</Link>
-          <Link href="/leistungen" className="footer-link">Leistungen</Link>
-          <Link href="/ki-automatisierung" className="footer-link">KI-Automatisierung</Link>
-          <Link href="/ueber-uns" className="footer-link">Über uns</Link>
+          <Link href="/potenzialrechner" className="footer-link">{t('nav.potenzialrechner')}</Link>
+          <Link href="/ki-automatisierung" className="footer-link">{t('nav.automatisierung')}</Link>
+          <Link href="/workshops" className="footer-link">{t('nav.workshops')}</Link>
+          <Link href="/ueber-uns" className="footer-link">{t('nav.ueber-uns')}</Link>
           <Link href="/impressum" className="footer-link">Impressum</Link>
-          <Link href="/datenschutz" className="footer-link">Datenschutz</Link>
+          <Link href="/datenschutz" className="footer-link">{t('cookie.link.privacy')}</Link>
           <button
             onClick={() => { if (typeof window !== 'undefined' && (window as any).__openCookieSettings) (window as any).__openCookieSettings(); }}
             className="footer-link"
             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
           >
-            Cookie-Einstellungen
+            {t('footer.cookie.settings')}
           </button>
         </div>
         <div style={{ textAlign: 'right' }}>
@@ -65,7 +67,7 @@ export default function Footer() {
         </div>
       </div>
       <div style={{ textAlign: 'center', borderTop: '1px solid #1E2947', paddingTop: 20 }}>
-        <span style={{ fontSize: 12, color: '#555' }}>© 2026 PraxisNova AI. Alle Rechte vorbehalten.</span>
+        <span style={{ fontSize: 12, color: '#555' }}>{t('footer.copyright')}</span>
       </div>
     </footer>
   );
