@@ -22,13 +22,34 @@ const translations: Translations = {
     de: 'Automatisierung',
     en: 'Automation',
   },
+  'nav.quickcheck': {
+    de: 'QuickCheck',
+    en: 'QuickCheck',
+  },
+  'nav.workshops': {
+    de: 'Workshops',
+    en: 'Workshops',
+  },
   'nav.ueber-uns': {
     de: 'Über uns',
-    en: 'About Us',
+    en: 'About',
+  },
+  'nav.kontakt': {
+    de: 'Kontakt',
+    en: 'Contact',
   },
   'nav.cta': {
-    de: 'Quickcheck buchen',
-    en: 'Book Quickcheck',
+    de: 'Erstgespräch buchen',
+    en: 'Book Intro Call',
+  },
+  // ── Positioning ──
+  'positioning.umbrella': {
+    de: 'Spezialisiert auf die Bau- und Immobilienwirtschaft im DACH-Raum.',
+    en: 'Specialized in the construction and real estate industry across the DACH region.',
+  },
+  'positioning.region': {
+    de: 'Wir betreuen Kunden in Deutschland, Österreich und der Schweiz.',
+    en: 'We serve customers in Germany, Austria and Switzerland.',
   },
 
   // ── Hero ──
