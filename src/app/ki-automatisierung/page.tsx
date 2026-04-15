@@ -340,17 +340,6 @@ export default function KIAutomatisierungPage() {
           }}>
           {t('auto.outro.cta')} <ArrowRight />
         </a>
-        <div style={{ marginTop: 24 }}>
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            background: 'rgba(232,71,42,0.08)', border: `1px solid rgba(232,71,42,0.2)`,
-            color: CORAL, fontSize: 11, fontWeight: 600, padding: '6px 14px', borderRadius: 20,
-            letterSpacing: '0.1em', textTransform: 'uppercase',
-          }}>
-            <span style={{ width: 5, height: 5, background: CORAL, borderRadius: '50%' }} />
-            {t('auto.dach.badge')}
-          </span>
-        </div>
       </section>
 
       <Footer />

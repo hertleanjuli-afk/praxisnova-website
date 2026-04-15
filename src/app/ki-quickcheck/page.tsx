@@ -55,7 +55,7 @@ const FEATURES = [
   },
   {
     title: 'Branchen-Benchmarks inklusive',
-    desc: 'Wir vergleichen Ihre Prozesse mit anderen Betrieben Ihrer Groesse in DACH. Keine generischen Zahlen.',
+    desc: 'Wir vergleichen Ihre Prozesse mit anderen Betrieben Ihrer Groesse. Keine generischen Zahlen.',
   },
 ];
 
@@ -154,7 +154,7 @@ export default function KIQuickcheckPage() {
             ))}
           </div>
           <p style={{ color: TEXT_MUTED, fontSize: 14, lineHeight: 1.7 }}>
-            Wir sind spezialisiert auf die Bau- und Immobilienwirtschaft im DACH-Raum.
+            Wir sind spezialisiert auf die Bau- und Immobilienwirtschaft.
             Unsere Benchmarks und Use Cases kommen aus dieser Branche, nicht aus generischen KI-Studien.
           </p>
         </div>

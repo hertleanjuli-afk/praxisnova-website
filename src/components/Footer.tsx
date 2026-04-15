@@ -38,7 +38,6 @@ export default function Footer() {
             <span style={{ fontSize: 14, fontWeight: 600, color: '#fff' }}>PraxisNova AI</span>
           </div>
           <div style={{ fontSize: 13, color: '#555', lineHeight: 1.75 }}>{t('footer.tagline')}</div>
-          <div style={{ fontSize: 12, color: '#777', lineHeight: 1.75, marginTop: 6 }}>{t('footer.dach')}</div>
           <a href={SITE_CONFIG.linkedinFirma} target="_blank" rel="noreferrer"
             className="footer-social"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 10, textDecoration: 'none', fontSize: 13 }}>

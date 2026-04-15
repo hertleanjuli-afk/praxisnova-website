@@ -44,12 +44,12 @@ const translations: Translations = {
   },
   // ── Positioning ──
   'positioning.umbrella': {
-    de: 'Spezialisiert auf die Bau- und Immobilienwirtschaft im DACH-Raum.',
-    en: 'Specialized in the construction and real estate industry across the DACH region.',
+    de: 'Spezialisiert auf die Bau- und Immobilienwirtschaft.',
+    en: 'Specialized in the construction and real estate industry.',
   },
   'positioning.region': {
-    de: 'Wir betreuen Kunden in Deutschland, Österreich und der Schweiz.',
-    en: 'We serve customers in Germany, Austria and Switzerland.',
+    de: 'Wir betreuen Kunden europaweit.',
+    en: 'We serve clients across Europe.',
   },
 
   // ── Hero ──
@@ -466,8 +466,8 @@ const translations: Translations = {
     en: 'AI training and process automation',
   },
   'footer.dach': {
-    de: 'Wir betreuen Kunden in Deutschland, Österreich und der Schweiz.',
-    en: 'We serve clients in Germany, Austria and Switzerland.',
+    de: '',
+    en: '',
   },
   'footer.cookie.settings': {
     de: 'Cookie-Einstellungen',
@@ -514,8 +514,8 @@ const translations: Translations = {
     en: '14 industries',
   },
   'cluster.subtitle.suffix': {
-    de: ' in DACH. Klicken Sie für konkrete Use Cases.',
-    en: ' across DACH. Click for concrete use cases.',
+    de: '. Klicken Sie für konkrete Use Cases.',
+    en: '. Click for concrete use cases.',
   },
   'cluster.bau.title': {
     de: 'Bau und Handwerk',
@@ -540,8 +540,8 @@ const translations: Translations = {
 
   // ── /ki-automatisierung Framework ──
   'auto.badge': {
-    de: '14 Branchen. 1 Plattform. DACH-fokussiert.',
-    en: '14 industries. 1 platform. DACH-focused.',
+    de: '14 Branchen. 1 Plattform.',
+    en: '14 industries. 1 platform.',
   },
   'auto.hero.part1': {
     de: 'Was automatisieren wir ',
@@ -552,8 +552,8 @@ const translations: Translations = {
     en: 'in your industry?',
   },
   'auto.hero.subtext': {
-    de: 'Kein generisches KI-Marketing. Wir zeigen Ihnen konkret, welche wiederkehrenden Prozesse Ihres Betriebs KI heute abnehmen kann. Mit Beispielen aus der Praxis von Handwerk, Bau und Immobilienverwaltung in DACH.',
-    en: 'No generic AI marketing. We show you exactly which recurring processes AI can take over today. With examples from the daily work of trades, construction and real estate in DACH.',
+    de: 'Kein generisches KI-Marketing. Wir zeigen Ihnen konkret, welche wiederkehrenden Prozesse Ihres Betriebs KI heute abnehmen kann. Mit Beispielen aus der Praxis von Handwerk, Bau und Immobilienverwaltung.',
+    en: 'No generic AI marketing. We show you exactly which recurring processes AI can take over today. With examples from the daily work of trades, construction and real estate.',
   },
   'auto.tab.all': {
     de: 'Alle Branchen',
@@ -600,8 +600,8 @@ const translations: Translations = {
     en: 'Book intro call',
   },
   'auto.dach.badge': {
-    de: 'Verfügbar in DE, AT, CH',
-    en: 'Available in DE, AT, CH',
+    de: '',
+    en: '',
   },
 
   // ── /ki-quickcheck ──
