@@ -33,83 +33,83 @@ const INDUSTRIES: Industry[] = [
   {
     cluster: 'bau', tag: 'Generalunternehmer', slug: 'bau-gu',
     title: 'Bauunternehmen und GU',
-    highlight: '3 laufende Piloten in 2026',
+    highlight: '3 laufende Piloten 2026',
     useCases: [
-      { headline: 'Subunternehmer-Koordination', detail: 'KI liest eingehende Anfragen, priorisiert nach Dringlichkeit und schickt passende Termine automatisch raus.' },
-      { headline: 'Wochenbericht automatisch', detail: 'Aus Bautagebuch, Fotos und Zeitbuchungen entsteht jeden Freitag ein Statusbericht. Keine manuelle Zusammenfassung mehr.' },
-      { headline: 'Maengelmanagement mit Eskalation', detail: 'KI ordnet jede Maengelmeldung dem richtigen Gewerk zu und eskaliert bei Ablauf der Frist automatisch.' },
+      { headline: 'Angebotserstellung automatisiert', detail: 'Materialkosten und Subunternehmer-Anfragen in unter 10 Minuten.' },
+      { headline: 'Subunternehmer-Kommunikation', detail: 'Auftragsbestaetigung, Mahnungen, Statusupdates automatisch.' },
+      { headline: 'Baudokumentation', detail: 'Tagesberichte, Fotos und Maengellisten KI-gestuetzt erfassen.' },
     ],
   },
   {
-    cluster: 'bau', tag: 'Nachunternehmer', slug: 'subunternehmer',
+    cluster: 'bau', tag: 'Subunternehmer', slug: 'subunternehmer',
     title: 'Subunternehmer',
     useCases: [
-      { headline: 'Terminabstimmung mit GUs', detail: 'Die KI prueft Baufortschritt, Wetterlage und eigene Kapazitaeten und bestaetigt Termine in Minuten statt Tagen.' },
-      { headline: 'Einzelrechnungen automatisch', detail: 'Nach jeder abgeschlossenen Leistung wird die Rechnung auf Basis von Aufmass und Tagesberichten generiert.' },
-      { headline: 'Materialkoordination', detail: 'Lieferzeiten werden mit dem Baufortschritt abgeglichen, Engpaesse melden sich selbst.' },
+      { headline: 'Angebote auf Ausschreibungen', detail: 'In Minuten statt Stunden kalkuliert und versendet.' },
+      { headline: 'Rechnungsstellung und Nachverfolgung', detail: 'Automatisiert nach Leistungsabschluss, inkl. Mahnwesen.' },
+      { headline: 'Kommunikation mit GU', detail: 'Strukturiert, dokumentiert, jederzeit nachvollziehbar.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Handwerk', slug: 'elektro',
     title: 'Elektro',
     useCases: [
-      { headline: 'Angebot nach VDE-Standard in unter 10 Minuten', detail: 'Aus Kundeninfo und Foto der Installation wird ein vollstaendiges Angebot inkl. Normen-Referenz.' },
-      { headline: 'Terminbestaetigung und Erinnerungen', detail: 'KI schickt 24h vor Termin eine Erinnerung mit Checklist, reduziert No-Shows um bis zu 40 Prozent.' },
-      { headline: 'Stoermeldungen klassifizieren', detail: 'Priorisierung in Notfall, dringend, Routine direkt beim Eingang, automatische Terminvorschlaege.' },
+      { headline: 'Wartungsauftraege automatisch planen', detail: 'Planen und bestaetigen, inklusive Terminvorschlag an den Kunden.' },
+      { headline: 'Materialbestellungen', detail: 'Bei Unterschreitung des Mindestbestands automatisch beim Haendler.' },
+      { headline: 'Kundenanfragen qualifizieren', detail: 'Erste Qualifizierung und Termin direkt aus dem Gespraech.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Handwerk', slug: 'shk',
-    title: 'Sanitaer, Heizung, Klima',
+    title: 'Sanitaer, Heizung, Klima (SHK)',
     useCases: [
-      { headline: 'Notfall-Trias', detail: 'Jede eingehende Anfrage wird in Sekunden in Notfall, dringend oder Routine eingeordnet.' },
-      { headline: 'Wartungsintervalle', detail: 'KI kennt den Turnus jeder Anlage, erinnert Kunden 4 Wochen vorher, schlaegt drei Termine zur Selbstbuchung vor.' },
-      { headline: 'Foerderantrag Waermepumpe', detail: 'BAFA- und KfW-Foerderdaten automatisch vorbereitet, der Kunde bekommt das fertige Dokument zum Unterschreiben.' },
+      { headline: 'Notdienst-Anfragen priorisieren', detail: 'Und Techniker nach Qualifikation und Naehe zuweisen.' },
+      { headline: 'Wartungsvertraege verwalten', detail: 'Erinnerungen an Kunden 4 Wochen vor Faelligkeit mit Terminvorschlag.' },
+      { headline: 'Angebote fuer Heizungsmodernisierung', detail: 'Automatisiert erstellt, inklusive Foerderdetails.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Handwerk', slug: 'maler',
     title: 'Maler und Beschichtung',
     useCases: [
-      { headline: 'Angebot nach Quadratmetern', detail: 'Kunde schickt Fotos, KI berechnet Flaeche, Materialbedarf, Stundenaufwand. Angebot in 5 Minuten.' },
-      { headline: 'Farbberatung als Chatbot', detail: 'Erste Beratung zu Farbpaletten und Oberflaechen vollautomatisch, persoenlicher Termin nur noch bei Bedarf.' },
-      { headline: 'Nachkalkulation', detail: 'Automatischer Abgleich Plan vs. tatsaechlicher Materialverbrauch, Lerneffekt fuer die naechste Angebotskalkulation.' },
+      { headline: 'Besichtigungstermine', detail: 'Automatisch koordiniert, inklusive Anfahrts- und Parkhinweisen.' },
+      { headline: 'Angebote mit Flaechenberechnung', detail: 'Flaeche, Materialkosten und Stundenaufwand direkt kalkuliert.' },
+      { headline: 'Nachfass-Kommunikation', detail: 'Bei offenen Angeboten automatisch nach 3 und 7 Tagen.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Handwerk', slug: 'schreiner',
     title: 'Schreiner und Tischler',
     useCases: [
-      { headline: 'Konfigurator in Angebot ueberfuehren', detail: 'Online-Konfigurator-Eingaben werden direkt zu Angebot mit CAD-Vorschau und Preis.' },
-      { headline: 'Zeichnungen annotieren', detail: 'KI prueft CAD-Zeichnungen auf Vollstaendigkeit und markiert fehlende Masse automatisch.' },
-      { headline: 'Lieferterminplanung', detail: 'Aus Produktionsplan, Materialbestand und Werkstatt-Kapazitaet entsteht ein realistischer Liefertermin.' },
+      { headline: 'Kundenauftraege erfassen', detail: 'Produktionsplanung automatisch aktualisieren und Kapazitaeten sperren.' },
+      { headline: 'Lieferanten-Anfragen und Bestellungen', detail: 'Automatisiert, inkl. Preisvergleich und Lieferzeit-Check.' },
+      { headline: 'Projektstatus-Updates', detail: 'An Kunden ohne manuelle E-Mails.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Bauelemente', slug: 'fenster',
     title: 'Fenster, Tueren, Fassaden',
     useCases: [
-      { headline: 'Aufmass aus Foto', detail: 'Der Kunde schickt Fotos seiner Fensterfront, KI erstellt grobes Aufmass fuer ein Angebot noch vor dem Vor-Ort-Termin.' },
-      { headline: 'Montage-Terminplanung', detail: 'Automatische Erinnerungen an Kunden und Montageteams mit Ankunftszeit, Vorbereitungsliste und Fotodokumentation.' },
-      { headline: 'Energieeffizienz-Check', detail: 'U-Werte und Foerdermoeglichkeiten werden mit dem Angebot direkt mitgeliefert, als Verkaufsargument.' },
+      { headline: 'Aufmass-Termine planen', detail: 'Und Kundendaten strukturiert erfassen fuer den Vor-Ort-Termin.' },
+      { headline: 'Angebote mit Produktkonfigurator', detail: 'Automatisiert aus Aufmass zu Angebot mit Preis und Lieferzeit.' },
+      { headline: 'Montage-Koordination', detail: 'Und Nachbetreuung mit Checkliste und Feedback-Erinnerung.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Planung', slug: 'architekten',
     title: 'Architekten und Planungsbueros',
     useCases: [
-      { headline: 'Bauantrag-Vorpruefung', detail: 'KI prueft Vollstaendigkeit der Unterlagen gegen die Vorgaben der zustaendigen Bauaufsichtsbehoerde.' },
-      { headline: 'Revisionen versionieren', detail: 'Jede Aenderung wird dokumentiert, Kunde sieht Vorher-Nachher-Ueberblick, keine E-Mail-Ketten mehr.' },
-      { headline: 'Kostenschaetzung aus Flaeche und Gewerken', detail: 'Erste Kostenrichtung schon bei der Entwurfsskizze, nicht erst nach Ausfuehrungsplanung.' },
+      { headline: 'Projektphasen dokumentieren', detail: 'Deadlines tracken und Warnungen bei Fristgefahr.' },
+      { headline: 'Behoerdenanfragen', detail: 'Genehmigungs-Follow-ups automatisiert, keine Fristen mehr uebersehen.' },
+      { headline: 'Kundenreporting', detail: 'Projektstatus automatisiert an Bauherren, weniger Rueckfragen.' },
     ],
   },
   {
     cluster: 'bau', tag: 'Energie', slug: 'energie',
     title: 'Energieberater und Solar',
     useCases: [
-      { headline: 'Erstberatung, Foerderantrag, Angebot in unter 10 Minuten', detail: 'KI fuehrt das Gespraech, schlaegt Foerderprogramme vor, erstellt das Angebot als fertiges PDF.' },
-      { headline: 'PV-Ertragsrechnung mit Standortdaten', detail: 'Dachausrichtung, Verschattung, Wetterdaten werden zu realistischer Ertragsprognose verknuepft.' },
-      { headline: 'Foerdermittel matchen', detail: 'Aus Kundendaten werden passende Bundes-, Laender-, Kommunalfoerderungen automatisch zusammengestellt.' },
+      { headline: 'Erstberatung, Foerderantrag, Angebot', detail: 'In unter 10 Minuten automatisiert, vom Erstkontakt bis zum PDF.' },
+      { headline: 'BAFA und KfW-Antragsprozess', detail: 'Strukturiert und begleitet, keine verpassten Foerderfristen.' },
+      { headline: 'Kundennachverfolgung', detail: 'Nach Erstberatung automatisiert, inkl. Follow-up-Sequenz.' },
     ],
   },
   // ── Cluster 2: Immobilien und Verwaltung ──
@@ -118,45 +118,45 @@ const INDUSTRIES: Industry[] = [
     title: 'Immobilienmakler',
     highlight: 'Meistgebucht 2026',
     useCases: [
-      { headline: 'Expose-Erstellung in 10 Minuten', detail: 'Aus Objektdaten und Fotos entsteht ein Expose auf Niveau einer Premium-Agentur. Keine externen Texter mehr.' },
-      { headline: 'Lead-Scoring aus ImmoScout24', detail: 'Eingehende Anfragen werden automatisch nach Kaufkraft und Ernsthaftigkeit priorisiert.' },
-      { headline: 'Besichtigungen per Selbstbuchung', detail: 'Kunde waehlt Termin aus Ihrem Kalender, KI bestaetigt und versendet Adresse und Parkhinweise.' },
+      { headline: 'Expose-Erstellung', detail: 'Aus Eckdaten in unter 5 Minuten, auf Niveau einer Premium-Agentur.' },
+      { headline: 'Lead-Qualifizierung', detail: 'Automatische Erstantwort auf Anfragen, Priorisierung nach Kaufkraft.' },
+      { headline: 'Besichtigungs-Koordination', detail: 'Nachfass-Sequenzen automatisiert, keine Kontakte gehen verloren.' },
     ],
   },
   {
     cluster: 'immo', tag: 'Verwaltung', slug: 'hausverwaltung',
     title: 'Hausverwaltung',
     useCases: [
-      { headline: 'Mieteingangs-Kontrolle', detail: 'Automatischer Abgleich Kontoauszug mit Sollmieten, bei Abweichung wird die Mahnung gleich vorbereitet.' },
-      { headline: 'Schadensmeldungen zuweisen', detail: 'KI klassifiziert Schaden nach Gewerk und schickt die Meldung an den passenden Handwerker mit Terminvorschlag.' },
-      { headline: 'Nebenkostenabrechnung vorbereiten', detail: 'Aus Buchhaltung, Zaehlerstaenden und Vertraegen wird der Abrechnungsentwurf erstellt, Sie pruefen und versenden.' },
+      { headline: 'Mieteranfragen kategorisieren', detail: 'Und den zustaendigen Mitarbeiter direkt zuweisen.' },
+      { headline: 'Handwerker-Beauftragung', detail: 'Bei Schadensmeldungen automatisiert mit passendem Gewerk.' },
+      { headline: 'Nebenkostenabrechnungen', detail: 'Vorbereiten und versenden aus Buchhaltung und Zaehlerstaenden.' },
     ],
   },
   {
     cluster: 'immo', tag: 'Projekte', slug: 'bautraeger',
     title: 'Bautraeger und Projektentwickler',
     useCases: [
-      { headline: 'Kaufinteressenten-Qualifizierung', detail: 'Anfragen werden automatisch nach Finanzierungsreife, Zielgruppe und Dringlichkeit sortiert.' },
-      { headline: 'Baubeschreibung automatisch', detail: 'Aus Planunterlagen entsteht die erforderliche Baubeschreibung nach MaBV, zuletzt geprueft von Ihrem Architekten.' },
-      { headline: 'Notartermin-Koordination', detail: 'Verfuegbarkeiten aller Beteiligten werden verglichen, Einladung und Nachfassen komplett automatisch.' },
+      { headline: 'Interessenten-Verwaltung', detail: 'Und Reservierungsprozess mit automatischer Statusverfolgung.' },
+      { headline: 'Baustatus-Updates', detail: 'Automatisch an Kaeufer kommunizieren, weniger Anrufe.' },
+      { headline: 'Dokumenten-Management', detail: 'Fuer Notartermine, alle Unterlagen zeitgerecht bereit.' },
     ],
   },
   {
     cluster: 'immo', tag: 'FM', slug: 'facility',
     title: 'Facility Management',
     useCases: [
-      { headline: 'Wartungsanfragen automatisch priorisieren, zuweisen und bestaetigen', detail: 'KI versteht den Inhalt und schickt die Anfrage an das passende Team mit SLA-Zuordnung.' },
-      { headline: 'Ticket-Klassifizierung nach Dringlichkeit', detail: 'Notfall, SLA-kritisch, Routine werden direkt eingeordnet, Eskalation erfolgt ohne Wartezeiten.' },
-      { headline: 'Monatsreports fuer Eigentuemer', detail: 'Jedes Objekt bekommt automatisch einen Monatsbericht mit Tickets, Wartungen und offenen Punkten.' },
+      { headline: 'Wartungsanfragen automatisch priorisieren', detail: 'Zuweisen und bestaetigen mit SLA-Matching, Notfall zuerst.' },
+      { headline: 'Reinigungsplaene', detail: 'Dienstleister-Koordination mit Schichtplan und Vertretungslogik.' },
+      { headline: 'Vertragsmanagement', detail: 'Verlaengerungs-Erinnerungen rechtzeitig vor Kuendigungsfristen.' },
     ],
   },
   {
     cluster: 'immo', tag: 'Services', slug: 'reinigung',
     title: 'Reinigung und Hausmeisterservice',
     useCases: [
-      { headline: 'Einsatzplanung und Routenoptimierung', detail: 'KI plant die effizienteste Route, beruecksichtigt Verkehr und Prioritaeten, spart bis zu 2 Stunden pro Team pro Tag.' },
-      { headline: 'Kundenkommunikation bei Verspaetung', detail: 'Wenn ein Einsatz sich verzoegert, wird der Kunde automatisch informiert, bevor er anruft.' },
-      { headline: 'Qualitaetskontrolle per Foto', detail: 'KI prueft Einsatzfotos gegen Checkliste, Defizite werden erkannt bevor der Kunde reklamiert.' },
+      { headline: 'Auftragsplanung und Routenoptimierung', detail: 'Effizienteste Route pro Tag, bis zu 2 Stunden Ersparnis pro Team.' },
+      { headline: 'Kundenkommunikation', detail: 'Auftragsbestaetigung und automatische Info bei Verspaetung.' },
+      { headline: 'Rechnungsstellung', detail: 'Automatisch nach Auftragsabschluss, inkl. Zahlungserinnerungen.' },
     ],
   },
 ];
@@ -341,6 +341,17 @@ export default function KIAutomatisierungPage() {
           }}>
           Erstgespraech buchen <ArrowRight />
         </a>
+        <div style={{ marginTop: 24 }}>
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: 'rgba(232,71,42,0.08)', border: `1px solid rgba(232,71,42,0.2)`,
+            color: CORAL, fontSize: 11, fontWeight: 600, padding: '6px 14px', borderRadius: 20,
+            letterSpacing: '0.1em', textTransform: 'uppercase',
+          }}>
+            <span style={{ width: 5, height: 5, background: CORAL, borderRadius: '50%' }} />
+            Verfuegbar in DE, AT, CH
+          </span>
+        </div>
       </section>
 
       <Footer />

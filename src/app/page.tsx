@@ -238,34 +238,69 @@ export default function Page() {
         </section>
       </FadeUp>
 
-      {/* ── PROBLEM SECTION ── */}
+      {/* ── 2 CLUSTER-CARDS SECTION (ersetzt 3-Branch-Section am 2026-04-15) ── */}
       <FadeUp>
         <section style={{ padding: '40px 32px 100px' }}>
           <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>Der Alltag in der Baubranche</div>
-            <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: TEXT_PRIMARY }}>Wo geht Ihre Zeit wirklich hin?</h2>
-            <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>Drei Branchen. Dieselben Probleme. Eine Lösung.</p>
+            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>Branchen-Cluster</div>
+            <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: TEXT_PRIMARY }}>
+              Welche Branche ist Ihre?
+            </h2>
+            <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>
+              <span>Wir sind spezialisiert auf </span>
+              <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>14 Branchen</span>
+              <span> in DACH. Klicken Sie fuer konkrete Use Cases.</span>
+            </p>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20, maxWidth: 1100, margin: '0 auto' }} className="three-col">
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24, maxWidth: 1100, margin: '0 auto' }} className="two-col">
             {[
-              { Icon: BuildingIcon, title: 'Bauunternehmen', problems: ['Angebote kosten Stunden statt Minuten', 'Subunternehmer-Kommunikation frisst Baustellen-Zeit', 'Projektdokumentation bindet Fachkräfte unnötig'] },
-              { Icon: WrenchIcon, title: 'Handwerksbetriebe', problems: ['Anfragen bleiben stundenlang unbeantwortet', 'Angebote werden manuell geschrieben statt automatisiert', 'Rechnungen und Mahnungen kosten wertvolle Arbeitszeit'] },
-              { Icon: KeyIcon, title: 'Immobilienprofis', problems: ['Exposé-Erstellung ist repetitiv und nicht skalierbar', 'Lead-Nachverfolgung kostet zu viel Zeit', 'Kundenbetreuung ohne KI nicht ausbaubar'] },
-            ].map((sector, i) => (
-              <PremiumCard key={i}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, background: 'rgba(232,71,42,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
-                  <sector.Icon />
-                </div>
-                <h3 style={{ fontSize: 20, fontWeight: 600, color: TEXT_PRIMARY, margin: '0 0 20px', letterSpacing: '-0.01em' }}>{sector.title}</h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                  {sector.problems.map((p, j) => (
-                    <li key={j} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 14 }}>
-                      <span style={{ color: CORAL, fontSize: 15, marginTop: 2, flexShrink: 0, fontWeight: 500 }}>×</span>
-                      <span style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7 }}>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </PremiumCard>
+              {
+                Icon: WrenchIcon,
+                title: 'Bau und Handwerk',
+                sub: '9 Branchen',
+                industries: ['Bauunternehmen und GU', 'Subunternehmer', 'Elektro', 'SHK', 'Maler', 'Schreiner', 'Fenster / Tueren / Fassaden', 'Architekten', 'Energieberater / Solar'],
+                href: '/ki-automatisierung#bau',
+                trackingId: 'cluster_bau',
+              },
+              {
+                Icon: KeyIcon,
+                title: 'Immobilien und Verwaltung',
+                sub: '5 Branchen',
+                industries: ['Immobilienmakler', 'Hausverwaltung', 'Bautraeger und Projektentwickler', 'Facility Management', 'Reinigung und Hausmeister'],
+                href: '/ki-automatisierung#immo',
+                trackingId: 'cluster_immo',
+              },
+            ].map((cluster, i) => (
+              <Link key={i} href={cluster.href}
+                onClick={() => trackClick(cluster.trackingId, cluster.title)}
+                data-track-id={cluster.trackingId}
+                data-track-text={cluster.title}
+                style={{ textDecoration: 'none' }}>
+                <PremiumCard style={{ padding: 36, cursor: 'pointer', height: '100%', border: `1px solid rgba(232,71,42,0.2)` }}>
+                  <div style={{ width: 56, height: 56, borderRadius: 14, background: 'rgba(232,71,42,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }}>
+                    <cluster.Icon />
+                  </div>
+                  <h3 style={{ fontSize: 24, fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 6px', letterSpacing: '-0.01em' }}>{cluster.title}</h3>
+                  <p style={{ fontSize: 13, color: CORAL, margin: '0 0 24px', fontWeight: 600, letterSpacing: '0.02em' }}>{cluster.sub}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 28 }}>
+                    {cluster.industries.map((industry, j) => (
+                      <span key={j} style={{
+                        background: 'rgba(255,255,255,0.04)',
+                        border: `1px solid ${BORDER}`,
+                        color: TEXT_SECONDARY,
+                        padding: '5px 11px',
+                        borderRadius: 14,
+                        fontSize: 12,
+                        fontWeight: 500,
+                      }}>{industry}</span>
+                    ))}
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: '#fff', background: CORAL, padding: '10px 18px', borderRadius: 8, fontWeight: 600, letterSpacing: '-0.01em' }}>
+                    Alle Use Cases ansehen <ArrowRight />
+                  </div>
+                </PremiumCard>
+              </Link>
             ))}
           </div>
         </section>
@@ -552,72 +587,6 @@ export default function Page() {
                   )
                 )}
               </motion.div>
-            ))}
-          </div>
-        </section>
-      </FadeUp>
-
-      {/* ── CLUSTER OVERVIEW - 2 Cluster-Cards zu /ki-automatisierung ── */}
-      <FadeUp>
-        <section style={{ padding: '60px 32px 100px' }}>
-          <div style={{ textAlign: 'center', marginBottom: 56 }}>
-            <div style={{ fontSize: 12, color: CORAL, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 16 }}>Branchen-Cluster</div>
-            <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 700, letterSpacing: '-0.03em', margin: '0 0 14px', color: TEXT_PRIMARY }}>
-              <span>Fuer </span>
-              <span style={{ color: CORAL, fontStyle: 'italic', fontWeight: 600 }}>14 Branchen</span>
-              <span> in DACH.</span>
-            </h2>
-            <p style={{ fontSize: 17, color: TEXT_SECONDARY, lineHeight: 1.7 }}>Spezialisierte KI fuer Bau, Handwerk und Immobilien. Klicken Sie fuer konkrete Use Cases.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24, maxWidth: 1100, margin: '0 auto' }} className="two-col">
-            {[
-              {
-                Icon: WrenchIcon,
-                title: 'Bau und Handwerk',
-                sub: '9 Branchen, 27+ Use Cases',
-                industries: ['Bauunternehmen und GU', 'Subunternehmer', 'Elektro', 'SHK', 'Maler', 'Schreiner', 'Fenster / Tueren / Fassaden', 'Architekten', 'Energieberater / Solar'],
-                href: '/ki-automatisierung#bau',
-                trackingId: 'cluster_bau',
-              },
-              {
-                Icon: KeyIcon,
-                title: 'Immobilien und Verwaltung',
-                sub: '5 Branchen, 15+ Use Cases',
-                industries: ['Immobilienmakler', 'Hausverwaltung', 'Bautraeger und Projektentwickler', 'Facility Management', 'Reinigung und Hausmeister'],
-                href: '/ki-automatisierung#immo',
-                trackingId: 'cluster_immo',
-              },
-            ].map((cluster, i) => (
-              <Link key={i} href={cluster.href}
-                onClick={() => trackClick(cluster.trackingId, cluster.title)}
-                data-track-id={cluster.trackingId}
-                data-track-text={cluster.title}
-                style={{ textDecoration: 'none' }}>
-                <PremiumCard style={{ padding: 36, cursor: 'pointer', height: '100%' }}>
-                  <div style={{ width: 56, height: 56, borderRadius: 14, background: 'rgba(232,71,42,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }}>
-                    <cluster.Icon />
-                  </div>
-                  <h3 style={{ fontSize: 24, fontWeight: 700, color: TEXT_PRIMARY, margin: '0 0 6px', letterSpacing: '-0.01em' }}>{cluster.title}</h3>
-                  <p style={{ fontSize: 13, color: CORAL, margin: '0 0 24px', fontWeight: 600, letterSpacing: '0.02em' }}>{cluster.sub}</p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 24 }}>
-                    {cluster.industries.map((industry, j) => (
-                      <span key={j} style={{
-                        background: 'rgba(255,255,255,0.04)',
-                        border: `1px solid ${BORDER}`,
-                        color: TEXT_SECONDARY,
-                        padding: '5px 11px',
-                        borderRadius: 14,
-                        fontSize: 12,
-                        fontWeight: 500,
-                      }}>{industry}</span>
-                    ))}
-                  </div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14, color: CORAL, fontWeight: 600, letterSpacing: '-0.01em' }}>
-                    Use Cases ansehen <ArrowRight />
-                  </div>
-                </PremiumCard>
-              </Link>
             ))}
           </div>
         </section>
