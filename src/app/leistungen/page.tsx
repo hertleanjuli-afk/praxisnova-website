@@ -47,7 +47,7 @@ const ANGEBOTE = [
   {
     label: 'Laufende Automatisierung', title: 'KI-Autopilot', price: 'ab €1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
     description: 'Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.',
-    features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)', 'DSGVO-konform, EU-Server'],
+    features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)'],
     ctaText: 'Erstgespräch buchen', ctaHref: SITE_CONFIG.calendly, ctaExternal: true, highlight: false,
   },
   {

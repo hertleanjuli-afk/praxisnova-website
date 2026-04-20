@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-  description: 'KI-Prozessautomatisierung für Bau, Handwerk und Immobilien. Workshops, Automatisierung und Beratung. DSGVO-konform.',
+  description: 'KI-Prozessautomatisierung für Bau, Handwerk und Immobilien. Workshops, Automatisierung und Beratung.',
   metadataBase: new URL('https://www.praxisnovaai.com'),
   alternates: {
     canonical: '/',
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@id': 'https://www.praxisnovaai.com/#organization',
                   name: 'PraxisNova AI',
                   url: 'https://www.praxisnovaai.com',
-                  description: 'KI-Schulung und Prozessautomatisierung für Bau, Handwerk und Immobilien. DSGVO-konform auf EU-Servern.',
+                  description: 'KI-Schulung und Prozessautomatisierung für Bau, Handwerk und Immobilien.',
                   email: 'info@praxisnovaai.com',
                   address: {
                     '@type': 'PostalAddress',

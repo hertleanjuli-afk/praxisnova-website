@@ -7,7 +7,7 @@ Marketing-Website für [praxisnovaai.com](https://www.praxisnovaai.com). KI-Auto
 - **9 Seiten**: Homepage, Potenzialrechner, 3 Branchenlösungen, Über uns, Impressum, Datenschutz
 - **KI-Potenzialrechner**: Interaktiver ROI-Rechner mit 5 Fragen
 - **Lead-Erfassung**: Exit-Intent Popup mit HubSpot CRM Integration
-- **DSGVO-konform**: Cookie-Consent-Banner mit 3 Stufen, Consent-Verwaltung im Footer
+- **Cookie-Consent**: Banner mit 3 Stufen, Consent-Verwaltung im Footer
 - **Tracking**: Website-Klicks, Scroll-Tiefe, UTM-Parameter (nur mit Consent)
 - **Schema.org**: Organization, WebSite, 4 Service-Schemas
 - **SEO**: Per-Page Metadata, Canonical URLs, Open Graph, Sitemap

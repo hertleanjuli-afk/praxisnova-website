@@ -486,7 +486,7 @@ export default function Page() {
               {
                 label: 'Laufende Automatisierung', title: 'KI-Automatisierung', price: 'ab €1.500/Mo', priceNote: 'keine Einrichtungsgebühr, 3 Mon. Minimum',
                 description: 'Wir bauen, warten und optimieren Ihre KI-Automatisierungen kontinuierlich. Sie sehen jeden Monat, was es bringt.',
-                features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)', 'DSGVO-konform, EU-Server'],
+                features: ['Bis zu 3 neue Automatisierungen pro Monat', 'Monitoring und Wartung aller aktiven Automationen', 'Monatlicher ROI-Report', 'Priority Support (E-Mail + optional Slack)', 'Quartalsweise Strategie-Review (30 Min.)'],
                 ctaText: 'Branchen-Use-Cases', ctaHref: '/ki-automatisierung', ctaExternal: false,
                 highlight: false, badge: null, trackingId: 'value_02_automation',
                 secondaryLink: SITE_CONFIG.calendly, secondaryText: 'Erstgespräch buchen', secondaryExternal: true,

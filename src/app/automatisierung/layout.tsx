@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/automatisierung' },
   openGraph: {
     title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-    description: 'Maßgeschneiderte KI-Prozessautomatisierung für drei Branchen. DSGVO-konform auf EU-Servern.',
+    description: 'Maßgeschneiderte KI-Prozessautomatisierung für drei Branchen.',
     url: 'https://www.praxisnovaai.com/automatisierung',
   },
 }

@@ -197,10 +197,6 @@ const translations: Translations = {
     de: 'Quartalsweise Strategie-Review (30 Min.)',
     en: 'Quarterly strategy review (30 min.)',
   },
-  'autopilot.f6': {
-    de: 'DSGVO-konform, EU-Server',
-    en: 'GDPR-compliant, EU servers',
-  },
   'autopilot.cta': {
     de: 'Erstgespräch buchen',
     en: 'Book Initial Call',
