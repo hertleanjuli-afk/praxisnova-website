@@ -366,7 +366,6 @@ export default function Page() {
         </section>
       </FadeUp>
 
-      {/* ── Abgeschlossenes Pilotprojekt (Forderungsmanagement) ── */}
       <FadeUp>
         <section style={{ padding: '0 32px 20px' }}>
           <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
@@ -376,13 +375,12 @@ export default function Page() {
               color: '#22C55E', fontSize: 12, fontWeight: 600, padding: '6px 16px', borderRadius: 20,
               letterSpacing: '0.02em',
             }}>
-              ✓ Pilotprojekt Forderungsmanagement: abgeschlossen. 3 Unternehmen erfolgreich automatisiert.
+              ✓ Kundenprojekt Forderungsmanagement: abgeschlossen. 3 Unternehmen erfolgreich automatisiert.
             </div>
           </div>
         </section>
       </FadeUp>
 
-      {/* ── NEUES PILOTPROJEKT: KI-E-Mail-Assistent ── */}
       <FadeUp>
         <section style={{ padding: '40px 32px 100px' }}>
           <div style={{ maxWidth: 900, margin: '0 auto' }}>
@@ -393,7 +391,7 @@ export default function Page() {
                 color: CORAL, fontSize: 12, fontWeight: 700, padding: '6px 16px', borderRadius: 20,
                 textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 28,
               }}>
-                Kostenloses Pilotprojekt
+                Kostenloses Kundenprojekt
               </div>
 
               <div style={{ textAlign: 'center', marginBottom: 40 }}>
