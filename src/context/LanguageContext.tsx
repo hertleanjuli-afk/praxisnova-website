@@ -736,16 +736,16 @@ const translations: Translations = {
     en: 'Grant orientation included',
   },
   'home.hero.title.part1': {
-    de: 'KI-Workshops und Done-for-you Projekte fuer',
-    en: 'AI workshops and done-for-you projects for',
+    de: 'KI-Beratung und Done-for-you Loesungen fuer',
+    en: 'AI consulting and done-for-you solutions for',
   },
   'home.hero.title.part2': {
-    de: 'Hausverwaltungen, Kanzleien und Agenturen',
-    en: 'property managers, law firms and agencies',
+    de: 'den deutschen Mittelstand',
+    en: 'the German Mittelstand',
   },
   'home.hero.sub': {
-    de: 'Fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams, die KI nicht nur ausprobieren sondern in den Alltag bringen wollen. Wir pruefen im Potenzial-Check welche Foerdermoeglichkeiten fuer Sie passen.',
-    en: 'For property managers, law firms, digital agencies and PropTech teams that want AI running in daily operations, not on slides. In the potential check we map out which funding programmes could fit your project.',
+    de: 'Mit Branchen-Tiefe fuer Hausverwaltungen, Kanzleien, PropTech, Agenturen und 10+ weitere Mittelstands-Branchen. Wir pruefen im Potenzial-Check welche Foerdermoeglichkeiten fuer Sie passen.',
+    en: 'With industry depth for property managers, law firms, PropTech, agencies and 10+ further Mittelstand verticals. In the potential check we map out which funding programmes could fit your project.',
   },
   'home.hero.cta.primary': {
     de: 'Potenzial-Check buchen (10 Min, kostenlos)',
@@ -795,6 +795,10 @@ const translations: Translations = {
   'home.icp.proptech.tagline': {
     de: 'LLM-Ops, Embeddings, Integration in bestehende Stacks.',
     en: 'LLM ops, embeddings, integration into existing stacks.',
+  },
+  'home.icp.more': {
+    de: 'Mehr erfahren',
+    en: 'Learn more',
   },
 
   'home.journey.kicker': {
@@ -964,6 +968,102 @@ const translations: Translations = {
   'home.closing.cta': {
     de: 'Potenzial-Check buchen',
     en: 'Book potential check',
+  },
+
+  // ── Industries Section (T2 Hotfix Consultancy-Breite, 2026-04-21) ──
+  'industries.kicker': {
+    de: 'Branchen-Tiefe',
+    en: 'Industry depth',
+  },
+  'industries.title': {
+    de: 'Branchen-Tiefe statt Allzweck-Tools',
+    en: 'Industry depth instead of generic tools',
+  },
+  'industries.subtitle': {
+    de: 'Wir kennen die Sprache, die Workflows und die Compliance-Anforderungen Ihrer Branche.',
+    en: 'We know the language, the workflows and the compliance requirements of your industry.',
+  },
+  'industries.scrollHint': {
+    de: 'Weiter wischen fuer alle Branchen',
+    en: 'Scroll for all industries',
+  },
+  'industries.tag.hausverwaltungen': {
+    de: 'Hausverwaltungen',
+    en: 'Property managers',
+  },
+  'industries.tag.kanzleien': {
+    de: 'Kanzleien (Anwalts-, Notar-)',
+    en: 'Law firms (litigation, notary)',
+  },
+  'industries.tag.steuerberater': {
+    de: 'Steuerberater',
+    en: 'Tax advisors',
+  },
+  'industries.tag.proptech': {
+    de: 'PropTech',
+    en: 'PropTech',
+  },
+  'industries.tag.maklerbueros': {
+    de: 'Maklerbueros (Immobilien)',
+    en: 'Real estate brokerages',
+  },
+  'industries.tag.versicherungsmakler': {
+    de: 'Versicherungsmakler',
+    en: 'Insurance brokers',
+  },
+  'industries.tag.architekturbueros': {
+    de: 'Architekturbueros',
+    en: 'Architecture offices',
+  },
+  'industries.tag.ingenieurbueros': {
+    de: 'Ingenieurbueros',
+    en: 'Engineering offices',
+  },
+  'industries.tag.personaldienstleister': {
+    de: 'Personaldienstleister',
+    en: 'Staffing agencies',
+  },
+  'industries.tag.buchhaltungFibu': {
+    de: 'Buchhaltung und FiBu-Dienstleister',
+    en: 'Bookkeeping and accounting services',
+  },
+  'industries.tag.arztpraxen': {
+    de: 'Aerztliche Praxen',
+    en: 'Medical practices',
+  },
+  'industries.tag.handwerk': {
+    de: 'Handwerk (Bau, Sanitaer, Elektro)',
+    en: 'Skilled trades (construction, plumbing, electrical)',
+  },
+  'industries.tag.marketingAgenturen': {
+    de: 'Marketing-Agenturen',
+    en: 'Marketing agencies',
+  },
+  'industries.tag.unternehmensberaterCoaches': {
+    de: 'Unternehmensberater und Coaches',
+    en: 'Management consultants and coaches',
+  },
+
+  // ── Industry Detail Stub Page ──
+  'branchen.stub.kicker': {
+    de: 'Branchen-Tiefe',
+    en: 'Industry depth',
+  },
+  'branchen.stub.comingSoon': {
+    de: 'Ausfuehrliche Branchen-Seite folgt',
+    en: 'Detailed industry page coming',
+  },
+  'branchen.stub.body': {
+    de: 'Wir dokumentieren gerade die typischen Workflows, Compliance-Anforderungen und KI-Anwendungsfaelle fuer diese Branche. Fuer ein konkretes Gespraech zu Ihrer Situation: Potenzial-Check buchen, 10 Minuten, kostenlos.',
+    en: 'We are currently documenting the typical workflows, compliance requirements and AI use cases for this industry. For a concrete conversation about your situation: book the potential check, 10 minutes, free.',
+  },
+  'branchen.stub.cta': {
+    de: 'Potenzial-Check buchen',
+    en: 'Book potential check',
+  },
+  'branchen.stub.back': {
+    de: 'Zurueck zur Homepage',
+    en: 'Back to homepage',
   },
 };
 

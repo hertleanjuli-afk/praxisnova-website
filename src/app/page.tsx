@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 import { trackClick, trackPageView, initTracking } from '@/lib/tracking';
 import { useLanguage } from '@/context/LanguageContext';
+import { INDUSTRIES } from '@/config/industries';
 
 const CORAL = '#E8472A';
 const TEXT_PRIMARY = '#F0F0F5';
@@ -107,32 +108,95 @@ function IcpIconProptech() {
   );
 }
 
-function IcpCard({ href, icon, label, tagline }: { href: string; icon: React.ReactNode; label: string; tagline: string }) {
+function IcpCard({ href, icon, label, tagline, hero = false, moreLabel }: {
+  href: string;
+  icon: React.ReactNode;
+  label: string;
+  tagline: string;
+  hero?: boolean;
+  moreLabel: string;
+}) {
   return (
     <Link
       href={href}
       onClick={() => trackClick('icp_card', label)}
+      className={`icp-card ${hero ? 'icp-card--hero' : 'icp-card--side'}`}
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 12,
-        padding: 24,
-        background: BG_CARD,
-        border: `1px solid ${BORDER}`,
-        borderRadius: 14,
+        gap: hero ? 18 : 12,
+        padding: hero ? 36 : 22,
+        background: hero
+          ? `linear-gradient(145deg, ${BG_CARD} 0%, ${BG_ELEVATED} 100%)`
+          : BG_CARD,
+        border: `1px solid ${hero ? BORDER_HOVER : BORDER}`,
+        borderRadius: hero ? 18 : 12,
         textDecoration: 'none',
         color: TEXT_PRIMARY,
-        transition: 'border-color 0.2s, transform 0.2s',
+        justifyContent: hero ? 'space-between' : 'flex-start',
+        position: 'relative',
+        overflow: 'hidden',
       }}
-      className="icp-card"
     >
-      <div>{icon}</div>
-      <div style={{ fontSize: 17, fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: 13, color: TEXT_SECONDARY, lineHeight: 1.55 }}>{tagline}</div>
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: CORAL, fontSize: 13, fontWeight: 500, marginTop: 4 }}>
-        <span>Mehr erfahren</span>
+      {hero && (
+        <div
+          aria-hidden
+          style={{
+            position: 'absolute',
+            top: -60,
+            right: -60,
+            width: 220,
+            height: 220,
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${CORAL}22 0%, transparent 70%)`,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <div style={{ marginBottom: hero ? 14 : 10 }}>{icon}</div>
+        <div style={{ fontSize: hero ? 22 : 16, fontWeight: 600, lineHeight: 1.25, marginBottom: hero ? 10 : 6 }}>{label}</div>
+        <div style={{ fontSize: hero ? 14 : 13, color: TEXT_SECONDARY, lineHeight: 1.6 }}>{tagline}</div>
+      </div>
+      <div style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 6,
+        color: CORAL,
+        fontSize: 13,
+        fontWeight: 500,
+        marginTop: hero ? 8 : 4,
+        position: 'relative',
+        zIndex: 1,
+      }}>
+        <span>{moreLabel}</span>
         <ArrowRight />
       </div>
+    </Link>
+  );
+}
+
+function IndustryPill({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      onClick={() => trackClick('industry_pill', label)}
+      className="industry-pill"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        padding: '9px 16px',
+        background: BG_CARD,
+        border: `1px solid ${BORDER}`,
+        borderRadius: 999,
+        color: TEXT_SECONDARY,
+        fontSize: 13,
+        fontWeight: 500,
+        textDecoration: 'none',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {label}
     </Link>
   );
 }
@@ -251,21 +315,126 @@ export default function HomePage() {
       minHeight: '100vh',
     }}>
       <style>{`
-        .icp-card:hover { border-color: ${BORDER_HOVER} !important; transform: translateY(-3px); }
+        /* ── Marken-Mikrointeraktion 1: Card-Tilt ── */
+        /* Leichte 3D-Neigung on hover, perspective auf Container, rotate auf Card. */
+        .icp-grid { perspective: 1200px; }
+        .icp-card {
+          transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.4s ease;
+          transform-style: preserve-3d;
+          will-change: transform;
+        }
+        .icp-card:hover {
+          border-color: ${BORDER_HOVER} !important;
+          transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.8deg);
+          box-shadow: 0 18px 40px -20px rgba(232,71,42,0.35);
+        }
+        .icp-card--hero:hover {
+          transform: translateY(-5px) rotateX(1deg) rotateY(-2.2deg);
+          box-shadow: 0 28px 60px -25px rgba(232,71,42,0.45);
+        }
+
+        /* ── Marken-Mikrointeraktion 2: Pill-Pulse ── */
+        /* Tag-Pill pulsiert subtil in Coral beim Hover. Keyframe custom, nicht Tailwind default. */
+        @keyframes pnvPillPulse {
+          0%   { box-shadow: 0 0 0 0 rgba(232,71,42,0.55); }
+          60%  { box-shadow: 0 0 0 10px rgba(232,71,42,0.0); }
+          100% { box-shadow: 0 0 0 0 rgba(232,71,42,0.0); }
+        }
+        .industry-pill {
+          transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+        .industry-pill:hover {
+          background: ${CORAL} !important;
+          color: #fff !important;
+          border-color: ${CORAL} !important;
+          transform: translateY(-2px);
+          animation: pnvPillPulse 0.9s ease-out;
+        }
+
+        /* ── Marken-Mikrointeraktion 3: Underline-Draw on scroll-into-view ── */
+        /* Section-Headlines bekommen ein Pseudo-Element Underline, das beim In-View-Kommen gezeichnet wird. */
+        @keyframes pnvUnderlineDraw {
+          from { transform: scaleX(0); }
+          to   { transform: scaleX(1); }
+        }
+        .headline-underline {
+          position: relative;
+          display: inline-block;
+          padding-bottom: 10px;
+        }
+        .headline-underline::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 60px;
+          height: 3px;
+          background: ${CORAL};
+          transform-origin: left center;
+          transform: scaleX(0);
+          animation: pnvUnderlineDraw 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+        }
+
         .cta-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,71,42,0.25); }
         .cta-secondary:hover { border-color: ${CORAL} !important; color: ${CORAL} !important; }
         details[open] summary span:last-child { transform: rotate(45deg); transition: transform 0.2s; }
+
+        /* Industries-Section: Asymmetrische Pill-Verteilung via CSS variables auf pill-wrap */
+        .pill-wrap {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px 8px;
+          justify-content: center;
+          max-width: 980px;
+          margin: 0 auto;
+        }
+        .pill-wrap .industry-pill:nth-child(3n)   { transform: translateY(4px); }
+        .pill-wrap .industry-pill:nth-child(5n+1) { transform: translateY(-2px); }
+        .pill-wrap .industry-pill:nth-child(7n+2) { transform: translateY(6px); }
+        .pill-wrap .industry-pill:hover           { transform: translateY(-2px) !important; }
+
+        /* Asymmetrisches Bento-Grid fuer ICP-Cards (1 large + 3 stacked) */
+        .icp-grid {
+          display: grid;
+          grid-template-columns: 1.35fr 1fr;
+          grid-template-rows: repeat(3, minmax(0, 1fr));
+          gap: 14px;
+        }
+        .icp-grid .icp-card--hero { grid-column: 1; grid-row: 1 / 4; min-height: 360px; }
+        .icp-grid .icp-card--side  { grid-column: 2; }
+
         @media (max-width: 900px) {
           .hero-h1 { font-size: 38px !important; line-height: 1.15 !important; }
           .section-pad { padding: 48px 24px !important; }
-          .icp-grid { grid-template-columns: 1fr 1fr !important; }
+          .icp-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(4, auto);
+          }
+          .icp-grid .icp-card--hero { grid-column: 1; grid-row: 1; min-height: auto; }
+          .icp-grid .icp-card--side { grid-column: 1; }
           .foerder-grid { grid-template-columns: 1fr !important; }
+          .pill-scroll {
+            overflow-x: auto;
+            flex-wrap: nowrap !important;
+            justify-content: flex-start !important;
+            padding: 4px 24px 12px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+          }
+          .pill-scroll .industry-pill { scroll-snap-align: start; flex-shrink: 0; }
         }
         @media (max-width: 600px) {
           .hero-h1 { font-size: 30px !important; }
-          .icp-grid { grid-template-columns: 1fr !important; }
           .cta-row { flex-direction: column !important; align-items: stretch !important; }
           .cta-primary, .cta-secondary { text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .icp-card, .icp-card:hover, .industry-pill, .industry-pill:hover {
+            animation: none !important;
+            transform: none !important;
+            transition: none !important;
+          }
+          .headline-underline::after { animation: none; transform: scaleX(1); }
         }
       `}</style>
 
@@ -375,7 +544,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4-ICP SWITCHER */}
+      {/* 4-ICP SWITCHER, asymmetrisches Bento (1 hero + 3 stacked) */}
       <section className="section-pad" style={{ padding: '64px 32px', background: BG_ELEVATED }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <FadeUp>
@@ -383,41 +552,72 @@ export default function HomePage() {
               <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
                 {t('home.icp.kicker')}
               </div>
-              <h2 style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2, margin: 0, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
+              <h2 className="headline-underline" style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2, margin: 0, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
                 {t('home.icp.title')}
               </h2>
             </div>
           </FadeUp>
           <FadeUp delay={0.08}>
-            <div className="icp-grid" style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: 16,
-            }}>
+            <div className="icp-grid">
               <IcpCard
                 href="/ki-fuer-hausverwaltungen"
                 icon={<IcpIconHausverwaltung />}
                 label={t('home.icp.hv.label')}
                 tagline={t('home.icp.hv.tagline')}
+                moreLabel={t('home.icp.more')}
+                hero
               />
               <IcpCard
                 href="/ki-fuer-kanzleien"
                 icon={<IcpIconKanzlei />}
                 label={t('home.icp.kanzlei.label')}
                 tagline={t('home.icp.kanzlei.tagline')}
-              />
-              <IcpCard
-                href="/ki-fuer-agenturen"
-                icon={<IcpIconAgentur />}
-                label={t('home.icp.agentur.label')}
-                tagline={t('home.icp.agentur.tagline')}
+                moreLabel={t('home.icp.more')}
               />
               <IcpCard
                 href="/ki-fuer-proptech"
                 icon={<IcpIconProptech />}
                 label={t('home.icp.proptech.label')}
                 tagline={t('home.icp.proptech.tagline')}
+                moreLabel={t('home.icp.more')}
               />
+              <IcpCard
+                href="/ki-fuer-agenturen"
+                icon={<IcpIconAgentur />}
+                label={t('home.icp.agentur.label')}
+                tagline={t('home.icp.agentur.tagline')}
+                moreLabel={t('home.icp.more')}
+              />
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* INDUSTRIES BREADTH, 14 Pills, asymmetrisch verteilt */}
+      <section className="section-pad" style={{ padding: '72px 32px', background: BG }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <FadeUp>
+            <div style={{ textAlign: 'center', marginBottom: 36, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
+                {t('industries.kicker')}
+              </div>
+              <h2 className="headline-underline" style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.2, margin: 0, marginBottom: 14 }}>
+                {t('industries.title')}
+              </h2>
+              <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, margin: 0 }}>
+                {t('industries.subtitle')}
+              </p>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.08}>
+            <div className="pill-wrap pill-scroll" role="list">
+              {INDUSTRIES.map((industry) => (
+                <IndustryPill
+                  key={industry.slug}
+                  href={`/branchen/${industry.slug}`}
+                  label={t(industry.i18nKey)}
+                />
+              ))}
             </div>
           </FadeUp>
         </div>
