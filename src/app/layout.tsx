@@ -1,14 +1,21 @@
 import './globals.css'
-import { GeistSans } from 'geist/font/sans'
+import { Manrope } from 'next/font/google'
 import Popup from '@/components/Popup'
 import CookieConsentBanner from '@/components/CookieConsentBanner'
 import WebsiteTracker from '@/components/WebsiteTracker'
 import ClientProviders from '@/components/ClientProviders'
 import type { Metadata } from 'next'
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+})
+
 export const metadata: Metadata = {
   title: 'PraxisNova AI, KI-Workshops und Done-for-you Automatisierung',
-  description: 'Inhouse-KI-Workshops und Done-for-you Projekte fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams. Festpreise, Lieferzeit 2 bis 4 Wochen.',
+  description: 'Inhouse-KI-Workshops und Done-for-you Projekte für Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams. Festpreise, Lieferzeit 2 bis 4 Wochen.',
   metadataBase: new URL('https://www.praxisnovaai.com'),
   alternates: {
     canonical: '/',
@@ -18,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'PraxisNova AI, KI-Workshops und Done-for-you Automatisierung',
-    description: 'Inhouse-KI-Workshops und Done-for-you Projekte fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams.',
+    description: 'Inhouse-KI-Workshops und Done-for-you Projekte für Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams.',
     url: 'https://www.praxisnovaai.com',
     siteName: 'PraxisNova AI',
     locale: 'de_DE',
@@ -37,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={GeistSans.className}>
+    <html lang="de" className={manrope.className}>
       <head>
         <link rel="alternate" hrefLang="de" href="https://www.praxisnovaai.com" />
         <script
@@ -51,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@id': 'https://www.praxisnovaai.com/#organization',
                   name: 'PraxisNova AI',
                   url: 'https://www.praxisnovaai.com',
-                  description: 'KI-Workshops und Done-for-you Automatisierung fuer Hausverwaltungen, Kanzleien, Agenturen und PropTech-Teams.',
+                  description: 'KI-Workshops und Done-for-you Automatisierung für Hausverwaltungen, Kanzleien, Agenturen und PropTech-Teams.',
                   email: 'info@praxisnovaai.com',
                   address: {
                     '@type': 'PostalAddress',

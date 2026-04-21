@@ -7,8 +7,10 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { SITE_CONFIG } from '@/config/site';
 import { trackClick, trackPageView, initTracking } from '@/lib/tracking';
-import { useLanguage } from '@/context/LanguageContext';
+import { useLanguage, type Language } from '@/context/LanguageContext';
 import { INDUSTRIES } from '@/config/industries';
+import { WORK_FORMATS } from '@/data/work-formats';
+import { hausverwaltungBW } from '@/data/case-studies/hausverwaltung-bw';
 
 const CORAL = '#E8472A';
 const TEXT_PRIMARY = '#F0F0F5';
@@ -58,106 +60,156 @@ function ExternalIcon() {
   );
 }
 
-function IcpIconHausverwaltung() {
+/* ── Hero Visual: Custom SVG, Gradient-Orb + Network-Pattern. Keine Stock-Illu. ── */
+function HeroOrb() {
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 24V11l10-7 10 7v13" />
-      <rect x="11" y="15" width="6" height="9" />
-      <line x1="4" y1="24" x2="24" y2="24" />
+    <svg
+      viewBox="0 0 400 400"
+      role="img"
+      aria-label="Abstrakte Darstellung eines Beratungs-Netzwerks"
+      style={{ width: '100%', height: '100%', display: 'block' }}
+    >
+      <defs>
+        <radialGradient id="pnv-orb-grad" cx="55%" cy="45%" r="55%">
+          <stop offset="0%" stopColor={CORAL} stopOpacity="0.85" />
+          <stop offset="40%" stopColor={CORAL} stopOpacity="0.25" />
+          <stop offset="100%" stopColor={CORAL} stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="pnv-orb-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F0F0F5" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#F0F0F5" stopOpacity="0.0" />
+        </linearGradient>
+      </defs>
+      <g>
+        <circle cx="220" cy="180" r="150" fill="url(#pnv-orb-grad)" />
+        <circle cx="220" cy="180" r="150" fill="none" stroke="url(#pnv-orb-edge)" strokeWidth="0.8" />
+      </g>
+      <g stroke={CORAL} strokeOpacity="0.35" strokeWidth="0.6" fill="none">
+        <line x1="60" y1="80" x2="220" y2="180" />
+        <line x1="360" y1="90" x2="220" y2="180" />
+        <line x1="100" y1="300" x2="220" y2="180" />
+        <line x1="340" y1="280" x2="220" y2="180" />
+        <line x1="60" y1="200" x2="220" y2="180" />
+        <line x1="250" y1="60" x2="220" y2="180" />
+      </g>
+      <g fill={CORAL}>
+        <circle cx="60" cy="80" r="3.5" />
+        <circle cx="360" cy="90" r="3" />
+        <circle cx="100" cy="300" r="3" />
+        <circle cx="340" cy="280" r="4" />
+        <circle cx="60" cy="200" r="2.5" />
+        <circle cx="250" cy="60" r="2.5" />
+      </g>
+      <g>
+        <circle cx="220" cy="180" r="9" fill={CORAL} />
+        <circle cx="220" cy="180" r="15" fill="none" stroke={CORAL} strokeOpacity="0.5" strokeWidth="1" />
+        <circle cx="220" cy="180" r="26" fill="none" stroke={CORAL} strokeOpacity="0.2" strokeWidth="0.8" />
+      </g>
     </svg>
   );
 }
 
-function IcpIconKanzlei() {
+/* ── Work Format Icons (4 Formate, custom line art) ── */
+function IconWorkshop() {
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="14" y1="3" x2="14" y2="25" />
-      <path d="M6 10h16" />
-      <path d="M6 10l-2 6a4 4 0 0 0 8 0l-2-6" />
-      <path d="M22 10l-2 6a4 4 0 0 0 8 0l-2-6" transform="translate(-4 0)" />
-      <line x1="9" y1="25" x2="19" y2="25" />
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke={CORAL} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="13" cy="7" r="3" />
+      <path d="M13 11v5" />
+      <path d="M8 23a5 5 0 0 1 10 0" />
+      <rect x="4" y="13" width="4" height="7" rx="1" />
+      <rect x="18" y="13" width="4" height="7" rx="1" />
+    </svg>
+  );
+}
+function IconAudit() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke={CORAL} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="11" r="6" />
+      <line x1="16" y1="16" x2="22" y2="22" />
+      <line x1="8" y1="11" x2="14" y2="11" />
+      <line x1="11" y1="8" x2="11" y2="14" />
+    </svg>
+  );
+}
+function IconDfy() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke={CORAL} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="13" cy="13" r="3" />
+      <path d="M13 2v3" />
+      <path d="M13 21v3" />
+      <path d="M2 13h3" />
+      <path d="M21 13h3" />
+      <path d="M5.5 5.5l2.1 2.1" />
+      <path d="M18.4 18.4l2.1 2.1" />
+      <path d="M5.5 20.5l2.1-2.1" />
+      <path d="M18.4 7.6l2.1-2.1" />
+    </svg>
+  );
+}
+function IconRetainer() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke={CORAL} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="6" width="20" height="17" rx="2" />
+      <line x1="3" y1="11" x2="23" y2="11" />
+      <line x1="8" y1="3" x2="8" y2="9" />
+      <line x1="18" y1="3" x2="18" y2="9" />
+      <circle cx="9" cy="16" r="1" fill={CORAL} stroke="none" />
+      <circle cx="13" cy="16" r="1" fill={CORAL} stroke="none" />
+      <circle cx="17" cy="16" r="1" fill={CORAL} stroke="none" />
     </svg>
   );
 }
 
-function IcpIconAgentur() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 14l14-8v16z" />
-      <line x1="18" y1="14" x2="24" y2="14" />
-      <circle cx="9" cy="16" r="2" />
-      <line x1="9" y1="18" x2="9" y2="24" />
-    </svg>
-  );
+function renderWorkIcon(key: string) {
+  switch (key) {
+    case 'workshop': return <IconWorkshop />;
+    case 'audit': return <IconAudit />;
+    case 'dfy': return <IconDfy />;
+    case 'retainer': return <IconRetainer />;
+    default: return null;
+  }
 }
 
-function IcpIconProptech() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke={CORAL} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="6" y="6" width="16" height="16" rx="2" />
-      <rect x="10" y="10" width="8" height="8" />
-      <line x1="3" y1="10" x2="6" y2="10" />
-      <line x1="3" y1="18" x2="6" y2="18" />
-      <line x1="22" y1="10" x2="25" y2="10" />
-      <line x1="22" y1="18" x2="25" y2="18" />
-      <line x1="10" y1="3" x2="10" y2="6" />
-      <line x1="18" y1="3" x2="18" y2="6" />
-      <line x1="10" y1="22" x2="10" y2="25" />
-      <line x1="18" y1="22" x2="18" y2="25" />
-    </svg>
-  );
-}
-
-function IcpCard({ href, icon, label, tagline, hero = false, moreLabel }: {
+function WorkFormatCard({ index, title, body, linkLabel, href, iconKey }: {
+  index: number;
+  title: string;
+  body: string;
+  linkLabel: string;
   href: string;
-  icon: React.ReactNode;
-  label: string;
-  tagline: string;
-  hero?: boolean;
-  moreLabel: string;
+  iconKey: string;
 }) {
   return (
     <Link
       href={href}
-      onClick={() => trackClick('icp_card', label)}
-      className={`icp-card ${hero ? 'icp-card--hero' : 'icp-card--side'}`}
+      onClick={() => trackClick('work_format_card', title)}
+      className="work-card"
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: hero ? 18 : 12,
-        padding: hero ? 36 : 22,
-        background: hero
-          ? `linear-gradient(145deg, ${BG_CARD} 0%, ${BG_ELEVATED} 100%)`
-          : BG_CARD,
-        border: `1px solid ${hero ? BORDER_HOVER : BORDER}`,
-        borderRadius: hero ? 18 : 12,
+        gap: 14,
+        padding: '28px 26px',
+        background: BG_CARD,
+        border: `1px solid ${BORDER}`,
+        borderRadius: 14,
         textDecoration: 'none',
         color: TEXT_PRIMARY,
-        justifyContent: hero ? 'space-between' : 'flex-start',
         position: 'relative',
-        overflow: 'hidden',
       }}
     >
-      {hero && (
-        <div
-          aria-hidden
-          style={{
-            position: 'absolute',
-            top: -60,
-            right: -60,
-            width: 220,
-            height: 220,
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${CORAL}22 0%, transparent 70%)`,
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-      <div style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ marginBottom: hero ? 14 : 10 }}>{icon}</div>
-        <div style={{ fontSize: hero ? 22 : 16, fontWeight: 600, lineHeight: 1.25, marginBottom: hero ? 10 : 6 }}>{label}</div>
-        <div style={{ fontSize: hero ? 14 : 13, color: TEXT_SECONDARY, lineHeight: 1.6 }}>{tagline}</div>
+      <div style={{
+        position: 'absolute',
+        top: 18,
+        right: 22,
+        fontSize: 11,
+        fontWeight: 600,
+        color: TEXT_MUTED,
+        letterSpacing: '0.12em',
+      }}>
+        0{index + 1}
       </div>
+      <div>{renderWorkIcon(iconKey)}</div>
+      <div style={{ fontSize: 19, fontWeight: 600, lineHeight: 1.25 }}>{title}</div>
+      <div style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.65, flex: 1 }}>{body}</div>
       <div style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -165,11 +217,9 @@ function IcpCard({ href, icon, label, tagline, hero = false, moreLabel }: {
         color: CORAL,
         fontSize: 13,
         fontWeight: 500,
-        marginTop: hero ? 8 : 4,
-        position: 'relative',
-        zIndex: 1,
+        marginTop: 4,
       }}>
-        <span>{moreLabel}</span>
+        <span>{linkLabel}</span>
         <ArrowRight />
       </div>
     </Link>
@@ -198,37 +248,6 @@ function IndustryPill({ href, label }: { href: string; label: string }) {
     >
       {label}
     </Link>
-  );
-}
-
-function JourneyStep({ num, title, body }: { num: string; title: string; body: string }) {
-  return (
-    <div style={{
-      display: 'flex',
-      gap: 20,
-      padding: '24px 0',
-      borderTop: `1px solid ${BORDER}`,
-    }}>
-      <div style={{
-        flexShrink: 0,
-        width: 44,
-        height: 44,
-        borderRadius: 10,
-        background: `${CORAL}15`,
-        color: CORAL,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontWeight: 600,
-        fontSize: 18,
-      }}>
-        {num}
-      </div>
-      <div>
-        <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 6 }}>{title}</div>
-        <div style={{ fontSize: 14, color: TEXT_SECONDARY, lineHeight: 1.7 }}>{body}</div>
-      </div>
-    </div>
   );
 }
 
@@ -299,8 +318,168 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-export default function HomePage() {
+function CaseStudyBlock({ language }: { language: Language }) {
   const { t } = useLanguage();
+  const cs = hausverwaltungBW;
+  return (
+    <section className="section-pad" style={{ padding: '96px 32px', background: BG }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <FadeUp>
+          <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>
+            {cs.eyebrow[language]}
+          </div>
+          <h2 className="headline-underline casestudy-h2" style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.22, margin: 0, marginBottom: 20, maxWidth: 900 }}>
+            {cs.title[language]}
+          </h2>
+          <p style={{ fontSize: 16, color: TEXT_SECONDARY, lineHeight: 1.75, maxWidth: 840, marginBottom: 44 }}>
+            {cs.lead[language]}
+          </p>
+        </FadeUp>
+
+        <FadeUp delay={0.08}>
+          <div className="cs-grid" style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 2fr',
+            gap: 28,
+            alignItems: 'start',
+          }}>
+            {/* Daten-Box */}
+            <div style={{
+              padding: 24,
+              background: BG_ELEVATED,
+              border: `1px solid ${BORDER}`,
+              borderRadius: 14,
+              position: 'sticky',
+              top: 96,
+            }} className="cs-meta">
+              <div style={{ fontSize: 11, fontWeight: 600, color: TEXT_MUTED, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 14 }}>
+                {t('casestudy.kicker')}
+              </div>
+              <dl style={{ margin: 0, display: 'grid', gap: 12 }}>
+                <div>
+                  <dt style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('casestudy.meta.branche.label')}</dt>
+                  <dd style={{ margin: 0, fontSize: 14, color: TEXT_PRIMARY }}>{cs.meta.branche[language]}</dd>
+                </div>
+                <div>
+                  <dt style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('casestudy.meta.region.label')}</dt>
+                  <dd style={{ margin: 0, fontSize: 14, color: TEXT_PRIMARY }}>{cs.meta.region[language]}</dd>
+                </div>
+                <div>
+                  <dt style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('casestudy.meta.groesse.label')}</dt>
+                  <dd style={{ margin: 0, fontSize: 14, color: TEXT_PRIMARY }}>{cs.meta.groesse[language]}</dd>
+                </div>
+                <div>
+                  <dt style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('casestudy.meta.status.label')}</dt>
+                  <dd style={{ margin: 0, fontSize: 14, color: TEXT_PRIMARY }}>{cs.meta.status[language]}</dd>
+                </div>
+                <div>
+                  <dt style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('casestudy.meta.datum.label')}</dt>
+                  <dd style={{ margin: 0, fontSize: 14, color: TEXT_PRIMARY }}>{cs.meta.datum}</dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Inhalts-Box */}
+            <div>
+              <h3 style={{ fontSize: 20, fontWeight: 600, margin: 0, marginBottom: 20 }}>
+                {t('casestudy.hebel.sectionTitle')}
+              </h3>
+              <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 14 }}>
+                {cs.hebel.map((h) => (
+                  <li
+                    key={h.num}
+                    style={{
+                      padding: '18px 22px',
+                      background: h.biggestLever ? `linear-gradient(135deg, ${BG_CARD} 0%, rgba(232,71,42,0.08) 100%)` : BG_CARD,
+                      border: `1px solid ${h.biggestLever ? CORAL + '55' : BORDER}`,
+                      borderRadius: 12,
+                      position: 'relative',
+                    }}
+                  >
+                    {h.biggestLever && (
+                      <div style={{
+                        position: 'absolute',
+                        top: 18,
+                        right: 22,
+                        fontSize: 10,
+                        fontWeight: 700,
+                        color: CORAL,
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                      }}>
+                        {t('casestudy.hebel.biggest.badge')}
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 10 }}>
+                      <span style={{ fontSize: 13, color: TEXT_MUTED, fontVariantNumeric: 'tabular-nums' }}>{String(h.num).padStart(2, '0')}</span>
+                      <span style={{ fontSize: 16, fontWeight: 600, color: TEXT_PRIMARY }}>{h.title[language]}</span>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 14px', fontSize: 13, color: TEXT_SECONDARY, lineHeight: 1.65 }}>
+                      <span style={{ fontSize: 11, color: TEXT_MUTED, textTransform: 'uppercase', letterSpacing: '0.05em', paddingTop: 3 }}>{t('casestudy.hebel.today.label')}</span>
+                      <span>{h.today[language]}</span>
+                      <span style={{ fontSize: 11, color: CORAL, textTransform: 'uppercase', letterSpacing: '0.05em', paddingTop: 3 }}>{t('casestudy.hebel.potential.label')}</span>
+                      <span>{h.potential[language]}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </FadeUp>
+
+        <FadeUp delay={0.16}>
+          <div style={{
+            marginTop: 40,
+            padding: '28px 32px',
+            background: `linear-gradient(135deg, rgba(232,71,42,0.12) 0%, rgba(232,71,42,0.03) 100%)`,
+            border: `1px solid ${CORAL}55`,
+            borderRadius: 14,
+            fontSize: 18,
+            lineHeight: 1.5,
+            fontWeight: 500,
+            color: TEXT_PRIMARY,
+          }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: CORAL, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 10 }}>
+              {t('casestudy.insight.label')}
+            </div>
+            {cs.insight[language]}
+          </div>
+        </FadeUp>
+
+        <FadeUp delay={0.22}>
+          <div style={{ marginTop: 36, display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+            <a
+              href={SITE_CONFIG.calendly}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackClick('casestudy_cta', 'erstgespraech')}
+              className="cta-primary"
+              style={{
+                background: CORAL,
+                color: '#fff',
+                padding: '13px 24px',
+                borderRadius: 8,
+                fontSize: 14,
+                fontWeight: 600,
+                textDecoration: 'none',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+              }}
+            >
+              {cs.cta[language]}
+            </a>
+          </div>
+        </FadeUp>
+
+        <div style={{ marginTop: 24, fontSize: 11, color: TEXT_MUTED, lineHeight: 1.6, maxWidth: 720 }}>
+          {cs.disclaimer[language]}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     initTracking();
@@ -311,30 +490,23 @@ export default function HomePage() {
     <main style={{
       background: BG,
       color: TEXT_PRIMARY,
-      fontFamily: 'system-ui, -apple-system, sans-serif',
+      fontFamily: 'inherit',
       minHeight: '100vh',
     }}>
       <style>{`
-        /* ── Marken-Mikrointeraktion 1: Card-Tilt ── */
-        /* Leichte 3D-Neigung on hover, perspective auf Container, rotate auf Card. */
-        .icp-grid { perspective: 1200px; }
-        .icp-card {
+        /* ── Marken-Mikrointeraktion 1: Card-Tilt auf Work- und Case-Study-Cards ── */
+        .work-card {
           transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.4s ease;
           transform-style: preserve-3d;
           will-change: transform;
         }
-        .icp-card:hover {
+        .work-card:hover {
           border-color: ${BORDER_HOVER} !important;
-          transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.8deg);
+          transform: translateY(-4px) rotateX(1.5deg) rotateY(-1.4deg);
           box-shadow: 0 18px 40px -20px rgba(232,71,42,0.35);
-        }
-        .icp-card--hero:hover {
-          transform: translateY(-5px) rotateX(1deg) rotateY(-2.2deg);
-          box-shadow: 0 28px 60px -25px rgba(232,71,42,0.45);
         }
 
         /* ── Marken-Mikrointeraktion 2: Pill-Pulse ── */
-        /* Tag-Pill pulsiert subtil in Coral beim Hover. Keyframe custom, nicht Tailwind default. */
         @keyframes pnvPillPulse {
           0%   { box-shadow: 0 0 0 0 rgba(232,71,42,0.55); }
           60%  { box-shadow: 0 0 0 10px rgba(232,71,42,0.0); }
@@ -351,8 +523,7 @@ export default function HomePage() {
           animation: pnvPillPulse 0.9s ease-out;
         }
 
-        /* ── Marken-Mikrointeraktion 3: Underline-Draw on scroll-into-view ── */
-        /* Section-Headlines bekommen ein Pseudo-Element Underline, das beim In-View-Kommen gezeichnet wird. */
+        /* ── Marken-Mikrointeraktion 3: Underline-Draw ── */
         @keyframes pnvUnderlineDraw {
           from { transform: scaleX(0); }
           to   { transform: scaleX(1); }
@@ -375,11 +546,20 @@ export default function HomePage() {
           animation: pnvUnderlineDraw 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
         }
 
+        /* ── Marken-Mikrointeraktion 4: Hero-Orb subtle float ── */
+        @keyframes pnvOrbFloat {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50%      { transform: translateY(-14px) rotate(2deg); }
+        }
+        .hero-orb {
+          animation: pnvOrbFloat 9s ease-in-out infinite;
+        }
+
         .cta-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,71,42,0.25); }
         .cta-secondary:hover { border-color: ${CORAL} !important; color: ${CORAL} !important; }
         details[open] summary span:last-child { transform: rotate(45deg); transition: transform 0.2s; }
 
-        /* Industries-Section: Asymmetrische Pill-Verteilung via CSS variables auf pill-wrap */
+        /* Industries-Section: Asymmetrische Pill-Verteilung */
         .pill-wrap {
           display: flex;
           flex-wrap: wrap;
@@ -393,26 +573,40 @@ export default function HomePage() {
         .pill-wrap .industry-pill:nth-child(7n+2) { transform: translateY(6px); }
         .pill-wrap .industry-pill:hover           { transform: translateY(-2px) !important; }
 
-        /* Asymmetrisches Bento-Grid fuer ICP-Cards (1 large + 3 stacked) */
-        .icp-grid {
+        /* Work-Formats Grid, asymmetrisch staggered statt 4-in-Reihe */
+        .work-grid {
           display: grid;
-          grid-template-columns: 1.35fr 1fr;
-          grid-template-rows: repeat(3, minmax(0, 1fr));
-          gap: 14px;
+          grid-template-columns: repeat(12, 1fr);
+          gap: 18px;
         }
-        .icp-grid .icp-card--hero { grid-column: 1; grid-row: 1 / 4; min-height: 360px; }
-        .icp-grid .icp-card--side  { grid-column: 2; }
+        .work-grid > :nth-child(1) { grid-column: 1 / 8; }
+        .work-grid > :nth-child(2) { grid-column: 8 / 13; }
+        .work-grid > :nth-child(3) { grid-column: 1 / 6; }
+        .work-grid > :nth-child(4) { grid-column: 6 / 13; }
 
+        /* Hero-Grid: links Text, rechts Orb */
+        .hero-grid {
+          display: grid;
+          grid-template-columns: 1.15fr 1fr;
+          gap: 48px;
+          align-items: center;
+        }
+
+        @media (max-width: 1000px) {
+          .work-grid { grid-template-columns: 1fr 1fr; }
+          .work-grid > :nth-child(1),
+          .work-grid > :nth-child(2),
+          .work-grid > :nth-child(3),
+          .work-grid > :nth-child(4) { grid-column: auto; }
+        }
         @media (max-width: 900px) {
-          .hero-h1 { font-size: 38px !important; line-height: 1.15 !important; }
-          .section-pad { padding: 48px 24px !important; }
-          .icp-grid {
-            grid-template-columns: 1fr;
-            grid-template-rows: repeat(4, auto);
-          }
-          .icp-grid .icp-card--hero { grid-column: 1; grid-row: 1; min-height: auto; }
-          .icp-grid .icp-card--side { grid-column: 1; }
+          .hero-h1 { font-size: 40px !important; line-height: 1.12 !important; }
+          .section-pad { padding: 56px 24px !important; }
+          .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+          .hero-orb-wrap { max-width: 320px; margin: 0 auto; order: -1; }
           .foerder-grid { grid-template-columns: 1fr !important; }
+          .cs-grid { grid-template-columns: 1fr !important; }
+          .cs-meta { position: static !important; }
           .pill-scroll {
             overflow-x: auto;
             flex-wrap: nowrap !important;
@@ -423,13 +617,16 @@ export default function HomePage() {
           }
           .pill-scroll .industry-pill { scroll-snap-align: start; flex-shrink: 0; }
         }
+        @media (max-width: 700px) {
+          .work-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 600px) {
-          .hero-h1 { font-size: 30px !important; }
+          .hero-h1 { font-size: 32px !important; }
           .cta-row { flex-direction: column !important; align-items: stretch !important; }
           .cta-primary, .cta-secondary { text-align: center; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .icp-card, .icp-card:hover, .industry-pill, .industry-pill:hover {
+          .work-card, .work-card:hover, .industry-pill, .industry-pill:hover, .hero-orb {
             animation: none !important;
             transform: none !important;
             transition: none !important;
@@ -441,175 +638,148 @@ export default function HomePage() {
       <Nav />
 
       {/* HERO */}
-      <section className="section-pad" style={{ padding: '96px 32px 80px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 960, margin: '0 auto', textAlign: 'center' }}>
-          <FadeUp>
-            <Link
-              href="/foerder-check"
-              onClick={() => trackClick('hero_badge', 'foerder_check')}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '6px 14px',
-                background: `${CORAL}15`,
-                color: CORAL,
-                fontSize: 12,
-                fontWeight: 600,
-                borderRadius: 20,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                marginBottom: 28,
-              }}
-            >
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: CORAL }} />
-              {t('home.hero.badge')}
-            </Link>
-          </FadeUp>
-
-          <FadeUp delay={0.08}>
-            <h1 className="hero-h1" style={{
-              fontSize: 56,
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: '-0.02em',
-              color: TEXT_PRIMARY,
-              margin: 0,
-              marginBottom: 24,
-            }}>
-              {t('home.hero.title.part1')}{' '}
-              <span style={{ color: CORAL, fontStyle: 'italic' }}>{t('home.hero.title.part2')}</span>
-            </h1>
-          </FadeUp>
-
-          <FadeUp delay={0.16}>
-            <p style={{
-              fontSize: 18,
-              color: TEXT_SECONDARY,
-              lineHeight: 1.65,
-              maxWidth: 720,
-              margin: '0 auto 40px',
-            }}>
-              {t('home.hero.sub')}
-            </p>
-          </FadeUp>
-
-          <FadeUp delay={0.24}>
-            <div className="cta-row" style={{
-              display: 'flex',
-              gap: 14,
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-            }}>
-              <a
-                href={SITE_CONFIG.calendly}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => trackClick('hero_cta_primary', 'potenzial_check')}
-                className="cta-primary"
-                style={{
-                  background: CORAL,
-                  color: '#fff',
-                  padding: '14px 26px',
-                  borderRadius: 8,
-                  fontSize: 15,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  transition: 'transform 0.2s, box-shadow 0.2s',
-                }}
-              >
-                {t('home.hero.cta.primary')}
-              </a>
-              <Link
-                href="/angebot"
-                onClick={() => trackClick('hero_cta_secondary', 'angebot')}
-                className="cta-secondary"
-                style={{
-                  background: 'transparent',
+      <section className="section-pad" style={{ padding: '88px 32px 72px', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
+          <div className="hero-grid">
+            <div>
+              <FadeUp>
+                <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 22 }}>
+                  {t('home.hero.eyebrow')}
+                </div>
+              </FadeUp>
+              <FadeUp delay={0.06}>
+                <h1 className="hero-h1" style={{
+                  fontSize: 56,
+                  fontWeight: 700,
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.02em',
                   color: TEXT_PRIMARY,
-                  padding: '14px 26px',
-                  border: `1px solid ${BORDER_HOVER}`,
-                  borderRadius: 8,
-                  fontSize: 15,
-                  fontWeight: 500,
-                  textDecoration: 'none',
-                  transition: 'border-color 0.2s, color 0.2s',
-                }}
-              >
-                {t('home.hero.cta.secondary')}
-              </Link>
+                  margin: 0,
+                  marginBottom: 22,
+                }}>
+                  {t('home.hero.title.part1')}{' '}
+                  <span style={{ color: CORAL }}>{t('home.hero.title.part2')}</span>
+                </h1>
+              </FadeUp>
+              <FadeUp delay={0.14}>
+                <p style={{
+                  fontSize: 18,
+                  color: TEXT_SECONDARY,
+                  lineHeight: 1.65,
+                  maxWidth: 560,
+                  margin: 0,
+                  marginBottom: 32,
+                }}>
+                  {t('home.hero.sub')}
+                </p>
+              </FadeUp>
+              <FadeUp delay={0.22}>
+                <div className="cta-row" style={{
+                  display: 'flex',
+                  gap: 14,
+                  flexWrap: 'wrap',
+                }}>
+                  <a
+                    href={SITE_CONFIG.calendly}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackClick('hero_cta_primary', 'erstgespraech')}
+                    className="cta-primary"
+                    style={{
+                      background: CORAL,
+                      color: '#fff',
+                      padding: '14px 26px',
+                      borderRadius: 8,
+                      fontSize: 15,
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      transition: 'transform 0.2s, box-shadow 0.2s',
+                    }}
+                  >
+                    {t('home.hero.cta.primary')}
+                  </a>
+                  <a
+                    href="#so-arbeiten-wir"
+                    onClick={() => trackClick('hero_cta_secondary', 'so_arbeiten_wir')}
+                    className="cta-secondary"
+                    style={{
+                      background: 'transparent',
+                      color: TEXT_PRIMARY,
+                      padding: '14px 26px',
+                      border: `1px solid ${BORDER_HOVER}`,
+                      borderRadius: 8,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      textDecoration: 'none',
+                      transition: 'border-color 0.2s, color 0.2s',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                    }}
+                  >
+                    {t('home.hero.cta.secondary')}
+                    <ArrowRight />
+                  </a>
+                </div>
+              </FadeUp>
             </div>
-          </FadeUp>
+            <FadeUp delay={0.1}>
+              <div className="hero-orb-wrap hero-orb" style={{ width: '100%', maxWidth: 440, marginLeft: 'auto' }}>
+                <HeroOrb />
+              </div>
+            </FadeUp>
+          </div>
         </div>
       </section>
 
-      {/* 4-ICP SWITCHER, asymmetrisches Bento (1 hero + 3 stacked) */}
-      <section className="section-pad" style={{ padding: '64px 32px', background: BG_ELEVATED }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+      {/* SO ARBEITEN WIR */}
+      <section id="so-arbeiten-wir" className="section-pad" style={{ padding: '80px 32px', background: BG_ELEVATED, scrollMarginTop: 80 }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto' }}>
           <FadeUp>
-            <div style={{ textAlign: 'center', marginBottom: 44 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
-                {t('home.icp.kicker')}
+            <div style={{ marginBottom: 40, maxWidth: 720 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>
+                {t('work.kicker')}
               </div>
-              <h2 className="headline-underline" style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2, margin: 0, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
-                {t('home.icp.title')}
-              </h2>
-            </div>
-          </FadeUp>
-          <FadeUp delay={0.08}>
-            <div className="icp-grid">
-              <IcpCard
-                href="/ki-fuer-hausverwaltungen"
-                icon={<IcpIconHausverwaltung />}
-                label={t('home.icp.hv.label')}
-                tagline={t('home.icp.hv.tagline')}
-                moreLabel={t('home.icp.more')}
-                hero
-              />
-              <IcpCard
-                href="/ki-fuer-kanzleien"
-                icon={<IcpIconKanzlei />}
-                label={t('home.icp.kanzlei.label')}
-                tagline={t('home.icp.kanzlei.tagline')}
-                moreLabel={t('home.icp.more')}
-              />
-              <IcpCard
-                href="/ki-fuer-proptech"
-                icon={<IcpIconProptech />}
-                label={t('home.icp.proptech.label')}
-                tagline={t('home.icp.proptech.tagline')}
-                moreLabel={t('home.icp.more')}
-              />
-              <IcpCard
-                href="/ki-fuer-agenturen"
-                icon={<IcpIconAgentur />}
-                label={t('home.icp.agentur.label')}
-                tagline={t('home.icp.agentur.tagline')}
-                moreLabel={t('home.icp.more')}
-              />
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* INDUSTRIES BREADTH, 14 Pills, asymmetrisch verteilt */}
-      <section className="section-pad" style={{ padding: '72px 32px', background: BG }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-          <FadeUp>
-            <div style={{ textAlign: 'center', marginBottom: 36, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
-                {t('industries.kicker')}
-              </div>
-              <h2 className="headline-underline" style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.2, margin: 0, marginBottom: 14 }}>
-                {t('industries.title')}
+              <h2 className="headline-underline" style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2, margin: 0, marginBottom: 14 }}>
+                {t('work.title')}
               </h2>
               <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, margin: 0 }}>
-                {t('industries.subtitle')}
+                {t('work.subtitle')}
               </p>
             </div>
           </FadeUp>
           <FadeUp delay={0.08}>
+            <div className="work-grid">
+              {WORK_FORMATS.map((fmt, idx) => (
+                <WorkFormatCard
+                  key={fmt.id}
+                  index={idx}
+                  iconKey={fmt.icon}
+                  title={t(fmt.titleKey)}
+                  body={t(fmt.bodyKey)}
+                  linkLabel={t(fmt.linkLabelKey)}
+                  href={fmt.href}
+                />
+              ))}
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* INDUSTRIES BREADTH */}
+      <section className="section-pad" style={{ padding: '72px 32px', background: BG }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+          <FadeUp>
+            <div style={{ textAlign: 'center', marginBottom: 32, maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 12 }}>
+                {t('industries.kicker')}
+              </div>
+              <p style={{ fontSize: 16, color: TEXT_SECONDARY, lineHeight: 1.7, margin: 0 }}>
+                {t('industries.overline')}
+              </p>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.06}>
             <div className="pill-wrap pill-scroll" role="list">
               {INDUSTRIES.map((industry) => (
                 <IndustryPill
@@ -623,28 +793,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SO LAEUFT ES */}
-      <section className="section-pad" style={{ padding: '80px 32px' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto' }}>
-          <FadeUp>
-            <div style={{ textAlign: 'center', marginBottom: 32 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
-                {t('home.journey.kicker')}
-              </div>
-              <h2 style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2, margin: 0 }}>
-                {t('home.journey.title')}
-              </h2>
-            </div>
-          </FadeUp>
-          <FadeUp delay={0.08}>
-            <div>
-              <JourneyStep num="1" title={t('home.journey.step1.title')} body={t('home.journey.step1.body')} />
-              <JourneyStep num="2" title={t('home.journey.step2.title')} body={t('home.journey.step2.body')} />
-              <JourneyStep num="3" title={t('home.journey.step3.title')} body={t('home.journey.step3.body')} />
-            </div>
-          </FadeUp>
-        </div>
-      </section>
+      {/* CASE STUDY */}
+      <CaseStudyBlock language={language} />
 
       {/* FOERDER-NAVIGATOR */}
       <section className="section-pad" style={{ padding: '80px 32px', background: BG_ELEVATED }}>
@@ -654,7 +804,7 @@ export default function HomePage() {
               <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
                 {t('home.foerder.kicker')}
               </div>
-              <h2 style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.25, margin: 0, marginBottom: 12 }}>
+              <h2 className="headline-underline" style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.25, margin: 0, marginBottom: 12 }}>
                 {t('home.foerder.title')}
               </h2>
               <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, margin: 0 }}>
@@ -700,77 +850,22 @@ export default function HomePage() {
               fontSize: 12,
               color: TEXT_MUTED,
               lineHeight: 1.7,
-              marginBottom: 32,
             }}>
               {t('home.foerder.disclaimer')}
-            </div>
-          </FadeUp>
-
-          <FadeUp delay={0.24}>
-            <div style={{
-              textAlign: 'center',
-              maxWidth: 640,
-              margin: '0 auto',
-            }}>
-              <p style={{ fontSize: 15, color: TEXT_SECONDARY, lineHeight: 1.7, marginBottom: 18 }}>
-                {t('home.foerder.cta.text')}
-              </p>
-              <Link
-                href="/foerder-check"
-                onClick={() => trackClick('foerder_cta', 'potenzial_check')}
-                className="cta-primary"
-                style={{
-                  display: 'inline-block',
-                  background: CORAL,
-                  color: '#fff',
-                  padding: '13px 24px',
-                  borderRadius: 8,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  transition: 'transform 0.2s, box-shadow 0.2s',
-                }}
-              >
-                {t('home.foerder.cta.button')}
-              </Link>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* CASE STUDY PLATZHALTER */}
-      <section className="section-pad" style={{ padding: '80px 32px' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto', textAlign: 'center' }}>
-          <FadeUp>
-            <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
-              {t('home.case.kicker')}
-            </div>
-            <h2 style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.25, margin: 0, marginBottom: 20 }}>
-              {t('home.case.title')}
-            </h2>
-            <div style={{
-              padding: 32,
-              border: `1px dashed ${BORDER_HOVER}`,
-              borderRadius: 14,
-              color: TEXT_MUTED,
-              fontSize: 14,
-              lineHeight: 1.7,
-            }}>
-              {t('home.case.placeholder')}
             </div>
           </FadeUp>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="section-pad" style={{ padding: '80px 32px', background: BG_ELEVATED }}>
+      <section className="section-pad" style={{ padding: '80px 32px' }}>
         <div style={{ maxWidth: 780, margin: '0 auto' }}>
           <FadeUp>
             <div style={{ textAlign: 'center', marginBottom: 36 }}>
               <div style={{ fontSize: 12, fontWeight: 600, color: CORAL, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 10 }}>
                 {t('home.faq.kicker')}
               </div>
-              <h2 style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.25, margin: 0 }}>
+              <h2 className="headline-underline" style={{ fontSize: 30, fontWeight: 600, lineHeight: 1.25, margin: 0 }}>
                 {t('home.faq.title')}
               </h2>
             </div>
@@ -787,8 +882,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER CTA */}
-      <section className="section-pad" style={{ padding: '80px 32px' }}>
+      {/* CLOSING CTA */}
+      <section className="section-pad" style={{ padding: '80px 32px', background: BG_ELEVATED }}>
         <div style={{ maxWidth: 720, margin: '0 auto', textAlign: 'center' }}>
           <FadeUp>
             <h2 style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.2, margin: 0, marginBottom: 16 }}>
@@ -801,7 +896,7 @@ export default function HomePage() {
               href={SITE_CONFIG.calendly}
               target="_blank"
               rel="noreferrer"
-              onClick={() => trackClick('closing_cta', 'potenzial_check')}
+              onClick={() => trackClick('closing_cta', 'erstgespraech')}
               className="cta-primary"
               style={{
                 display: 'inline-block',

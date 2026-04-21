@@ -19,7 +19,7 @@ export default function IndustryStub({ i18nKey, slug }: { i18nKey: string; slug:
     <main style={{
       background: BG,
       color: TEXT_PRIMARY,
-      fontFamily: 'system-ui, -apple-system, sans-serif',
+      fontFamily: 'inherit',
       minHeight: '100vh',
     }}>
       <Nav />

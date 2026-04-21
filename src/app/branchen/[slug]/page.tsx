@@ -12,7 +12,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!industry) return {};
   return {
     title: `Branchen-Seite ${params.slug}, folgt, PraxisNova AI`,
-    description: 'Ausfuehrliche Branchen-Seite wird derzeit dokumentiert. Fuer konkrete Gespraeche: Potenzial-Check, 10 Minuten, kostenlos.',
+    description: 'Ausführliche Branchen-Seite wird derzeit dokumentiert. Für konkrete Gespräche: Potenzial-Check, 10 Minuten, kostenlos.',
     robots: { index: false, follow: true },
   };
 }
