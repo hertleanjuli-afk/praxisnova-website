@@ -730,34 +730,34 @@ const translations: Translations = {
     en: 'Customise settings',
   },
 
-  // ── T2.1 Homepage (neue ICPs, Stand 2026-04-21) ──
-  'home.hero.badge': {
-    de: 'Foerder-Check inklusive',
-    en: 'Grant orientation included',
+  // ── Homepage (Hotfix v2, Stand 2026-04-21 Abend) ──
+  'home.hero.eyebrow': {
+    de: 'KI-Beratung & Umsetzung für den Mittelstand',
+    en: 'AI consulting and delivery for the Mittelstand',
   },
   'home.hero.title.part1': {
-    de: 'KI-Workshops und Done-for-you Projekte fuer',
-    en: 'AI workshops and done-for-you projects for',
+    de: 'Wir beraten, schulen und bauen',
+    en: 'We consult, teach and build',
   },
   'home.hero.title.part2': {
-    de: 'Hausverwaltungen, Kanzleien und Agenturen',
-    en: 'property managers, law firms and agencies',
+    de: 'KI-Lösungen, die im Alltag funktionieren.',
+    en: 'AI solutions that work in daily operations.',
   },
   'home.hero.sub': {
-    de: 'Fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams, die KI nicht nur ausprobieren sondern in den Alltag bringen wollen. Wir pruefen im Potenzial-Check welche Foerdermoeglichkeiten fuer Sie passen.',
-    en: 'For property managers, law firms, digital agencies and PropTech teams that want AI running in daily operations, not on slides. In the potential check we map out which funding programmes could fit your project.',
+    de: 'Vom ersten KI-Workshop bis zur fertigen Automatisierung in Ihrem Team. Branchenspezifisch, aber für den gesamten Mittelstand.',
+    en: 'From the first AI workshop to finished automation in your team. Industry-aware, but for the whole Mittelstand.',
   },
   'home.hero.cta.primary': {
-    de: 'Potenzial-Check buchen (10 Min, kostenlos)',
-    en: 'Book potential check (10 min, free)',
+    de: 'Erstgespräch buchen',
+    en: 'Book intro call',
   },
   'home.hero.cta.secondary': {
-    de: 'Workshop-Angebot ansehen',
-    en: 'View workshop offer',
+    de: 'So arbeiten wir',
+    en: 'How we work',
   },
 
   'home.icp.kicker': {
-    de: 'Fuer wen wir arbeiten',
+    de: 'Für wen wir arbeiten',
     en: 'Who we work with',
   },
   'home.icp.title': {
@@ -765,7 +765,7 @@ const translations: Translations = {
     en: 'Four target groups, four tailored AI programmes',
   },
   'home.icp.hv.label': {
-    de: 'KI fuer Hausverwaltungen',
+    de: 'KI für Hausverwaltungen',
     en: 'AI for property managers',
   },
   'home.icp.hv.tagline': {
@@ -773,7 +773,7 @@ const translations: Translations = {
     en: 'Automate tenant communication, exposes and viewings.',
   },
   'home.icp.kanzlei.label': {
-    de: 'KI fuer Kanzleien',
+    de: 'KI für Kanzleien',
     en: 'AI for law firms',
   },
   'home.icp.kanzlei.tagline': {
@@ -781,7 +781,7 @@ const translations: Translations = {
     en: 'Client intake, documents, deadlines. Attorney-client privilege in focus.',
   },
   'home.icp.agentur.label': {
-    de: 'KI fuer Agenturen',
+    de: 'KI für Agenturen',
     en: 'AI for agencies',
   },
   'home.icp.agentur.tagline': {
@@ -789,12 +789,16 @@ const translations: Translations = {
     en: 'Content, reporting, proposals. Internal plus white-label offering.',
   },
   'home.icp.proptech.label': {
-    de: 'KI fuer PropTech',
+    de: 'KI für PropTech',
     en: 'AI for PropTech',
   },
   'home.icp.proptech.tagline': {
     de: 'LLM-Ops, Embeddings, Integration in bestehende Stacks.',
     en: 'LLM ops, embeddings, integration into existing stacks.',
+  },
+  'home.icp.more': {
+    de: 'Mehr erfahren',
+    en: 'Learn more',
   },
 
   'home.journey.kicker': {
@@ -802,7 +806,7 @@ const translations: Translations = {
     en: 'How it works',
   },
   'home.journey.title': {
-    de: 'Drei Schritte vom ersten Gespraech bis zum produktiven Einsatz',
+    de: 'Drei Schritte vom ersten Gespräch bis zum produktiven Einsatz',
     en: 'Three steps from first call to production',
   },
   'home.journey.step1.title': {
@@ -810,7 +814,7 @@ const translations: Translations = {
     en: 'Potential check call, 10 min, free',
   },
   'home.journey.step1.body': {
-    de: 'Kurzes Gespraech zu Ihren Prozessen. Wir zeigen zwei bis drei konkrete KI-Anwendungen fuer Ihr Team und geben eine Orientierung zu moeglichen Foerder-Programmen.',
+    de: 'Kurzes Gespräch zu Ihren Prozessen. Wir zeigen zwei bis drei konkrete KI-Anwendungen für Ihr Team und geben eine Orientierung zu möglichen Förder-Programmen.',
     en: 'Short call on your processes. We point out two to three concrete AI use cases for your team and outline which funding programmes could fit.',
   },
   'home.journey.step2.title': {
@@ -818,7 +822,7 @@ const translations: Translations = {
     en: 'Workshop on-site or remote, 1 to 2 days',
   },
   'home.journey.step2.body': {
-    de: 'Fester Preis zwischen 2.900 und 4.900 Euro netto (zzgl. MwSt.). Ihr Team lernt Tools, Workflows und Prompt-Strukturen an echten Anwendungsfaellen aus Ihrem Alltag. Foerdermoeglichkeiten pruefen wir im Potenzial-Check.',
+    de: 'Fester Preis zwischen 2.900 und 4.900 Euro netto (zzgl. MwSt.). Ihr Team lernt Tools, Workflows und Prompt-Strukturen an echten Anwendungsfällen aus Ihrem Alltag. Fördermöglichkeiten prüfen wir im Potenzial-Check.',
     en: 'Fixed price between 2,900 and 4,900 EUR net (plus VAT). Your team learns tools, workflows and prompt patterns on real cases from your daily operations. Funding options are assessed in the potential check.',
   },
   'home.journey.step3.title': {
@@ -826,20 +830,20 @@ const translations: Translations = {
     en: 'Done-for-you project',
   },
   'home.journey.step3.body': {
-    de: '3.500 bis 8.000 Euro netto (zzgl. MwSt.), Festpreis. Wir bauen die Automatisierung mit dem groessten Effekt zuerst. Lieferzeit: 2 bis 4 Wochen. Wenn es nicht in vier Wochen produktiv laeuft, bauen wir es nicht.',
+    de: '3.500 bis 8.000 Euro netto (zzgl. MwSt.), Festpreis. Wir bauen die Automatisierung mit dem größten Effekt zuerst. Lieferzeit: 2 bis 4 Wochen. Wenn es nicht in vier Wochen produktiv laeuft, bauen wir es nicht.',
     en: '3,500 to 8,000 EUR net (plus VAT), fixed price. We build the highest-impact automation first. Delivery: 2 to 4 weeks. If it does not ship in four weeks, we do not build it.',
   },
 
   'home.foerder.kicker': {
-    de: 'Foerder-Navigator',
+    de: 'Förder-Navigator',
     en: 'Grant navigator',
   },
   'home.foerder.title': {
-    de: 'Foerder-Orientierung: Ueberblick ueber die deutsche Programm-Landschaft',
+    de: 'Förder-Orientierung: Überblick über die deutsche Programm-Landschaft',
     en: 'Grant orientation: overview of the German programme landscape',
   },
   'home.foerder.intro': {
-    de: 'Wir zeigen Ihnen welche Foerder-Instrumente fuer Ihr Projekt in Frage kommen koennen, zum Beispiel BAFA go-digital, Digital Jetzt, Weiterbildungs-Foerderung nach AZAV oder Landes-Programme.',
+    de: 'Wir zeigen Ihnen welche Förder-Instrumente für Ihr Projekt in Frage kommen können, zum Beispiel BAFA go-digital, Digital Jetzt, Weiterbildungs-Förderung nach AZAV oder Landes-Programme.',
     en: 'We outline which funding instruments could fit your project, for example BAFA go-digital, Digital Jetzt, AZAV-certified continuing education or federal-state programmes.',
   },
   'home.foerder.card1.title': {
@@ -847,7 +851,7 @@ const translations: Translations = {
     en: 'BMWK go-digital',
   },
   'home.foerder.card1.body': {
-    de: 'Bundesprogramm fuer Digitalisierungs-Beratung in KMU unter 100 MA. Autorisierte Beratungsunternehmen listet das BAFA in der Beraterboerse.',
+    de: 'Bundesprogramm für Digitalisierungs-Beratung in KMU unter 100 MA. Autorisierte Beratungsunternehmen listet das BAFA in der Beraterboerse.',
     en: 'Federal programme for digitalisation consulting in SMEs with under 100 employees. Authorised consulting firms are listed in the BAFA directory.',
   },
   'home.foerder.card1.link': {
@@ -859,7 +863,7 @@ const translations: Translations = {
     en: 'unternehmensWert:Mensch',
   },
   'home.foerder.card2.body': {
-    de: 'BAFA-Programm fuer Unternehmen unter 250 MA, Fokus HR-Entwicklung und Wandel. Akkreditierte Prozessberater finden Sie in der BAFA-Beraterboerse.',
+    de: 'BAFA-Programm für Unternehmen unter 250 MA, Fokus HR-Entwicklung und Wandel. Akkreditierte Prozessberater finden Sie in der BAFA-Beraterboerse.',
     en: 'BAFA programme for companies under 250 employees, focused on HR development and transformation. Accredited process consultants are listed in the BAFA directory.',
   },
   'home.foerder.card2.link': {
@@ -871,7 +875,7 @@ const translations: Translations = {
     en: 'AZAV continuing education',
   },
   'home.foerder.card3.body': {
-    de: 'Arbeitsagentur-Foerderung fuer zertifizierte Weiterbildungen nach AZAV. Informationen ueber die zustaendige Arbeitsagentur oder direkt bei AZAV-akkreditierten Bildungstraegern.',
+    de: 'Arbeitsagentur-Förderung für zertifizierte Weiterbildungen nach AZAV. Informationen über die zuständige Arbeitsagentur oder direkt bei AZAV-akkreditierten Bildungsträgern.',
     en: 'German employment agency funding for AZAV-certified continuing education. Information via your local employment agency or directly through AZAV-accredited training providers.',
   },
   'home.foerder.card3.link': {
@@ -879,11 +883,11 @@ const translations: Translations = {
     en: 'Arbeitsagentur.de',
   },
   'home.foerder.disclaimer': {
-    de: 'Hinweis: PraxisNova AI ist selbst nicht Foerdergeber oder akkreditierter Traeger. Wir geben Orientierung, antragsberechtigt sind ausschliesslich die jeweiligen Stellen (BAFA, Arbeitsagentur, Landes-Foerderbanken).',
+    de: 'Hinweis: PraxisNova AI ist selbst nicht Fördergeber oder akkreditierter Träger. Wir geben Orientierung, antragsberechtigt sind ausschließlich die jeweiligen Stellen (BAFA, Arbeitsagentur, Landes-Förderbanken).',
     en: 'Note: PraxisNova AI is itself neither a funding body nor an accredited provider. We give orientation; applications run exclusively through the responsible bodies (BAFA, employment agency, state development banks).',
   },
   'home.foerder.cta.text': {
-    de: 'Unsicher welche Foerderung zu Ihrem Projekt passt? Im Potenzial-Check werten wir Ihre Situation aus und zeigen die passenden Programme.',
+    de: 'Unsicher welche Förderung zu Ihrem Projekt passt? Im Potenzial-Check werten wir Ihre Situation aus und zeigen die passenden Programme.',
     en: 'Unsure which funding fits your project? The potential check maps your situation to the relevant programmes.',
   },
   'home.foerder.cta.button': {
@@ -900,12 +904,12 @@ const translations: Translations = {
     en: 'Customer reference coming',
   },
   'home.case.placeholder': {
-    de: 'Die erste dokumentierte Case Study aus einer laufenden Zusammenarbeit erscheint nach Abschluss des aktuellen Projekts. Fuer Zwischenstaende: LinkedIn.',
+    de: 'Die erste dokumentierte Case Study aus einer laufenden Zusammenarbeit erscheint nach Abschluss des aktuellen Projekts. Für Zwischenstaende: LinkedIn.',
     en: 'The first documented case study from an ongoing engagement will be published once the project wraps. For interim references, check LinkedIn.',
   },
 
   'home.faq.kicker': {
-    de: 'Haeufige Fragen',
+    de: 'Häufige Fragen',
     en: 'FAQ',
   },
   'home.faq.title': {
@@ -917,7 +921,7 @@ const translations: Translations = {
     en: 'What happens in the potential check?',
   },
   'home.faq.a1': {
-    de: 'Ein 10-minuetiges Video-Gespraech. Wir fragen nach Ihren Prozessen, zeigen zwei bis drei realistische KI-Anwendungen fuer Ihren Alltag und geben eine Orientierung zu moeglichen Foerder-Programmen. Kostenlos, unverbindlich, keine Sales-Show.',
+    de: 'Ein 10-minütiges Video-Gespräch. Wir fragen nach Ihren Prozessen, zeigen zwei bis drei realistische KI-Anwendungen für Ihren Alltag und geben eine Orientierung zu möglichen Förder-Programmen. Kostenlos, unverbindlich, keine Sales-Show.',
     en: 'A 10-minute video call. We ask about your processes, point out two or three realistic AI use cases for your daily work and outline which funding programmes might fit. Free, non-binding, no sales pitch.',
   },
   'home.faq.q2': {
@@ -933,7 +937,7 @@ const translations: Translations = {
     en: 'What is done-for-you?',
   },
   'home.faq.a3': {
-    de: 'Wir bauen eine konkrete Automatisierung mit dem groessten Hebel in Ihrem Alltag. Klein: 3.500 Euro netto, eine Automatisierung, 2 Wochen. Mittel: 8.000 Euro netto, zwei bis drei Automatisierungen, 4 Wochen. Festpreis, inklusive Uebergabe-Dokumentation.',
+    de: 'Wir bauen eine konkrete Automatisierung mit dem größten Hebel in Ihrem Alltag. Klein: 3.500 Euro netto, eine Automatisierung, 2 Wochen. Mittel: 8.000 Euro netto, zwei bis drei Automatisierungen, 4 Wochen. Festpreis, inklusive Übergabe-Dokumentation.',
     en: 'We build one concrete automation with the highest leverage for your daily work. Small: 3,500 EUR net, one automation, 2 weeks. Medium: 8,000 EUR net, two to three automations, 4 weeks. Fixed price, incl. handover documentation.',
   },
   'home.faq.q4': {
@@ -945,11 +949,11 @@ const translations: Translations = {
     en: 'Workshop: 1 to 2 days on-site or remote. Done-for-you: 2 to 4 weeks to production. Our rule: if it does not ship in four weeks, we do not build it.',
   },
   'home.faq.q5': {
-    de: 'Was genau macht ihr beim Thema Foerderung?',
+    de: 'Was genau macht ihr beim Thema Förderung?',
     en: 'What exactly do you do around funding?',
   },
   'home.faq.a5': {
-    de: 'Wir geben Orientierung im Potenzial-Check. Wir zeigen welche Programme fuer Ihre Situation in Frage kommen koennen, etwa BAFA go-digital, unternehmensWert:Mensch oder AZAV-zertifizierte Weiterbildungen. Antragsberechtigt und Foerdergeber sind ausschliesslich die jeweiligen Stellen. Eine eigene Vermittlung oder Antragstellung ist nicht Teil unseres Angebots.',
+    de: 'Wir geben Orientierung im Potenzial-Check. Wir zeigen welche Programme für Ihre Situation in Frage kommen können, etwa BAFA go-digital, unternehmensWert:Mensch oder AZAV-zertifizierte Weiterbildungen. Antragsberechtigt und Fördergeber sind ausschließlich die jeweiligen Stellen. Eine eigene Vermittlung oder Antragstellung ist nicht Teil unseres Angebots.',
     en: 'We provide orientation in the potential check. We outline which programmes could fit your situation, for example BAFA go-digital, unternehmensWert:Mensch or AZAV-certified continuing education. Only the responsible bodies can approve applications. Referral or application handling is not part of our offering.',
   },
 
@@ -958,12 +962,222 @@ const translations: Translations = {
     en: 'AI that shows up in your daily work',
   },
   'home.closing.sub': {
-    de: 'Ein Call, 10 Minuten, kostenlos. Danach wissen Sie ob und wie KI fuer Ihren Betrieb sinnvoll ist.',
+    de: 'Ein Call, 10 Minuten, kostenlos. Danach wissen Sie ob und wie KI für Ihren Betrieb sinnvoll ist.',
     en: 'One call, 10 minutes, free. Afterwards you know if and how AI makes sense for your company.',
   },
   'home.closing.cta': {
+    de: 'Erstgespräch buchen',
+    en: 'Book intro call',
+  },
+
+  // ── So arbeiten wir (Hotfix v2) ──
+  'work.kicker': {
+    de: 'Unsere Formate',
+    en: 'Our formats',
+  },
+  'work.title': {
+    de: 'So arbeiten wir',
+    en: 'How we work',
+  },
+  'work.subtitle': {
+    de: 'Vier Formate, eine Haltung: verständlich, umsetzbar, mit Ihrem Team.',
+    en: 'Four formats, one mindset: understandable, workable, with your team.',
+  },
+  'work.workshop.title': {
+    de: 'KI-Workshop',
+    en: 'AI workshop',
+  },
+  'work.workshop.body': {
+    de: '2 bis 3 Stunden Inhouse oder remote. Ihr Team versteht, was KI heute kann, und was nicht.',
+    en: '2 to 3 hours on-site or remote. Your team understands what AI can do today, and what it cannot.',
+  },
+  'work.workshop.link': {
+    de: 'Details zum Workshop',
+    en: 'Workshop details',
+  },
+  'work.audit.title': {
+    de: 'KI-Audit',
+    en: 'AI audit',
+  },
+  'work.audit.body': {
+    de: 'Wir finden mit Ihnen 3 bis 5 konkrete Anwendungsfälle in Ihren Prozessen. Mit Business-Case und Priorisierung.',
+    en: 'We identify 3 to 5 concrete use cases in your processes, together with you. Business case and prioritisation included.',
+  },
+  'work.audit.link': {
+    de: 'Details zum Audit',
+    en: 'Audit details',
+  },
+  'work.dfy.title': {
+    de: 'Done-for-you Umsetzung',
+    en: 'Done-for-you delivery',
+  },
+  'work.dfy.body': {
+    de: 'Wir bauen die Lösung. Integration in Ihre bestehende Software. Schulung Ihres Teams. Übergabe.',
+    en: 'We build the solution. Integration into your existing software. Training for your team. Handover.',
+  },
+  'work.dfy.link': {
+    de: 'Details zur Umsetzung',
+    en: 'Delivery details',
+  },
+  'work.retainer.title': {
+    de: 'Beratungs-Retainer',
+    en: 'Advisory retainer',
+  },
+  'work.retainer.body': {
+    de: 'Monatliche KI-Sparrings-Sessions, Wissens-Updates, ad-hoc Fragen. Für Teams, die kontinuierlich dazulernen wollen.',
+    en: 'Monthly AI sparring sessions, knowledge updates, ad-hoc questions. For teams that want to keep learning.',
+  },
+  'work.retainer.link': {
+    de: 'Details zum Retainer',
+    en: 'Retainer details',
+  },
+
+  // ── Industries-Section Overline (Hotfix v2 Replacement) ──
+  'industries.overline': {
+    de: 'Wir arbeiten branchenoffen, mit spezifischen Use Cases je Branche. Finden Sie Ihre.',
+    en: 'We work across industries, with specific use cases per vertical. Find yours.',
+  },
+
+  // ── Case Study UI-Shell (Hotfix v2) ──
+  'casestudy.kicker': {
+    de: 'Referenz',
+    en: 'Reference',
+  },
+  'casestudy.meta.branche.label': {
+    de: 'Branche',
+    en: 'Industry',
+  },
+  'casestudy.meta.region.label': {
+    de: 'Region',
+    en: 'Region',
+  },
+  'casestudy.meta.groesse.label': {
+    de: 'Größe',
+    en: 'Size',
+  },
+  'casestudy.meta.status.label': {
+    de: 'Status',
+    en: 'Status',
+  },
+  'casestudy.meta.datum.label': {
+    de: 'Datum',
+    en: 'Date',
+  },
+  'casestudy.hebel.sectionTitle': {
+    de: 'Sieben identifizierte Prozess-Hebel',
+    en: 'Seven identified process levers',
+  },
+  'casestudy.hebel.today.label': {
+    de: 'Heute',
+    en: 'Today',
+  },
+  'casestudy.hebel.potential.label': {
+    de: 'Potenzial',
+    en: 'Potential',
+  },
+  'casestudy.hebel.biggest.badge': {
+    de: 'Größter Hebel',
+    en: 'Biggest lever',
+  },
+  'casestudy.insight.label': {
+    de: 'Kern-Insight',
+    en: 'Core insight',
+  },
+
+  // ── Industries Section (T2 Hotfix Consultancy-Breite, 2026-04-21) ──
+  'industries.kicker': {
+    de: 'Branchen-Tiefe',
+    en: 'Industry depth',
+  },
+  'industries.title': {
+    de: 'Branchen-Tiefe statt Allzweck-Tools',
+    en: 'Industry depth instead of generic tools',
+  },
+  'industries.subtitle': {
+    de: 'Wir kennen die Sprache, die Workflows und die Compliance-Anforderungen Ihrer Branche.',
+    en: 'We know the language, the workflows and the compliance requirements of your industry.',
+  },
+  'industries.scrollHint': {
+    de: 'Weiter wischen für alle Branchen',
+    en: 'Scroll for all industries',
+  },
+  'industries.tag.hausverwaltungen': {
+    de: 'Hausverwaltungen',
+    en: 'Property managers',
+  },
+  'industries.tag.kanzleien': {
+    de: 'Kanzleien (Anwalts-, Notar-)',
+    en: 'Law firms (litigation, notary)',
+  },
+  'industries.tag.steuerberater': {
+    de: 'Steuerberater',
+    en: 'Tax advisors',
+  },
+  'industries.tag.proptech': {
+    de: 'PropTech',
+    en: 'PropTech',
+  },
+  'industries.tag.maklerbueros': {
+    de: 'Maklerbüros (Immobilien)',
+    en: 'Real estate brokerages',
+  },
+  'industries.tag.versicherungsmakler': {
+    de: 'Versicherungsmakler',
+    en: 'Insurance brokers',
+  },
+  'industries.tag.architekturbueros': {
+    de: 'Architekturbüros',
+    en: 'Architecture offices',
+  },
+  'industries.tag.ingenieurbueros': {
+    de: 'Ingenieurbüros',
+    en: 'Engineering offices',
+  },
+  'industries.tag.personaldienstleister': {
+    de: 'Personaldienstleister',
+    en: 'Staffing agencies',
+  },
+  'industries.tag.buchhaltungFibu': {
+    de: 'Buchhaltung und FiBu-Dienstleister',
+    en: 'Bookkeeping and accounting services',
+  },
+  'industries.tag.arztpraxen': {
+    de: 'Ärztliche Praxen',
+    en: 'Medical practices',
+  },
+  'industries.tag.handwerk': {
+    de: 'Handwerk (Bau, Sanitaer, Elektro)',
+    en: 'Skilled trades (construction, plumbing, electrical)',
+  },
+  'industries.tag.marketingAgenturen': {
+    de: 'Marketing-Agenturen',
+    en: 'Marketing agencies',
+  },
+  'industries.tag.unternehmensberaterCoaches': {
+    de: 'Unternehmensberater und Coaches',
+    en: 'Management consultants and coaches',
+  },
+
+  // ── Industry Detail Stub Page ──
+  'branchen.stub.kicker': {
+    de: 'Branchen-Tiefe',
+    en: 'Industry depth',
+  },
+  'branchen.stub.comingSoon': {
+    de: 'Ausfuehrliche Branchen-Seite folgt',
+    en: 'Detailed industry page coming',
+  },
+  'branchen.stub.body': {
+    de: 'Wir dokumentieren gerade die typischen Workflows, Compliance-Anforderungen und KI-Anwendungsfälle für diese Branche. Für ein konkretes Gespräch zu Ihrer Situation: Potenzial-Check buchen, 10 Minuten, kostenlos.',
+    en: 'We are currently documenting the typical workflows, compliance requirements and AI use cases for this industry. For a concrete conversation about your situation: book the potential check, 10 minutes, free.',
+  },
+  'branchen.stub.cta': {
     de: 'Potenzial-Check buchen',
     en: 'Book potential check',
+  },
+  'branchen.stub.back': {
+    de: 'Zurück zur Homepage',
+    en: 'Back to homepage',
   },
 };
 
