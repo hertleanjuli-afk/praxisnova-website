@@ -729,6 +729,242 @@ const translations: Translations = {
     de: 'Einstellungen anpassen',
     en: 'Customise settings',
   },
+
+  // ── T2.1 Homepage (neue ICPs, Stand 2026-04-21) ──
+  'home.hero.badge': {
+    de: 'Foerder-Check inklusive',
+    en: 'Grant orientation included',
+  },
+  'home.hero.title.part1': {
+    de: 'KI-Workshops und Done-for-you Projekte fuer',
+    en: 'AI workshops and done-for-you projects for',
+  },
+  'home.hero.title.part2': {
+    de: 'Hausverwaltungen, Kanzleien und Agenturen',
+    en: 'property managers, law firms and agencies',
+  },
+  'home.hero.sub': {
+    de: 'Fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams, die KI nicht nur ausprobieren sondern in den Alltag bringen wollen. Wir pruefen im Potenzial-Check welche Foerdermoeglichkeiten fuer Sie passen.',
+    en: 'For property managers, law firms, digital agencies and PropTech teams that want AI running in daily operations, not on slides. In the potential check we map out which funding programmes could fit your project.',
+  },
+  'home.hero.cta.primary': {
+    de: 'Potenzial-Check buchen (10 Min, kostenlos)',
+    en: 'Book potential check (10 min, free)',
+  },
+  'home.hero.cta.secondary': {
+    de: 'Workshop-Angebot ansehen',
+    en: 'View workshop offer',
+  },
+
+  'home.icp.kicker': {
+    de: 'Fuer wen wir arbeiten',
+    en: 'Who we work with',
+  },
+  'home.icp.title': {
+    de: 'Vier Zielgruppen, vier passgenaue KI-Programme',
+    en: 'Four target groups, four tailored AI programmes',
+  },
+  'home.icp.hv.label': {
+    de: 'KI fuer Hausverwaltungen',
+    en: 'AI for property managers',
+  },
+  'home.icp.hv.tagline': {
+    de: 'Mieter-Kommunikation, Expose, Besichtigungen automatisieren.',
+    en: 'Automate tenant communication, exposes and viewings.',
+  },
+  'home.icp.kanzlei.label': {
+    de: 'KI fuer Kanzleien',
+    en: 'AI for law firms',
+  },
+  'home.icp.kanzlei.tagline': {
+    de: 'Mandanten-Intake, Dokumente, Fristen. Mandantengeheimnis im Blick.',
+    en: 'Client intake, documents, deadlines. Attorney-client privilege in focus.',
+  },
+  'home.icp.agentur.label': {
+    de: 'KI fuer Agenturen',
+    en: 'AI for agencies',
+  },
+  'home.icp.agentur.tagline': {
+    de: 'Content, Reporting, Proposals. Intern und als White-Label-Angebot.',
+    en: 'Content, reporting, proposals. Internal plus white-label offering.',
+  },
+  'home.icp.proptech.label': {
+    de: 'KI fuer PropTech',
+    en: 'AI for PropTech',
+  },
+  'home.icp.proptech.tagline': {
+    de: 'LLM-Ops, Embeddings, Integration in bestehende Stacks.',
+    en: 'LLM ops, embeddings, integration into existing stacks.',
+  },
+
+  'home.journey.kicker': {
+    de: 'So laeuft die Zusammenarbeit',
+    en: 'How it works',
+  },
+  'home.journey.title': {
+    de: 'Drei Schritte vom ersten Gespraech bis zum produktiven Einsatz',
+    en: 'Three steps from first call to production',
+  },
+  'home.journey.step1.title': {
+    de: 'Potenzial-Check Call, 10 Min, kostenlos',
+    en: 'Potential check call, 10 min, free',
+  },
+  'home.journey.step1.body': {
+    de: 'Kurzes Gespraech zu Ihren Prozessen. Wir zeigen zwei bis drei konkrete KI-Anwendungen fuer Ihr Team und geben eine Orientierung zu moeglichen Foerder-Programmen.',
+    en: 'Short call on your processes. We point out two to three concrete AI use cases for your team and outline which funding programmes could fit.',
+  },
+  'home.journey.step2.title': {
+    de: 'Workshop vor Ort oder remote, 1 bis 2 Tage',
+    en: 'Workshop on-site or remote, 1 to 2 days',
+  },
+  'home.journey.step2.body': {
+    de: 'Fester Preis zwischen 2.900 und 4.900 Euro netto (zzgl. MwSt.). Ihr Team lernt Tools, Workflows und Prompt-Strukturen an echten Anwendungsfaellen aus Ihrem Alltag. Foerdermoeglichkeiten pruefen wir im Potenzial-Check.',
+    en: 'Fixed price between 2,900 and 4,900 EUR net (plus VAT). Your team learns tools, workflows and prompt patterns on real cases from your daily operations. Funding options are assessed in the potential check.',
+  },
+  'home.journey.step3.title': {
+    de: 'Done-for-you Projekt',
+    en: 'Done-for-you project',
+  },
+  'home.journey.step3.body': {
+    de: '3.500 bis 8.000 Euro netto (zzgl. MwSt.), Festpreis. Wir bauen die Automatisierung mit dem groessten Effekt zuerst. Lieferzeit: 2 bis 4 Wochen. Wenn es nicht in vier Wochen produktiv laeuft, bauen wir es nicht.',
+    en: '3,500 to 8,000 EUR net (plus VAT), fixed price. We build the highest-impact automation first. Delivery: 2 to 4 weeks. If it does not ship in four weeks, we do not build it.',
+  },
+
+  'home.foerder.kicker': {
+    de: 'Foerder-Navigator',
+    en: 'Grant navigator',
+  },
+  'home.foerder.title': {
+    de: 'Foerder-Orientierung: Ueberblick ueber die deutsche Programm-Landschaft',
+    en: 'Grant orientation: overview of the German programme landscape',
+  },
+  'home.foerder.intro': {
+    de: 'Wir zeigen Ihnen welche Foerder-Instrumente fuer Ihr Projekt in Frage kommen koennen, zum Beispiel BAFA go-digital, Digital Jetzt, Weiterbildungs-Foerderung nach AZAV oder Landes-Programme.',
+    en: 'We outline which funding instruments could fit your project, for example BAFA go-digital, Digital Jetzt, AZAV-certified continuing education or federal-state programmes.',
+  },
+  'home.foerder.card1.title': {
+    de: 'BMWK go-digital',
+    en: 'BMWK go-digital',
+  },
+  'home.foerder.card1.body': {
+    de: 'Bundesprogramm fuer Digitalisierungs-Beratung in KMU unter 100 MA. Autorisierte Beratungsunternehmen listet das BAFA in der Beraterboerse.',
+    en: 'Federal programme for digitalisation consulting in SMEs with under 100 employees. Authorised consulting firms are listed in the BAFA directory.',
+  },
+  'home.foerder.card1.link': {
+    de: 'BAFA Beraterboerse',
+    en: 'BAFA directory',
+  },
+  'home.foerder.card2.title': {
+    de: 'unternehmensWert:Mensch',
+    en: 'unternehmensWert:Mensch',
+  },
+  'home.foerder.card2.body': {
+    de: 'BAFA-Programm fuer Unternehmen unter 250 MA, Fokus HR-Entwicklung und Wandel. Akkreditierte Prozessberater finden Sie in der BAFA-Beraterboerse.',
+    en: 'BAFA programme for companies under 250 employees, focused on HR development and transformation. Accredited process consultants are listed in the BAFA directory.',
+  },
+  'home.foerder.card2.link': {
+    de: 'BAFA Beraterboerse',
+    en: 'BAFA directory',
+  },
+  'home.foerder.card3.title': {
+    de: 'AZAV-Weiterbildung',
+    en: 'AZAV continuing education',
+  },
+  'home.foerder.card3.body': {
+    de: 'Arbeitsagentur-Foerderung fuer zertifizierte Weiterbildungen nach AZAV. Informationen ueber die zustaendige Arbeitsagentur oder direkt bei AZAV-akkreditierten Bildungstraegern.',
+    en: 'German employment agency funding for AZAV-certified continuing education. Information via your local employment agency or directly through AZAV-accredited training providers.',
+  },
+  'home.foerder.card3.link': {
+    de: 'Arbeitsagentur.de',
+    en: 'Arbeitsagentur.de',
+  },
+  'home.foerder.disclaimer': {
+    de: 'Hinweis: PraxisNova AI ist selbst nicht Foerdergeber oder akkreditierter Traeger. Wir geben Orientierung, antragsberechtigt sind ausschliesslich die jeweiligen Stellen (BAFA, Arbeitsagentur, Landes-Foerderbanken).',
+    en: 'Note: PraxisNova AI is itself neither a funding body nor an accredited provider. We give orientation; applications run exclusively through the responsible bodies (BAFA, employment agency, state development banks).',
+  },
+  'home.foerder.cta.text': {
+    de: 'Unsicher welche Foerderung zu Ihrem Projekt passt? Im Potenzial-Check werten wir Ihre Situation aus und zeigen die passenden Programme.',
+    en: 'Unsure which funding fits your project? The potential check maps your situation to the relevant programmes.',
+  },
+  'home.foerder.cta.button': {
+    de: 'Potenzial-Check starten',
+    en: 'Start potential check',
+  },
+
+  'home.case.kicker': {
+    de: 'Case Study',
+    en: 'Case study',
+  },
+  'home.case.title': {
+    de: 'Praxis-Referenz folgt',
+    en: 'Customer reference coming',
+  },
+  'home.case.placeholder': {
+    de: 'Die erste dokumentierte Case Study aus einer laufenden Zusammenarbeit erscheint nach Abschluss des aktuellen Projekts. Fuer Zwischenstaende: LinkedIn.',
+    en: 'The first documented case study from an ongoing engagement will be published once the project wraps. For interim references, check LinkedIn.',
+  },
+
+  'home.faq.kicker': {
+    de: 'Haeufige Fragen',
+    en: 'FAQ',
+  },
+  'home.faq.title': {
+    de: 'Was Kunden vor dem ersten Call wissen wollen',
+    en: 'What clients want to know before the first call',
+  },
+  'home.faq.q1': {
+    de: 'Was passiert im Potenzial-Check?',
+    en: 'What happens in the potential check?',
+  },
+  'home.faq.a1': {
+    de: 'Ein 10-minuetiges Video-Gespraech. Wir fragen nach Ihren Prozessen, zeigen zwei bis drei realistische KI-Anwendungen fuer Ihren Alltag und geben eine Orientierung zu moeglichen Foerder-Programmen. Kostenlos, unverbindlich, keine Sales-Show.',
+    en: 'A 10-minute video call. We ask about your processes, point out two or three realistic AI use cases for your daily work and outline which funding programmes might fit. Free, non-binding, no sales pitch.',
+  },
+  'home.faq.q2': {
+    de: 'Was kostet ein Workshop?',
+    en: 'What does a workshop cost?',
+  },
+  'home.faq.a2': {
+    de: 'Inhouse-Workshop, 1 Tag: 2.900 Euro netto (zzgl. MwSt.). 2 Tage mit Follow-up: 4.900 Euro netto. Fester Preis, keine Stundensaetze, Rechnung nach Lieferung.',
+    en: 'On-site workshop, 1 day: 2,900 EUR net (plus VAT). 2 days with follow-up: 4,900 EUR net. Fixed price, no hourly rates, invoice on delivery.',
+  },
+  'home.faq.q3': {
+    de: 'Was ist Done-for-you?',
+    en: 'What is done-for-you?',
+  },
+  'home.faq.a3': {
+    de: 'Wir bauen eine konkrete Automatisierung mit dem groessten Hebel in Ihrem Alltag. Klein: 3.500 Euro netto, eine Automatisierung, 2 Wochen. Mittel: 8.000 Euro netto, zwei bis drei Automatisierungen, 4 Wochen. Festpreis, inklusive Uebergabe-Dokumentation.',
+    en: 'We build one concrete automation with the highest leverage for your daily work. Small: 3,500 EUR net, one automation, 2 weeks. Medium: 8,000 EUR net, two to three automations, 4 weeks. Fixed price, incl. handover documentation.',
+  },
+  'home.faq.q4': {
+    de: 'Wie lange dauert die Umsetzung?',
+    en: 'How long does implementation take?',
+  },
+  'home.faq.a4': {
+    de: 'Workshop: 1 bis 2 Tage vor Ort oder remote. Done-for-you: 2 bis 4 Wochen bis produktiv. Unser Grundsatz: wenn es nicht in vier Wochen produktiv laeuft, bauen wir es nicht.',
+    en: 'Workshop: 1 to 2 days on-site or remote. Done-for-you: 2 to 4 weeks to production. Our rule: if it does not ship in four weeks, we do not build it.',
+  },
+  'home.faq.q5': {
+    de: 'Was genau macht ihr beim Thema Foerderung?',
+    en: 'What exactly do you do around funding?',
+  },
+  'home.faq.a5': {
+    de: 'Wir geben Orientierung im Potenzial-Check. Wir zeigen welche Programme fuer Ihre Situation in Frage kommen koennen, etwa BAFA go-digital, unternehmensWert:Mensch oder AZAV-zertifizierte Weiterbildungen. Antragsberechtigt und Foerdergeber sind ausschliesslich die jeweiligen Stellen. Eine eigene Vermittlung oder Antragstellung ist nicht Teil unseres Angebots.',
+    en: 'We provide orientation in the potential check. We outline which programmes could fit your situation, for example BAFA go-digital, unternehmensWert:Mensch or AZAV-certified continuing education. Only the responsible bodies can approve applications. Referral or application handling is not part of our offering.',
+  },
+
+  'home.closing.title': {
+    de: 'KI, die in Ihrem Alltag ankommt',
+    en: 'AI that shows up in your daily work',
+  },
+  'home.closing.sub': {
+    de: 'Ein Call, 10 Minuten, kostenlos. Danach wissen Sie ob und wie KI fuer Ihren Betrieb sinnvoll ist.',
+    en: 'One call, 10 minutes, free. Afterwards you know if and how AI makes sense for your company.',
+  },
+  'home.closing.cta': {
+    de: 'Potenzial-Check buchen',
+    en: 'Book potential check',
+  },
 };
 
 interface LanguageContextType {

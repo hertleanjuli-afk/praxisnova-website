@@ -7,8 +7,8 @@ import ClientProviders from '@/components/ClientProviders'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-  description: 'KI-Prozessautomatisierung für Bau, Handwerk und Immobilien. Workshops, Automatisierung und Beratung.',
+  title: 'PraxisNova AI, KI-Workshops und Done-for-you Automatisierung',
+  description: 'Inhouse-KI-Workshops und Done-for-you Projekte fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams. Festpreise, Lieferzeit 2 bis 4 Wochen.',
   metadataBase: new URL('https://www.praxisnovaai.com'),
   alternates: {
     canonical: '/',
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-    description: '8+ Stunden pro Woche verschwendet. Wir ändern das. KI-Workshops und Prozessautomatisierung.',
+    title: 'PraxisNova AI, KI-Workshops und Done-for-you Automatisierung',
+    description: 'Inhouse-KI-Workshops und Done-for-you Projekte fuer Hausverwaltungen, Kanzleien, Digitale Agenturen und PropTech-Teams.',
     url: 'https://www.praxisnovaai.com',
     siteName: 'PraxisNova AI',
     locale: 'de_DE',
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'KI-Automatisierung für Bau, Handwerk & Immobilien',
-    description: '8+ Stunden pro Woche verschwendet. Wir ändern das mit KI.',
+    title: 'PraxisNova AI, KI-Workshops und Done-for-you Automatisierung',
+    description: 'Inhouse-Workshops und Done-for-you Projekte. Festpreise, produktiv in 4 Wochen.',
   },
   robots: {
     index: true,
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@id': 'https://www.praxisnovaai.com/#organization',
                   name: 'PraxisNova AI',
                   url: 'https://www.praxisnovaai.com',
-                  description: 'KI-Schulung und Prozessautomatisierung für Bau, Handwerk und Immobilien.',
+                  description: 'KI-Workshops und Done-for-you Automatisierung fuer Hausverwaltungen, Kanzleien, Agenturen und PropTech-Teams.',
                   email: 'info@praxisnovaai.com',
                   address: {
                     '@type': 'PostalAddress',
